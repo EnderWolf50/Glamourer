@@ -2,7 +2,7 @@
   "Author": "Ottermandias",
   "Name": "Glamourer",
   "Punchline": "變更並儲存玩家的外觀。",
-  "Description": "新增變更並儲存玩家外觀、外貌與裝備的功能。需要安裝並啟用 Penumbra 才能運作。也可以在 Penumbra 的 Changed Items 分頁中加入預覽選項。",
+  "Description": "新增變更並儲存玩家外觀的功能，涵蓋外貌與裝備。需要安裝並啟用 Penumbra 才能運作。也可在 Penumbra 的 Changed Items 分頁中加入預覽選項。",
   "Tags": [ "Appearance", "Glamour", "Race", "Outfit", "Armor", "Clothes", "Skins", "Customization", "Design", "Character" ],
   "InternalName": "Glamourer",
   "AssemblyVersion": "9.0.0.1",
