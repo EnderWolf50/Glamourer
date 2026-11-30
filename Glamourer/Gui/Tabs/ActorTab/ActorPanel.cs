@@ -116,13 +116,13 @@ public class ActorPanel
         if (_importService.CreateDatTarget(out var dat))
         {
             _stateManager.ChangeEntireCustomize(_state!, dat.Customize, CustomizeApplicationFlags, ApplySettings.Manual);
-            Glamourer.Messager.NotificationMessage($"Applied games .dat file {dat.Description} customizations to {_state.Identifier}.",
+            Glamourer.Messager.NotificationMessage(Loc.F("Applied games .dat file {0} customizations to {1}.", dat.Description, _state.Identifier),
                 NotificationType.Success, false);
         }
         else if (_importService.CreateCharaTarget(out var designBase, out var name))
         {
             _stateManager.ApplyDesign(_state!, designBase, ApplySettings.Manual);
-            Glamourer.Messager.NotificationMessage($"Applied Anamnesis .chara file {name} to {_state.Identifier}.", NotificationType.Success,
+            Glamourer.Messager.NotificationMessage(Loc.F("Applied Anamnesis .chara file {0} to {1}.", name, _state.Identifier), NotificationType.Success,
                 false);
         }
 
@@ -142,7 +142,7 @@ public class ActorPanel
     private (string, Actor) GetHeaderName()
     {
         if (!_identifier.IsValid)
-            return ("No Selection", Actor.Null);
+            return (Loc.T("No Selection"), Actor.Null);
 
         if (_data.Valid)
             return (_selector.IncognitoMode ? _identifier.Incognito(_data.Label) : _data.Label, _data.Objects[0]);
@@ -161,7 +161,7 @@ public class ActorPanel
         ImGui.Dummy(Vector2.Zero);
         var transformationId = _actor.IsCharacter ? _actor.AsCharacter->CharacterData.TransformationId : 0;
         if (transformationId != 0)
-            ImGuiUtil.DrawTextButton($"Currently transformed to Transformation {transformationId}.",
+            ImGuiUtil.DrawTextButton(Loc.F("Currently transformed to Transformation {0}.", transformationId),
                 -Vector2.UnitX, Colors.SelectedRed);
 
         DrawApplyToSelf();
@@ -194,8 +194,8 @@ public class ActorPanel
             return;
 
         var header = _state!.ModelData.ModelId == 0
-            ? "Customization"
-            : $"Customization (Model Id #{_state.ModelData.ModelId})###Customization";
+            ? Loc.T("Customization")
+            : Loc.F("Customization (Model Id #{0})###Customization", _state.ModelData.ModelId);
         var       expand = _config.AutoExpandDesignPanel.HasFlag(DesignPanelFlag.Customization);
         using var h      = ImUtf8.CollapsingHeaderId(header, expand ? ImGuiTreeNodeFlags.DefaultOpen : ImGuiTreeNodeFlags.None);
         if (!h)
@@ -316,20 +316,20 @@ public class ActorPanel
     private void DrawMonsterPanel()
     {
         var names     = _modelChara[_state!.ModelData.ModelId];
-        var turnHuman = ImGui.Button("Turn Human");
+        var turnHuman = ImGui.Button(Loc.T("Turn Human"));
         ImGui.Separator();
         using (_ = ImRaii.ListBox("##MonsterList",
                    new Vector2(ImGui.GetContentRegionAvail().X, 10 * ImGui.GetTextLineHeightWithSpacing())))
         {
             if (names.Count == 0)
-                ImGui.TextUnformatted("Unknown Monster");
+                ImGui.TextUnformatted(Loc.T("Unknown Monster"));
             else
                 ImGuiClip.ClippedDraw(names, p => ImGui.TextUnformatted($"{p.Name} ({p.Kind.ToName()} #{p.Id})"),
                     ImGui.GetTextLineHeightWithSpacing());
         }
 
         ImGui.Separator();
-        ImGui.TextUnformatted("Customization Data");
+        ImGui.TextUnformatted(Loc.T("Customization Data"));
         using (_ = ImRaii.PushFont(UiBuilder.MonoFont))
         {
             foreach (var b in _state.ModelData.Customize)
@@ -350,7 +350,7 @@ public class ActorPanel
         }
 
         ImGui.Separator();
-        ImGui.TextUnformatted("Equipment Data");
+        ImGui.TextUnformatted(Loc.T("Equipment Data"));
         using (_ = ImRaii.PushFont(UiBuilder.MonoFont))
         {
             foreach (var b in _state.ModelData.GetEquipmentBytes())
@@ -379,7 +379,7 @@ public class ActorPanel
 
     private void SaveDesignDrawPopup()
     {
-        if (!ImGuiUtil.OpenNameField("Save as Design", ref _newName))
+        if (!ImGuiUtil.OpenNameField(Loc.T("Save as Design"), ref _newName))
             return;
 
         if (_newDesign != null && _newName.Length > 0)
@@ -390,14 +390,14 @@ public class ActorPanel
 
     private void RevertButtons()
     {
-        if (ImGuiUtil.DrawDisabledButton("Revert to Game", Vector2.Zero, "Revert the character to its actual state in the game.",
+        if (ImGuiUtil.DrawDisabledButton(Loc.T("Revert to Game"), Vector2.Zero, Loc.T("Revert the character to its actual state in the game."),
                 _state!.IsLocked))
             _stateManager.ResetState(_state!, StateSource.Manual, isFinal: true);
 
         ImGui.SameLine();
 
-        if (ImGuiUtil.DrawDisabledButton("Reapply Automation", Vector2.Zero,
-                "Reapply the current automation state for the character on top of its current state..",
+        if (ImGuiUtil.DrawDisabledButton(Loc.T("Reapply Automation"), Vector2.Zero,
+                Loc.T("Reapply the current automation state for the character on top of its current state.."),
                 !_config.EnableAutoDesigns || _state!.IsLocked))
         {
             _autoDesignApplier.ReapplyAutomation(_actor, _identifier, _state!, false, false, out var forcedRedraw);
@@ -405,8 +405,8 @@ public class ActorPanel
         }
 
         ImGui.SameLine();
-        if (ImGuiUtil.DrawDisabledButton("Revert to Automation", Vector2.Zero,
-                "Try to revert the character to the state it would have using automated designs.",
+        if (ImGuiUtil.DrawDisabledButton(Loc.T("Revert to Automation"), Vector2.Zero,
+                Loc.T("Try to revert the character to the state it would have using automated designs."),
                 !_config.EnableAutoDesigns || _state!.IsLocked))
         {
             _autoDesignApplier.ReapplyAutomation(_actor, _identifier, _state!, true, false, out var forcedRedraw);
@@ -414,8 +414,8 @@ public class ActorPanel
         }
 
         ImGui.SameLine();
-        if (ImGuiUtil.DrawDisabledButton("Reapply", Vector2.Zero,
-                "Try to reapply the configured state if something went wrong. Should generally not be necessary.",
+        if (ImGuiUtil.DrawDisabledButton(Loc.T("Reapply"), Vector2.Zero,
+                Loc.T("Try to reapply the configured state if something went wrong. Should generally not be necessary."),
                 _state!.IsLocked))
             _stateManager.ReapplyState(_actor, false, StateSource.Manual, true);
     }
@@ -423,8 +423,8 @@ public class ActorPanel
     private void DrawApplyToSelf()
     {
         var (id, data) = _objects.PlayerData;
-        if (!ImGuiUtil.DrawDisabledButton("Apply to Yourself", Vector2.Zero,
-                "Apply the current state to your own character.\nHold Control to only apply gear.\nHold Shift to only apply customizations.",
+        if (!ImGuiUtil.DrawDisabledButton(Loc.T("Apply to Yourself"), Vector2.Zero,
+                Loc.T("Apply the current state to your own character.\nHold Control to only apply gear.\nHold Shift to only apply customizations."),
                 !data.Valid || id == _identifier || _state!.ModelData.ModelId != 0))
             return;
 
@@ -438,10 +438,10 @@ public class ActorPanel
         var (id, data) = _objects.TargetData;
         var tt = id.IsValid
             ? data.Valid
-                ? "Apply the current state to your current target.\nHold Control to only apply gear.\nHold Shift to only apply customizations."
-                : "The current target can not be manipulated."
-            : "No valid target selected.";
-        if (!ImGuiUtil.DrawDisabledButton("Apply to Target", Vector2.Zero, tt,
+                ? Loc.T("Apply the current state to your current target.\nHold Control to only apply gear.\nHold Shift to only apply customizations.")
+                : Loc.T("The current target can not be manipulated.")
+            : Loc.T("No valid target selected.");
+        if (!ImGuiUtil.DrawDisabledButton(Loc.T("Apply to Target"), Vector2.Zero, tt,
                 !data.Valid || id == _identifier || _state!.ModelData.ModelId != 0))
             return;
 
@@ -455,7 +455,7 @@ public class ActorPanel
         : HeaderDrawer.Button
     {
         protected override string Description
-            => "Try to apply a design from your clipboard.\nHold Control to only apply gear.\nHold Shift to only apply customizations.";
+            => Loc.T("Try to apply a design from your clipboard.\nHold Control to only apply gear.\nHold Shift to only apply customizations.");
 
         protected override FontAwesomeIcon Icon
             => FontAwesomeIcon.Clipboard;
@@ -478,8 +478,8 @@ public class ActorPanel
             }
             catch (Exception ex)
             {
-                Glamourer.Messager.NotificationMessage(ex, $"Could not apply clipboard to {panel._identifier}.",
-                    $"Could not apply clipboard to design {panel._identifier.Incognito(null)}", NotificationType.Error, false);
+                Glamourer.Messager.NotificationMessage(ex, Loc.F("Could not apply clipboard to {0}.", panel._identifier),
+                    Loc.F("Could not apply clipboard to design {0}", panel._identifier.Incognito(null)), NotificationType.Error, false);
             }
         }
     }
@@ -487,7 +487,7 @@ public class ActorPanel
     private sealed class ExportToClipboardButton(ActorPanel panel) : HeaderDrawer.Button
     {
         protected override string Description
-            => "Copy the current design to your clipboard.\nHold Control to disable applying of customizations for the copied design.\nHold Shift to disable applying of gear for the copied design.";
+            => Loc.T("Copy the current design to your clipboard.\nHold Control to disable applying of customizations for the copied design.\nHold Shift to disable applying of gear for the copied design.");
 
         protected override FontAwesomeIcon Icon
             => FontAwesomeIcon.Copy;
@@ -504,8 +504,8 @@ public class ActorPanel
             }
             catch (Exception ex)
             {
-                Glamourer.Messager.NotificationMessage(ex, $"Could not copy {panel._identifier} data to clipboard.",
-                    $"Could not copy data from design {panel._identifier.Incognito(null)} to clipboard", NotificationType.Error);
+                Glamourer.Messager.NotificationMessage(ex, Loc.F("Could not copy {0} data to clipboard.", panel._identifier),
+                    Loc.F("Could not copy data from design {0} to clipboard", panel._identifier.Incognito(null)), NotificationType.Error);
             }
         }
     }
@@ -513,7 +513,7 @@ public class ActorPanel
     private sealed class SaveAsDesignButton(ActorPanel panel) : HeaderDrawer.Button
     {
         protected override string Description
-            => "Save the current state as a design.\nHold Control to disable applying of customizations for the saved design.\nHold Shift to disable applying of gear for the saved design.";
+            => Loc.T("Save the current state as a design.\nHold Control to disable applying of customizations for the saved design.\nHold Shift to disable applying of gear for the saved design.");
 
         protected override FontAwesomeIcon Icon
             => FontAwesomeIcon.Save;
@@ -532,7 +532,7 @@ public class ActorPanel
     private sealed class UndoButton(ActorPanel panel) : HeaderDrawer.Button
     {
         protected override string Description
-            => "Undo the last change.";
+            => Loc.T("Undo the last change.");
 
         protected override FontAwesomeIcon Icon
             => FontAwesomeIcon.Undo;
@@ -550,7 +550,7 @@ public class ActorPanel
     private sealed class LockedButton(ActorPanel panel) : HeaderDrawer.Button
     {
         protected override string Description
-            => "The current state of this actor is locked by external tools.";
+            => Loc.T("The current state of this actor is locked by external tools.");
 
         protected override FontAwesomeIcon Icon
             => FontAwesomeIcon.Lock;

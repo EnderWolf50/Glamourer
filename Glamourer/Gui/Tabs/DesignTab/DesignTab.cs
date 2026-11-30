@@ -20,7 +20,7 @@ public class DesignTab(DesignFileSystemSelector _selector, DesignPanel _panel, I
         if (_importService.CreateCharaTarget(out var designBase, out var name))
         {
             var newDesign = _manager.CreateClone(designBase, name, true);
-            Glamourer.Messager.NotificationMessage($"Imported Anamnesis .chara file {name} as new design {newDesign.Name}", NotificationType.Success, false);
+            Glamourer.Messager.NotificationMessage(Loc.F("Imported Anamnesis .chara file {0} as new design {1}", name, newDesign.Name), NotificationType.Success, false);
         }
 
         ImGui.SameLine();

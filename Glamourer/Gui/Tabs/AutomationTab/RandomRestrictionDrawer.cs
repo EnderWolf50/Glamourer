@@ -65,7 +65,7 @@ public sealed class RandomRestrictionDrawer : IService, IDisposable
             }
         }
 
-        ImGuiUtil.HoverTooltip("Edit restrictions for this random design.");
+        ImGuiUtil.HoverTooltip(Loc.T("Edit restrictions for this random design."));
     }
 
     private void Open(AutoDesignSet set, int designIndex)
@@ -151,12 +151,12 @@ public sealed class RandomRestrictionDrawer : IService, IDisposable
 
         using var spacing    = ImRaii.PushStyle(ImGuiStyleVar.ItemSpacing, ImGui.GetStyle().ItemInnerSpacing);
         var       buttonSize = new Vector2(ImGui.GetFrameHeight());
-        var       descWidth  = ImGui.CalcTextSize("or that are set to the color").X;
+        var       descWidth  = ImGui.CalcTextSize(Loc.T("or that are set to the color")).X;
         ImGui.TableSetupColumn("desc",  ImGuiTableColumnFlags.WidthFixed, descWidth);
         ImGui.TableSetupColumn("input", ImGuiTableColumnFlags.WidthStretch);
         ImGui.TableSetupColumn("del",   ImGuiTableColumnFlags.WidthFixed, buttonSize.X * 2 + ImGui.GetStyle().ItemInnerSpacing.X);
 
-        var orSize = ImGui.CalcTextSize("or ");
+        var orSize = ImGui.CalcTextSize(Loc.T("or "));
         for (var i = 0; i < random.Predicates.Count; ++i)
         {
             using var id        = ImRaii.PushId(i);
@@ -164,7 +164,7 @@ public sealed class RandomRestrictionDrawer : IService, IDisposable
             ImGui.TableNextColumn();
             ImGui.AlignTextToFramePadding();
             if (i != 0)
-                ImGui.TextUnformatted("or ");
+                ImGui.TextUnformatted(Loc.T("or "));
             else
                 ImGui.Dummy(orSize);
             ImGui.SameLine(0, 0);
@@ -173,11 +173,11 @@ public sealed class RandomRestrictionDrawer : IService, IDisposable
             {
                 case RandomPredicate.Contains contains:
                 {
-                    ImGui.TextUnformatted("that contain");
+                    ImGui.TextUnformatted(Loc.T("that contain"));
                     ImGui.TableNextColumn();
                     var data = contains.Value.Text;
                     ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X);
-                    if (ImGui.InputTextWithHint("##match", "Name, Path, or Identifier Contains...", ref data, 128))
+                    if (ImGui.InputTextWithHint("##match", Loc.T("Name, Path, or Identifier Contains..."), ref data, 128))
                     {
                         if (data.Length == 0)
                             list.RemoveAt(i);
@@ -190,11 +190,11 @@ public sealed class RandomRestrictionDrawer : IService, IDisposable
                 }
                 case RandomPredicate.StartsWith startsWith:
                 {
-                    ImGui.TextUnformatted("whose path starts with");
+                    ImGui.TextUnformatted(Loc.T("whose path starts with"));
                     ImGui.TableNextColumn();
                     var data = startsWith.Value.Text;
                     ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X);
-                    if (ImGui.InputTextWithHint("##startsWith", "Path Starts With...", ref data, 128))
+                    if (ImGui.InputTextWithHint("##startsWith", Loc.T("Path Starts With..."), ref data, 128))
                     {
                         if (data.Length == 0)
                             list.RemoveAt(i);
@@ -207,11 +207,11 @@ public sealed class RandomRestrictionDrawer : IService, IDisposable
                 }
                 case RandomPredicate.Exact { Which: RandomPredicate.Exact.Type.Tag } exact:
                 {
-                    ImGui.TextUnformatted("that contain the tag");
+                    ImGui.TextUnformatted(Loc.T("that contain the tag"));
                     ImGui.TableNextColumn();
                     ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X);
                     var data = exact.Value.Text;
-                    if (ImGui.InputTextWithHint("##color", "Contained tag...", ref data, 128))
+                    if (ImGui.InputTextWithHint("##color", Loc.T("Contained tag..."), ref data, 128))
                     {
                         if (data.Length == 0)
                             list.RemoveAt(i);
@@ -224,11 +224,11 @@ public sealed class RandomRestrictionDrawer : IService, IDisposable
                 }
                 case RandomPredicate.Exact { Which: RandomPredicate.Exact.Type.Color } exact:
                 {
-                    ImGui.TextUnformatted("that are set to the color");
+                    ImGui.TextUnformatted(Loc.T("that are set to the color"));
                     ImGui.TableNextColumn();
                     ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X);
                     var data = exact.Value.Text;
-                    if (ImGui.InputTextWithHint("##color", "Assigned Color is...", ref data, 128))
+                    if (ImGui.InputTextWithHint("##color", Loc.T("Assigned Color is..."), ref data, 128))
                     {
                         if (data.Length == 0)
                             list.RemoveAt(i);
@@ -241,7 +241,7 @@ public sealed class RandomRestrictionDrawer : IService, IDisposable
                 }
                 case RandomPredicate.Exact exact:
                 {
-                    ImGui.TextUnformatted("that are exactly");
+                    ImGui.TextUnformatted(Loc.T("that are exactly"));
                     ImGui.TableNextColumn();
                     if (_randomDesignCombo.Draw(exact, ImGui.GetContentRegionAvail().X) && _randomDesignCombo.Design is Design d)
                     {
@@ -254,7 +254,7 @@ public sealed class RandomRestrictionDrawer : IService, IDisposable
             }
 
             ImGui.TableNextColumn();
-            if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Trash.ToIconString(), buttonSize, "Delete this restriction.", false, true))
+            if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Trash.ToIconString(), buttonSize, Loc.T("Delete this restriction."), false, true))
             {
                 list.RemoveAt(i);
                 _autoDesignManager.ChangeData(_set!, _designIndex, list);
@@ -280,8 +280,8 @@ public sealed class RandomRestrictionDrawer : IService, IDisposable
         using var _ = ImRaii.Tooltip();
         var tt = string.Join('\n', designs.Select(d => _designFileSystem.TryGetValue(d, out var l) ? l.FullName() : d.Name.Text).OrderBy(t => t));
         ImGui.TextUnformatted(tt.Length == 0
-            ? "Matches no currently existing designs."
-            : "Matches the following designs:");
+            ? Loc.T("Matches no currently existing designs.")
+            : Loc.T("Matches the following designs:"));
         ImGui.Separator();
         ImGui.TextUnformatted(tt);
     }
@@ -289,34 +289,34 @@ public sealed class RandomRestrictionDrawer : IService, IDisposable
     private void DrawNewButtons(List<IDesignPredicate> list)
     {
         ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X);
-        ImGui.InputTextWithHint("##newText", "Add New Restriction...", ref _newText, 128);
+        ImGui.InputTextWithHint("##newText", Loc.T("Add New Restriction..."), ref _newText, 128);
         var spacing = ImGui.GetStyle().ItemInnerSpacing.X;
         var invalid = _newText.Length == 0;
 
         var buttonSize = new Vector2((ImGui.GetContentRegionAvail().X - 3 * spacing) / 4, 0);
-        var changed = ImGuiUtil.DrawDisabledButton("Starts With", buttonSize,
-                "Add a new condition that design paths must start with the given text.", invalid)
+        var changed = ImGuiUtil.DrawDisabledButton(Loc.T("Starts With"), buttonSize,
+                Loc.T("Add a new condition that design paths must start with the given text."), invalid)
          && Add(new RandomPredicate.StartsWith(_newText));
 
         ImGui.SameLine(0, spacing);
-        changed |= ImGuiUtil.DrawDisabledButton("Contains", buttonSize,
-                "Add a new condition that design paths, names or identifiers must contain the given text.", invalid)
+        changed |= ImGuiUtil.DrawDisabledButton(Loc.T("Contains"), buttonSize,
+                Loc.T("Add a new condition that design paths, names or identifiers must contain the given text."), invalid)
          && Add(new RandomPredicate.Contains(_newText));
 
         ImGui.SameLine(0, spacing);
-        changed |= ImGuiUtil.DrawDisabledButton("Has Tag", buttonSize,
-                "Add a new condition that the design must contain the given tag.", invalid)
+        changed |= ImGuiUtil.DrawDisabledButton(Loc.T("Has Tag"), buttonSize,
+                Loc.T("Add a new condition that the design must contain the given tag."), invalid)
          && Add(new RandomPredicate.Exact(RandomPredicate.Exact.Type.Tag, _newText));
 
         ImGui.SameLine(0, spacing);
-        changed |= ImGuiUtil.DrawDisabledButton("Assigned Color", buttonSize,
-                "Add a new condition that the design must be assigned to the given color.", invalid)
+        changed |= ImGuiUtil.DrawDisabledButton(Loc.T("Assigned Color"), buttonSize,
+                Loc.T("Add a new condition that the design must be assigned to the given color."), invalid)
          && Add(new RandomPredicate.Exact(RandomPredicate.Exact.Type.Color, _newText));
 
         if (_randomDesignCombo.Draw(_newDesign, ImGui.GetContentRegionAvail().X - spacing - buttonSize.X))
             _newDesign = _randomDesignCombo.CurrentSelection?.Item1 as Design;
         ImGui.SameLine(0, spacing);
-        if (ImGuiUtil.DrawDisabledButton("Exact Design", buttonSize, "Add a single, specific design.", _newDesign == null))
+        if (ImGuiUtil.DrawDisabledButton(Loc.T("Exact Design"), buttonSize, Loc.T("Add a single, specific design."), _newDesign == null))
         {
             Add(new RandomPredicate.Exact(RandomPredicate.Exact.Type.Identifier, _newDesign!.Identifier.ToString()));
             changed    = true;
@@ -356,7 +356,7 @@ public sealed class RandomRestrictionDrawer : IService, IDisposable
             _newDefinition = null;
         }
 
-        if (ImGui.Button("Copy to Clipboard Without Line Breaks", new Vector2(ImGui.GetContentRegionAvail().X, 0)))
+        if (ImGui.Button(Loc.T("Copy to Clipboard Without Line Breaks"), new Vector2(ImGui.GetContentRegionAvail().X, 0)))
         {
             try
             {
@@ -373,8 +373,8 @@ public sealed class RandomRestrictionDrawer : IService, IDisposable
     {
         var designs = IDesignPredicate.Get(list, _designs, _designFileSystem).ToList();
         var button = designs.Count > 0
-            ? $"All Restrictions Combined Match {designs.Count} Designs"
-            : "None of the Restrictions Matches Any Designs";
+            ? Loc.F("All Restrictions Combined Match {0} Designs", designs.Count)
+            : Loc.T("None of the Restrictions Matches Any Designs");
         ImGuiUtil.DrawDisabledButton(button, new Vector2(ImGui.GetContentRegionAvail().X, 0),
             string.Empty, false, false);
         if (ImGui.IsItemHovered())
@@ -387,7 +387,7 @@ public sealed class RandomRestrictionDrawer : IService, IDisposable
         ImGui.Separator();
         ImGui.Dummy(Vector2.Zero);
         var reset = random.ResetOnRedraw;
-        if (ImUtf8.Checkbox("Reset Chosen Design On Every Redraw"u8, ref reset))
+        if (ImUtf8.Checkbox(Loc.T("Reset Chosen Design On Every Redraw"), ref reset))
             _autoDesignManager.ChangeData(_set!, _designIndex, reset);
         ImGui.Separator();
         ImGui.Dummy(Vector2.Zero);
@@ -395,11 +395,11 @@ public sealed class RandomRestrictionDrawer : IService, IDisposable
         var list = random.Predicates.ToList();
         if (list.Count == 0)
         {
-            ImGui.TextUnformatted("No Restrictions Set. Selects among all existing Designs.");
+            ImGui.TextUnformatted(Loc.T("No Restrictions Set. Selects among all existing Designs."));
         }
         else
         {
-            ImGui.TextUnformatted("Select among designs...");
+            ImGui.TextUnformatted(Loc.T("Select among designs..."));
             DrawTable(random, list);
         }
 

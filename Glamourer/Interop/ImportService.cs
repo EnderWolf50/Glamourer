@@ -16,14 +16,14 @@ public class ImportService(CustomizeService _customizations, IDragDropManager _d
     public void CreateDatSource()
         => _dragDropManager.CreateImGuiSource("DatDragger", m => m.Files.Count == 1 && m.Extensions.Contains(".dat"), m =>
         {
-            ImGui.TextUnformatted($"Dragging {Path.GetFileName(m.Files[0])} to import customizations for Glamourer...");
+            ImGui.TextUnformatted(Loc.F("Dragging {0} to import customizations for Glamourer...", Path.GetFileName(m.Files[0])));
             return true;
         });
 
     public void CreateCharaSource()
         => _dragDropManager.CreateImGuiSource("CharaDragger", m => m.Files.Count == 1 && m.Extensions.Contains(".chara") || m.Extensions.Contains(".cma"), m =>
         {
-            ImGui.TextUnformatted($"Dragging {Path.GetFileName(m.Files[0])} to import Anamnesis/CMTool data for Glamourer...");
+            ImGui.TextUnformatted(Loc.F("Dragging {0} to import Anamnesis/CMTool data for Glamourer...", Path.GetFileName(m.Files[0])));
             return true;
         });
 
@@ -69,7 +69,7 @@ public class ImportService(CustomizeService _customizations, IDragDropManager _d
         }
         catch (Exception ex)
         {
-            Glamourer.Messager.NotificationMessage(ex, $"Could not read .chara file {path}.", NotificationType.Error);
+            Glamourer.Messager.NotificationMessage(ex, Loc.F("Could not read .chara file {0}.", path), NotificationType.Error);
             design = null;
             name   = string.Empty;
             return false;
@@ -99,7 +99,7 @@ public class ImportService(CustomizeService _customizations, IDragDropManager _d
         }
         catch (Exception ex)
         {
-            Glamourer.Messager.NotificationMessage(ex, $"Could not read .cma file {path}.", NotificationType.Error);
+            Glamourer.Messager.NotificationMessage(ex, Loc.F("Could not read .cma file {0}.", path), NotificationType.Error);
             design = null;
             name   = string.Empty;
             return false;
@@ -127,7 +127,7 @@ public class ImportService(CustomizeService _customizations, IDragDropManager _d
         }
         catch (Exception ex)
         {
-            Glamourer.Messager.NotificationMessage(ex, $"Could not read character data file {path}.", NotificationType.Error);
+            Glamourer.Messager.NotificationMessage(ex, Loc.F("Could not read character data file {0}.", path), NotificationType.Error);
             file = default;
         }
 
@@ -158,7 +158,7 @@ public class ImportService(CustomizeService _customizations, IDragDropManager _d
         }
         catch (Exception ex)
         {
-            Glamourer.Messager.NotificationMessage(ex, $"Could not save character data to file {path}.", "Failure", NotificationType.Error);
+            Glamourer.Messager.NotificationMessage(ex, Loc.F("Could not save character data to file {0}.", path), Loc.T("Failure"), NotificationType.Error);
             return false;
         }
     }

@@ -28,13 +28,13 @@ public class DesignColorUi(DesignColors colors, Configuration config)
         var buttonSize = new Vector2(ImGui.GetFrameHeight());
         ImGui.TableSetupColumn("##Delete",   ImGuiTableColumnFlags.WidthFixed, buttonSize.X);
         ImGui.TableSetupColumn("##Select",   ImGuiTableColumnFlags.WidthFixed, buttonSize.X);
-        ImGui.TableSetupColumn("Color Name", ImGuiTableColumnFlags.WidthStretch);
+        ImGui.TableSetupColumn(Loc.T("Color Name"), ImGuiTableColumnFlags.WidthStretch);
 
         ImGui.TableHeadersRow();
 
         ImGui.TableNextColumn();
         if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Recycle.ToIconString(), buttonSize,
-                "Revert the color used for missing design colors to its default.", colors.MissingColor == DesignColors.MissingColorDefault,
+                Loc.T("Revert the color used for missing design colors to its default."), colors.MissingColor == DesignColors.MissingColorDefault,
                 true))
         {
             changeString = DesignColors.MissingColorName;
@@ -51,13 +51,13 @@ public class DesignColorUi(DesignColors colors, Configuration config)
         ImGui.TableNextColumn();
         ImGui.SetCursorPosX(ImGui.GetCursorPosX() + ImGui.GetStyle().FramePadding.X);
         ImGui.TextUnformatted(DesignColors.MissingColorName);
-        ImGuiUtil.HoverTooltip("This color is used when the color specified in a design is not available.");
+        ImGuiUtil.HoverTooltip(Loc.T("This color is used when the color specified in a design is not available."));
 
 
         var disabled = !config.DeleteDesignModifier.IsActive();
-        var tt       = "Delete this color. This does not remove it from designs using it.";
+        var tt       = Loc.T("Delete this color. This does not remove it from designs using it.");
         if (disabled)
-            tt += $"\nHold {config.DeleteDesignModifier} to delete.";
+            tt += Loc.F("\nHold {0} to delete.", config.DeleteDesignModifier);
 
         foreach (var ((name, color), idx) in colors.WithIndex())
         {
@@ -84,12 +84,12 @@ public class DesignColorUi(DesignColors colors, Configuration config)
 
         ImGui.TableNextColumn();
         (tt, disabled) = _newName.Length == 0
-            ? ("Specify a name for a new color first.", true)
+            ? (Loc.T("Specify a name for a new color first."), true)
             : _newName is DesignColors.MissingColorName or DesignColors.AutomaticName
-                ? ($"You can not use the name {DesignColors.MissingColorName} or {DesignColors.AutomaticName}, choose a different one.", true)
+                ? (Loc.F("You can not use the name {0} or {1}, choose a different one.", DesignColors.MissingColorName, DesignColors.AutomaticName), true)
                 : colors.ContainsKey(_newName)
-                    ? ($"The color {_newName} already exists, please choose a different name.", true)
-                    : ($"Add a new color {_newName} to your list.", false);
+                    ? (Loc.F("The color {0} already exists, please choose a different name.", _newName), true)
+                    : (Loc.F("Add a new color {0} to your list.", _newName), false);
         if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Plus.ToIconString(), buttonSize, tt, disabled, true))
         {
             changeString = _newName;
@@ -99,7 +99,7 @@ public class DesignColorUi(DesignColors colors, Configuration config)
         ImGui.TableNextColumn();
         ImGui.TableNextColumn();
         ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X);
-        if (ImGui.InputTextWithHint("##newDesignColor", "New Color Name...", ref _newName, 64, ImGuiInputTextFlags.EnterReturnsTrue))
+        if (ImGui.InputTextWithHint("##newDesignColor", Loc.T("New Color Name..."), ref _newName, 64, ImGuiInputTextFlags.EnterReturnsTrue))
         {
             changeString = _newName;
             changeValue  = 0xFFFFFFFF;
@@ -240,7 +240,7 @@ public class DesignColors : ISavable, IReadOnlyDictionary<string, uint>
         }
         catch (Exception ex)
         {
-            Glamourer.Messager.NotificationMessage(ex, "Could not read design color file.", NotificationType.Error);
+            Glamourer.Messager.NotificationMessage(ex, Loc.T("Could not read design color file."), NotificationType.Error);
         }
     }
 

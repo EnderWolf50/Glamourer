@@ -144,14 +144,14 @@ public sealed class DesignFileSystemSelector : FileSystemSelector<Design, Design
         var currentName = leaf.Value.Name.Text;
         if (ImGui.IsWindowAppearing())
             ImGui.SetKeyboardFocusHere(0);
-        ImGui.TextUnformatted("Rename Design:");
+        ImGui.TextUnformatted(Loc.T("Rename Design:"));
         if (ImGui.InputText("##RenameDesign", ref currentName, 256, ImGuiInputTextFlags.EnterReturnsTrue))
         {
             _designManager.Rename(leaf.Value, currentName);
             ImGui.CloseCurrentPopup();
         }
 
-        ImGuiUtil.HoverTooltip("Enter a new name here to rename the changed design.");
+        ImGuiUtil.HoverTooltip(Loc.T("Enter a new name here to rename the changed design."));
     }
 
     protected override void Select(FileSystem<Design>.Leaf? leaf, bool clear, in DesignState storage = default)
@@ -230,7 +230,7 @@ public sealed class DesignFileSystemSelector : FileSystemSelector<Design, Design
 
     private void NewDesignButton(Vector2 size)
     {
-        if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Plus.ToIconString(), size, "Create a new design with default configuration.", false,
+        if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Plus.ToIconString(), size, Loc.T("Create a new design with default configuration."), false,
                 true))
         {
             _cloneDesign   = null;
@@ -241,7 +241,7 @@ public sealed class DesignFileSystemSelector : FileSystemSelector<Design, Design
 
     private void ImportDesignButton(Vector2 size)
     {
-        if (!ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.FileImport.ToIconString(), size, "Try to import a design from your clipboard.", false,
+        if (!ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.FileImport.ToIconString(), size, Loc.T("Try to import a design from your clipboard."), false,
                 true))
             return;
 
@@ -253,15 +253,15 @@ public sealed class DesignFileSystemSelector : FileSystemSelector<Design, Design
         }
         catch
         {
-            Glamourer.Messager.NotificationMessage("Could not import data from clipboard.", NotificationType.Error, false);
+            Glamourer.Messager.NotificationMessage(Loc.T("Could not import data from clipboard."), NotificationType.Error, false);
         }
     }
 
     private void CloneDesignButton(Vector2 size)
     {
         var tt = SelectedLeaf == null
-            ? "No design selected."
-            : "Clone the currently selected design to a duplicate";
+            ? Loc.T("No design selected.")
+            : Loc.T("Clone the currently selected design to a duplicate");
         if (!ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Clone.ToIconString(), size, tt, SelectedLeaf == null, true))
             return;
 
@@ -286,7 +286,7 @@ public sealed class DesignFileSystemSelector : FileSystemSelector<Design, Design
             else if (design != null)
                 _designManager.CreateClone(design, _newName, true);
             else
-                Glamourer.Messager.NotificationMessage("Could not create a design, clipboard did not contain valid design data.",
+                Glamourer.Messager.NotificationMessage(Loc.T("Could not create a design, clipboard did not contain valid design data."),
                     NotificationType.Error, false);
             _clipboardText = null;
         }
@@ -317,13 +317,13 @@ public sealed class DesignFileSystemSelector : FileSystemSelector<Design, Design
 
     private void SetFilterTooltip()
     {
-        FilterTooltip = "Filter designs for those where their full paths or names contain the given substring.\n"
-          + "Enter m:[string] to filter for designs with with a mod association containing the string.\n"
-          + "Enter t:[string] to filter for designs set to specific tags.\n"
-          + "Enter c:[string] to filter for designs set to specific colors.\n"
-          + "Enter i:[string] to filter for designs containing specific items.\n"
-          + "Enter n:[string] to filter only for design names and no paths.\n\n"
-          + "Use None as a placeholder value that only matches empty lists or names.";
+        FilterTooltip = Loc.T("Filter designs for those where their full paths or names contain the given substring.\n")
+          + Loc.T("Enter m:[string] to filter for designs with with a mod association containing the string.\n")
+          + Loc.T("Enter t:[string] to filter for designs set to specific tags.\n")
+          + Loc.T("Enter c:[string] to filter for designs set to specific colors.\n")
+          + Loc.T("Enter i:[string] to filter for designs containing specific items.\n")
+          + Loc.T("Enter n:[string] to filter only for design names and no paths.\n\n")
+          + Loc.T("Use None as a placeholder value that only matches empty lists or names.");
     }
 
     /// <summary> Appropriately identify and set the string filter and its type. </summary>

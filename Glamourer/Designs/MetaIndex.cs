@@ -59,22 +59,22 @@ public static class MetaExtensions
     public static string ToName(this MetaIndex index)
         => index switch
         {
-            MetaIndex.HatState    => "Hat Visible",
-            MetaIndex.VisorState  => "Visor Toggled",
-            MetaIndex.WeaponState => "Weapon Visible",
-            MetaIndex.Wetness     => "Force Wetness",
-            MetaIndex.EarState    => "Ears Visible",
-            _                     => "Unknown Meta",
+            MetaIndex.HatState    => Loc.T("Hat Visible"),
+            MetaIndex.VisorState  => Loc.T("Visor Toggled"),
+            MetaIndex.WeaponState => Loc.T("Weapon Visible"),
+            MetaIndex.Wetness     => Loc.T("Force Wetness"),
+            MetaIndex.EarState    => Loc.T("Ears Visible"),
+            _                     => Loc.T("Unknown Meta"),
         };
 
     public static string ToTooltip(this MetaIndex index)
         => index switch
         {
-            MetaIndex.HatState    => "Hide or show the characters head gear.",
-            MetaIndex.VisorState  => "Toggle the visor state of the characters head gear.",
-            MetaIndex.WeaponState => "Hide or show the characters weapons when not drawn.",
-            MetaIndex.Wetness     => "Force the character to be wet or not.",
-            MetaIndex.EarState    => "Hide or show the characters ears through the head gear. (Viera only)",
+            MetaIndex.HatState    => Loc.T("Hide or show the characters head gear."),
+            MetaIndex.VisorState  => Loc.T("Toggle the visor state of the characters head gear."),
+            MetaIndex.WeaponState => Loc.T("Hide or show the characters weapons when not drawn."),
+            MetaIndex.Wetness     => Loc.T("Force the character to be wet or not."),
+            MetaIndex.EarState    => Loc.T("Hide or show the characters ears through the head gear. (Viera only)"),
             _                     => string.Empty,
         };
 }

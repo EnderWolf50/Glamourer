@@ -283,7 +283,7 @@ public sealed class Design : DesignBase, ISavable, IDesignStandIn
             var enabled   = tok["Enabled"]?.ToObject<bool>();
             if (name == null || directory == null || enabled == null)
             {
-                Glamourer.Messager.NotificationMessage("The loaded design contains an invalid mod, skipped.", NotificationType.Warning);
+                Glamourer.Messager.NotificationMessage(Loc.T("The loaded design contains an invalid mod, skipped."), NotificationType.Warning);
                 continue;
             }
 
@@ -296,7 +296,7 @@ public sealed class Design : DesignBase, ISavable, IDesignStandIn
             var priority = tok["Priority"]?.ToObject<int>() ?? 0;
             if (!design.AssociatedMods.TryAdd(new Mod(name, directory),
                     new ModSettings(settings, priority, enabled.Value, forceInherit, removeSetting)))
-                Glamourer.Messager.NotificationMessage("The loaded design contains a mod more than once, skipped.", NotificationType.Warning);
+                Glamourer.Messager.NotificationMessage(Loc.T("The loaded design contains a mod more than once, skipped."), NotificationType.Warning);
         }
     }
 

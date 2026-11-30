@@ -48,33 +48,33 @@ public class ActorSelector(ActorObjectManager objects, ActorManager actors, Ephe
         if (ImGui.IsItemHovered())
         {
             using var tt = ImUtf8.Tooltip();
-            ImUtf8.Text("Filter for names containing the input."u8);
+            ImUtf8.Text(Loc.T("Filter for names containing the input."));
             ImGui.Dummy(new Vector2(0, ImGui.GetTextLineHeight() / 2));
-            ImUtf8.Text("Special filters are:"u8);
+            ImUtf8.Text(Loc.T("Special filters are:"));
             var color = ColorId.HeaderButtons.Value();
             ImUtf8.Text("<p>"u8, color);
             ImGui.SameLine(0, 0);
-            ImUtf8.Text(": show only player characters."u8);
+            ImUtf8.Text(Loc.T(": show only player characters."));
 
             ImUtf8.Text("<o>"u8, color);
             ImGui.SameLine(0, 0);
-            ImUtf8.Text(": show only owned game objects."u8);
+            ImUtf8.Text(Loc.T(": show only owned game objects."));
 
             ImUtf8.Text("<n>"u8, color);
             ImGui.SameLine(0, 0);
-            ImUtf8.Text(": show only NPCs."u8);
+            ImUtf8.Text(Loc.T(": show only NPCs."));
 
             ImUtf8.Text("<r>"u8, color);
             ImGui.SameLine(0, 0);
-            ImUtf8.Text(": show only retainers."u8);
+            ImUtf8.Text(Loc.T(": show only retainers."));
 
             ImUtf8.Text("<s>"u8, color);
             ImGui.SameLine(0, 0);
-            ImUtf8.Text(": show only special screen characters."u8);
+            ImUtf8.Text(Loc.T(": show only special screen characters."));
 
             ImUtf8.Text("<w>"u8, color);
             ImGui.SameLine(0, 0);
-            ImUtf8.Text(": show only players from your world."u8);
+            ImUtf8.Text(Loc.T(": show only players from your world."));
         }
 
         DrawSelector();
@@ -121,13 +121,13 @@ public class ActorSelector(ActorObjectManager objects, ActorManager actors, Ephe
             .Push(ImGuiStyleVar.FrameRounding, 0);
         var buttonWidth = new Vector2(_width / 2, 0);
 
-        if (ImUtf8.IconButton(FontAwesomeIcon.UserCircle, "Select the local player character."u8, buttonWidth, !objects.Player))
+        if (ImUtf8.IconButton(FontAwesomeIcon.UserCircle, Loc.T("Select the local player character."), buttonWidth, !objects.Player))
             _identifier = objects.Player.GetIdentifier(actors);
 
         ImGui.SameLine();
         var (id, data) = objects.TargetData;
-        var tt = data.Valid ? $"Select the current target {id} in the list." :
-            id.IsValid      ? $"The target {id} is not in the list." : "No target selected.";
+        var tt = data.Valid ? Loc.F("Select the current target {0} in the list.", id) :
+            id.IsValid      ? Loc.F("The target {0} is not in the list.", id) : Loc.T("No target selected.");
         if (ImUtf8.IconButton(FontAwesomeIcon.HandPointer, tt, buttonWidth, objects.IsInGPose || !data.Valid))
             _identifier = id;
     }

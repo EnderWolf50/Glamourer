@@ -74,8 +74,8 @@ public partial class CustomizationDrawer
             UpdateValue(newValue);
         }
 
-        ImGuiUtil.HoverTooltip($"Input Range: [0, {_currentCount - 1}]\n"
-          + "Hold Control to force updates with invalid/unknown options at your own risk.");
+        ImGuiUtil.HoverTooltip(Loc.F("Input Range: [0, {0}]\n", _currentCount - 1)
+          + Loc.T("Hold Control to force updates with invalid/unknown options at your own risk."));
     }
 
     // Integral input for an icon- or color based item.
@@ -103,16 +103,16 @@ public partial class CustomizationDrawer
         }
 
         if (!_withApply)
-            ImGuiUtil.HoverTooltip("Hold Control to force updates with invalid/unknown options at your own risk.");
+            ImGuiUtil.HoverTooltip(Loc.T("Hold Control to force updates with invalid/unknown options at your own risk."));
 
         ImGui.SameLine();
-        if (ImGuiUtil.DrawDisabledButton("-", new Vector2(ImGui.GetFrameHeight()), "Select the previous available option in order.",
+        if (ImGuiUtil.DrawDisabledButton("-", new Vector2(ImGui.GetFrameHeight()), Loc.T("Select the previous available option in order."),
                 currentIndex <= 0))
             UpdateValue(_set.Data(_currentIndex, currentIndex - 1, _customize.Face).Value);
         else
             CheckWheel();
         ImGui.SameLine();
-        if (ImGuiUtil.DrawDisabledButton("+", new Vector2(ImGui.GetFrameHeight()), "Select the next available option in order.",
+        if (ImGuiUtil.DrawDisabledButton("+", new Vector2(ImGui.GetFrameHeight()), Loc.T("Select the next available option in order."),
                 currentIndex >= _currentCount - 1 || npc))
             UpdateValue(_set.Data(_currentIndex, currentIndex + 1, _customize.Face).Value);
         else
@@ -191,8 +191,8 @@ public partial class CustomizationDrawer
             UpdateValue((CustomizeValue)(newValue - 1));
         }
 
-        ImGuiUtil.HoverTooltip($"Input Range: [1, {_currentCount}]\n"
-          + "Hold Control to force updates with invalid/unknown options at your own risk.");
+        ImGuiUtil.HoverTooltip(Loc.F("Input Range: [1, {0}]\n", _currentCount)
+          + Loc.T("Hold Control to force updates with invalid/unknown options at your own risk."));
     }
 
     private void ListCombo1()
@@ -224,8 +224,8 @@ public partial class CustomizationDrawer
             UpdateValue(newValue);
         }
 
-        ImGuiUtil.HoverTooltip($"Input Range: [1, {_currentCount}]\n"
-          + "Hold Control to force updates with invalid/unknown options at your own risk.");
+        ImGuiUtil.HoverTooltip(Loc.F("Input Range: [1, {0}]\n", _currentCount)
+          + Loc.T("Hold Control to force updates with invalid/unknown options at your own risk."));
     }
 
     private static bool CaptureMouseWheel(ref int value, int offset, int cap)
@@ -289,14 +289,14 @@ public partial class CustomizationDrawer
 
     private void ApplyCheckbox()
     {
-        if (UiHelpers.DrawCheckbox("##apply", $"Apply the {_currentOption} customization in this design.", _currentApply, out _, _locked))
+        if (UiHelpers.DrawCheckbox("##apply", Loc.F("Apply the {0} customization in this design.", _currentOption), _currentApply, out _, _locked))
             ToggleApply();
     }
 
     private void ApplyCheckbox(CustomizeIndex index)
     {
         using var id = SetId(index);
-        if (UiHelpers.DrawCheckbox("##apply", $"Apply the {_currentOption} customization in this design.", _currentApply, out _, _locked))
+        if (UiHelpers.DrawCheckbox("##apply", Loc.F("Apply the {0} customization in this design.", _currentOption), _currentApply, out _, _locked))
             ToggleApply();
     }
 

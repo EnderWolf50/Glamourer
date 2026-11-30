@@ -18,18 +18,18 @@ public partial class CustomizationDrawer
         if (_withApply)
         {
             using var disabled = ImRaii.Disabled(_locked);
-            if (UiHelpers.DrawCheckbox("##applyGender", "Apply gender of this design.", ChangeApply.HasFlag(CustomizeFlag.Gender),
+            if (UiHelpers.DrawCheckbox("##applyGender", Loc.T("Apply gender of this design."), ChangeApply.HasFlag(CustomizeFlag.Gender),
                     out var applyGender, _locked))
                 ChangeApply = applyGender ? ChangeApply | CustomizeFlag.Gender : ChangeApply & ~CustomizeFlag.Gender;
             ImGui.SameLine();
-            if (UiHelpers.DrawCheckbox("##applyClan", "Apply clan of this design.", ChangeApply.HasFlag(CustomizeFlag.Clan), out var applyClan,
+            if (UiHelpers.DrawCheckbox("##applyClan", Loc.T("Apply clan of this design."), ChangeApply.HasFlag(CustomizeFlag.Clan), out var applyClan,
                     _locked))
                 ChangeApply = applyClan ? ChangeApply | CustomizeFlag.Clan : ChangeApply & ~CustomizeFlag.Clan;
             ImGui.SameLine();
         }
 
         ImGui.AlignTextToFramePadding();
-        ImGui.TextUnformatted("Gender & Clan");
+        ImGui.TextUnformatted(Loc.T("Gender & Clan"));
     }
 
     private void DrawGenderSelector()
@@ -50,7 +50,7 @@ public partial class CustomizationDrawer
 
         if (_lockedRedraw && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
             ImGui.SetTooltip(
-                "The gender can not be changed as this requires a redraw of the character, which is not supported for this actor.");
+                Loc.T("The gender can not be changed as this requires a redraw of the character, which is not supported for this actor."));
     }
 
     private void DrawRaceCombo()
@@ -70,7 +70,7 @@ public partial class CustomizationDrawer
         }
 
         if (_lockedRedraw && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
-            ImGui.SetTooltip("The race can not be changed as this requires a redraw of the character, which is not supported for this actor.");
+            ImGui.SetTooltip(Loc.T("The race can not be changed as this requires a redraw of the character, which is not supported for this actor."));
     }
 
     private void DrawBodyType()
@@ -79,8 +79,8 @@ public partial class CustomizationDrawer
             return;
 
         var label = _lockedRedraw
-            ? $"Body Type {_customize.BodyType.Value}"
-            : $"Reset Body Type {_customize.BodyType.Value} to Default";
+            ? Loc.F("Body Type {0}", _customize.BodyType.Value)
+            : Loc.F("Reset Body Type {0} to Default", _customize.BodyType.Value);
         if (!ImGuiUtil.DrawDisabledButton(label, new Vector2(_raceSelectorWidth + _framedIconSize.X + ImGui.GetStyle().ItemSpacing.X, 0),
                 string.Empty, _lockedRedraw))
             return;

@@ -34,6 +34,7 @@ public class Glamourer : IDalamudPlugin
     {
         try
         {
+            Loc.Init(pluginInterface);
             _services = StaticServiceManager.CreateProvider(pluginInterface, Log, this);
             Messager  = _services.GetService<MessageService>();
             Dynamis   = _services.GetService<DynamisIpc>();
@@ -147,5 +148,8 @@ public class Glamourer : IDalamudPlugin
     }
 
     public void Dispose()
-        => _services?.Dispose();
+    {
+        _services?.Dispose();
+        Loc.Dispose();
+    }
 }

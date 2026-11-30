@@ -80,9 +80,9 @@ public sealed class PenumbraChangedItemTooltip : IDisposable
             var glasses = _lastItems[bonusSlot.ToSlot() + 2];
             using (_ = !openTooltip ? null : ImRaii.Tooltip())
             {
-                ImGui.TextUnformatted($"{prefix}Right-Click to apply to current actor.");
+                ImGui.TextUnformatted(Loc.F("{0}Right-Click to apply to current actor.", prefix));
                 if (glasses.Valid)
-                    ImGui.TextUnformatted($"{prefix}Control + Right-Click to re-apply {glasses.Name} to current actor.");
+                    ImGui.TextUnformatted(Loc.F("{0}Control + Right-Click to re-apply {1} to current actor.", prefix, glasses.Name));
             }
 
             return;
@@ -98,25 +98,25 @@ public sealed class PenumbraChangedItemTooltip : IDisposable
             case EquipSlot.RFinger:
                 using (_ = !openTooltip ? null : ImRaii.Tooltip())
                 {
-                    ImGui.TextUnformatted($"{prefix}Right-Click to apply to current actor (Right Finger).");
-                    ImGui.TextUnformatted($"{prefix}Shift + Right-Click to apply to current actor (Left Finger).");
+                    ImGui.TextUnformatted(Loc.F("{0}Right-Click to apply to current actor (Right Finger).", prefix));
+                    ImGui.TextUnformatted(Loc.F("{0}Shift + Right-Click to apply to current actor (Left Finger).", prefix));
                     if (last.Valid)
                         ImGui.TextUnformatted(
-                            $"{prefix}Control + Right-Click to re-apply {last.Name} to current actor (Right Finger).");
+                            Loc.F("{0}Control + Right-Click to re-apply {1} to current actor (Right Finger).", prefix, last.Name));
 
                     var last2 = _lastItems[EquipSlot.LFinger.ToIndex()];
                     if (last2.Valid)
                         ImGui.TextUnformatted(
-                            $"{prefix}Shift + Control + Right-Click to re-apply {last.Name} to current actor (Left Finger).");
+                            Loc.F("{0}Shift + Control + Right-Click to re-apply {1} to current actor (Left Finger).", prefix, last.Name));
                 }
 
                 break;
             default:
                 using (_ = !openTooltip ? null : ImRaii.Tooltip())
                 {
-                    ImGui.TextUnformatted($"{prefix}Right-Click to apply to current actor.");
+                    ImGui.TextUnformatted(Loc.F("{0}Right-Click to apply to current actor.", prefix));
                     if (last.Valid)
-                        ImGui.TextUnformatted($"{prefix}Control + Right-Click to re-apply {last.Name} to current actor.");
+                        ImGui.TextUnformatted(Loc.F("{0}Control + Right-Click to re-apply {1} to current actor.", prefix, last.Name));
                 }
 
                 break;
@@ -232,7 +232,7 @@ public sealed class PenumbraChangedItemTooltip : IDisposable
 
                 var customize = _objects.Player.Model.GetCustomize();
                 if (CheckGenderRace(customize, race, gender) && VerifyValue(customize, index, value))
-                    ImGui.TextUnformatted("[Glamourer] Right-Click to apply to current actor.");
+                    ImGui.TextUnformatted(Loc.T("[Glamourer] Right-Click to apply to current actor."));
 
                 return;
             }

@@ -66,8 +66,8 @@ public class SetPanel(
                 var enabled = Selection.Enabled;
                 if (ImUtf8.Checkbox("##Enabled"u8, ref enabled))
                     _manager.SetState(_selector.SelectionIndex, enabled);
-                ImUtf8.LabeledHelpMarker("Enabled"u8,
-                    "Whether the designs in this set should be applied at all. Only one set can be enabled for a character at the same time."u8);
+                ImUtf8.LabeledHelpMarker(Loc.T("Enabled"),
+                    Loc.T("Whether the designs in this set should be applied at all. Only one set can be enabled for a character at the same time."));
             }
 
             using (ImRaii.PushStyle(ImGuiStyleVar.ItemSpacing, spacing))
@@ -75,9 +75,9 @@ public class SetPanel(
                 var useGame = _selector.Selection!.BaseState is AutoDesignSet.Base.Game;
                 if (ImUtf8.Checkbox("##gameState"u8, ref useGame))
                     _manager.ChangeBaseState(_selector.SelectionIndex, useGame ? AutoDesignSet.Base.Game : AutoDesignSet.Base.Current);
-                ImUtf8.LabeledHelpMarker("Use Game State as Base"u8,
-                    "When this is enabled, the designs matching conditions will be applied successively on top of what your character is supposed to look like for the game. "u8
-                  + "Otherwise, they will be applied on top of the characters actual current look using Glamourer."u8);
+                ImUtf8.LabeledHelpMarker(Loc.T("Use Game State as Base"),
+                    Loc.T("When this is enabled, the designs matching conditions will be applied successively on top of what your character is supposed to look like for the game. ")
+                  + Loc.T("Otherwise, they will be applied on top of the characters actual current look using Glamourer."));
             }
         }
 
@@ -93,8 +93,8 @@ public class SetPanel(
                     _config.Save();
                 }
 
-                ImUtf8.LabeledHelpMarker("Show Editing"u8,
-                    "Show options to change the name or the associated character or NPC of this design set."u8);
+                ImUtf8.LabeledHelpMarker(Loc.T("Show Editing"),
+                    Loc.T("Show options to change the name or the associated character or NPC of this design set."));
             }
 
             using (ImRaii.PushStyle(ImGuiStyleVar.ItemSpacing, spacing))
@@ -103,8 +103,8 @@ public class SetPanel(
                 if (ImGui.Checkbox("##resetSettings", ref resetSettings))
                     _manager.ChangeResetSettings(_selector.SelectionIndex, resetSettings);
 
-                ImUtf8.LabeledHelpMarker("Reset Temporary Settings"u8,
-                    "Always reset all temporary settings applied by Glamourer when this automation set is applied, regardless of active designs."u8);
+                ImUtf8.LabeledHelpMarker(Loc.T("Reset Temporary Settings"),
+                    Loc.T("Always reset all temporary settings applied by Glamourer when this automation set is applied, regardless of active designs."));
             }
         }
 
@@ -117,7 +117,7 @@ public class SetPanel(
             var name  = _tempName ?? Selection.Name;
             var flags = _selector.IncognitoMode ? ImGuiInputTextFlags.ReadOnly | ImGuiInputTextFlags.Password : ImGuiInputTextFlags.None;
             ImGui.SetNextItemWidth(330 * ImGuiHelpers.GlobalScale);
-            if (ImGui.InputText("Rename Set##Name", ref name, 128, flags))
+            if (ImGui.InputText(Loc.T("Rename Set##Name"), ref name, 128, flags))
                 _tempName = name;
 
             if (ImGui.IsItemDeactivated())
@@ -170,26 +170,26 @@ public class SetPanel(
 
         if (singleRow)
         {
-            ImUtf8.TableSetupColumn("Design"u8, ImGuiTableColumnFlags.WidthFixed, 220 * ImGuiHelpers.GlobalScale);
+            ImUtf8.TableSetupColumn(Loc.T("Design"), ImGuiTableColumnFlags.WidthFixed, 220 * ImGuiHelpers.GlobalScale);
             if (_config.ShowAllAutomatedApplicationRules)
-                ImUtf8.TableSetupColumn("Application"u8, ImGuiTableColumnFlags.WidthFixed,
+                ImUtf8.TableSetupColumn(Loc.T("Application"), ImGuiTableColumnFlags.WidthFixed,
                     6 * ImGui.GetFrameHeight() + 10 * ImGuiHelpers.GlobalScale);
             else
-                ImUtf8.TableSetupColumn("Use"u8, ImGuiTableColumnFlags.WidthFixed, ImGui.CalcTextSize("Use").X);
+                ImUtf8.TableSetupColumn(Loc.T("Use"), ImGuiTableColumnFlags.WidthFixed, ImGui.CalcTextSize(Loc.T("Use")).X);
         }
         else
         {
-            ImUtf8.TableSetupColumn("Design / Job Restrictions"u8, ImGuiTableColumnFlags.WidthFixed,
+            ImUtf8.TableSetupColumn(Loc.T("Design / Job Restrictions"), ImGuiTableColumnFlags.WidthFixed,
                 250 * ImGuiHelpers.GlobalScale - (ImGui.GetScrollMaxY() > 0 ? ImGui.GetStyle().ScrollbarSize : 0));
             if (_config.ShowAllAutomatedApplicationRules)
-                ImUtf8.TableSetupColumn("Application"u8, ImGuiTableColumnFlags.WidthFixed,
+                ImUtf8.TableSetupColumn(Loc.T("Application"), ImGuiTableColumnFlags.WidthFixed,
                     3 * ImGui.GetFrameHeight() + 4 * ImGuiHelpers.GlobalScale);
             else
-                ImUtf8.TableSetupColumn("Use"u8, ImGuiTableColumnFlags.WidthFixed, ImGui.CalcTextSize("Use").X);
+                ImUtf8.TableSetupColumn(Loc.T("Use"), ImGuiTableColumnFlags.WidthFixed, ImGui.CalcTextSize(Loc.T("Use")).X);
         }
 
         if (singleRow)
-            ImUtf8.TableSetupColumn("Job Restrictions"u8, ImGuiTableColumnFlags.WidthStretch);
+            ImUtf8.TableSetupColumn(Loc.T("Job Restrictions"), ImGuiTableColumnFlags.WidthStretch);
 
         if (_config.ShowUnlockedItemWarnings)
             ImUtf8.TableSetupColumn(""u8, ImGuiTableColumnFlags.WidthFixed, 2 * ImGui.GetFrameHeight() + 4 * ImGuiHelpers.GlobalScale);
@@ -201,8 +201,8 @@ public class SetPanel(
             ImGui.TableNextColumn();
             var keyValid = _config.DeleteDesignModifier.IsActive();
             var tt = keyValid
-                ? "Remove this design from the set."
-                : $"Remove this design from the set.\nHold {_config.DeleteDesignModifier} to remove.";
+                ? Loc.T("Remove this design from the set.")
+                : Loc.F("Remove this design from the set.\nHold {0} to remove.", _config.DeleteDesignModifier);
 
             if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Trash.ToIconString(), new Vector2(ImGui.GetFrameHeight()), tt, !keyValid, true))
                 _endAction = () => _manager.DeleteDesign(Selection, idx);
@@ -236,7 +236,7 @@ public class SetPanel(
 
         ImGui.TableNextColumn();
         ImGui.TableNextColumn();
-        ImUtf8.TextFrameAligned("New"u8);
+        ImUtf8.TextFrameAligned(Loc.T("New"));
         ImGui.TableNextColumn();
         _designCombo.Draw(Selection, null, -1);
         ImGui.TableNextRow();
@@ -254,21 +254,21 @@ public class SetPanel(
             var count = design.AllLinks(true).Count();
             if (count > 1)
             {
-                sb.AppendLine($"This design contains {count - 1} links to other designs.");
+                sb.AppendLine(Loc.F("This design contains {0} links to other designs.", count - 1));
                 highlight = ColorId.HeaderButtons.Value();
             }
 
             count = d.AssociatedMods.Count;
             if (count > 0)
             {
-                sb.AppendLine($"This design contains {count} mod associations.");
+                sb.AppendLine(Loc.F("This design contains {0} mod associations.", count));
                 highlight = ColorId.ModdedItemMarker.Value();
             }
 
             count = design.GetMaterialData().Count(p => p.Item2.Enabled);
             if (count > 0)
             {
-                sb.AppendLine($"This design contains {count} enabled advanced dyes.");
+                sb.AppendLine(Loc.F("This design contains {0} enabled advanced dyes.", count));
                 highlight = ColorId.AdvancedDyeActive.Value();
             }
         }
@@ -289,13 +289,13 @@ public class SetPanel(
     private void DrawConditions(AutoDesign design, int idx)
     {
         var usingGearset = design.GearsetIndex >= 0;
-        if (ImUtf8.Button($"{(usingGearset ? "Gearset:" : "Jobs:")}##usingGearset"))
+        if (ImUtf8.Button(Loc.T(usingGearset ? "Gearset:" : "Jobs:") + "##usingGearset"))
         {
             usingGearset = !usingGearset;
             _manager.ChangeGearsetCondition(Selection, idx, (short)(usingGearset ? 0 : -1));
         }
 
-        ImUtf8.HoverTooltip("Click to switch between Job and Gearset restrictions."u8);
+        ImUtf8.HoverTooltip(Loc.T("Click to switch between Job and Gearset restrictions."));
 
         ImGui.SameLine(0, ImGui.GetStyle().ItemInnerSpacing.X);
         if (usingGearset)
@@ -349,21 +349,21 @@ public class SetPanel(
 
             var item = designData.Item(slot);
             if (!_itemUnlocks.IsUnlocked(item.Id, out _))
-                sb.AppendLine($"{item.Name} in {slot.ToName()} slot is not unlocked. Consider obtaining it via gameplay means!");
+                sb.AppendLine(Loc.F("{0} in {1} slot is not unlocked. Consider obtaining it via gameplay means!", item.Name, slot.ToName()));
         }
 
         using var style = ImRaii.PushStyle(ImGuiStyleVar.ItemSpacing, new Vector2(2 * ImGuiHelpers.GlobalScale, 0));
 
         var tt = _config.UnlockedItemMode
-            ? "\nThese items will be skipped when applied automatically.\n\nTo change this, disable the Obtained Item Mode setting."
+            ? Loc.T("\nThese items will be skipped when applied automatically.\n\nTo change this, disable the Obtained Item Mode setting.")
             : string.Empty;
-        DrawWarning(sb, _config.UnlockedItemMode ? 0xA03030F0 : 0x0, size, tt, "All equipment to be applied is unlocked.");
+        DrawWarning(sb, _config.UnlockedItemMode ? 0xA03030F0 : 0x0, size, tt, Loc.T("All equipment to be applied is unlocked."));
 
         sb.Clear();
         var sb2       = new StringBuilder();
         var customize = designData.Customize;
         if (!designData.IsHuman)
-            sb.AppendLine("The base model id can not be changed automatically to something non-human.");
+            sb.AppendLine(Loc.T("The base model id can not be changed automatically to something non-human."));
 
         var set = _customizations.Manager.GetSet(customize.Clan, customize.Gender);
         foreach (var type in CustomizationExtensions.All)
@@ -373,19 +373,19 @@ public class SetPanel(
                 continue;
 
             if (flag.RequiresRedraw())
-                sb.AppendLine($"{type.ToDefaultName()} Customization should not be changed automatically.");
+                sb.AppendLine(Loc.F("{0} Customization should not be changed automatically.", type.ToDefaultName()));
             else if (type is CustomizeIndex.Hairstyle or CustomizeIndex.FacePaint
                   && set.DataByValue(type, customize[type], out var data, customize.Face) >= 0
                   && !_customizeUnlocks.IsUnlocked(data!.Value, out _))
                 sb2.AppendLine(
-                    $"{type.ToDefaultName()} Customization {_customizeUnlocks.Unlockable[data.Value].Name} is not unlocked but should be applied.");
+                    Loc.F("{0} Customization {1} is not unlocked but should be applied.", type.ToDefaultName(), _customizeUnlocks.Unlockable[data.Value].Name));
         }
 
         ImGui.SameLine();
         tt = _config.UnlockedItemMode
-            ? "\nThese customizations will be skipped when applied automatically.\n\nTo change this, disable the Obtained Item Mode setting."
+            ? Loc.T("\nThese customizations will be skipped when applied automatically.\n\nTo change this, disable the Obtained Item Mode setting.")
             : string.Empty;
-        DrawWarning(sb2, _config.UnlockedItemMode ? 0xA03030F0 : 0x0, size, tt, "All customizations to be applied are unlocked.");
+        DrawWarning(sb2, _config.UnlockedItemMode ? 0xA03030F0 : 0x0, size, tt, Loc.T("All customizations to be applied are unlocked."));
         ImGui.SameLine();
         return;
 
@@ -431,7 +431,7 @@ public class SetPanel(
         {
             if (source)
             {
-                ImUtf8.Text($"Moving design #{index + 1:D2}...");
+                ImUtf8.Text(Loc.F("Moving design #{0:D2}...", index + 1));
                 if (ImGui.SetDragDropPayload(dragDropLabel, null, 0))
                 {
                     _dragIndex                 = index;
@@ -454,7 +454,7 @@ public class SetPanel(
         }
 
         style.Pop();
-        ImUtf8.HoverTooltip("Toggle all application modes at once."u8);
+        ImUtf8.HoverTooltip(Loc.T("Toggle all application modes at once."));
         if (_config.ShowAllAutomatedApplicationRules)
         {
             void Box(int idx)
@@ -491,19 +491,19 @@ public class SetPanel(
         _identifierDrawer.DrawName(200 - ImGui.GetStyle().ItemSpacing.X);
         _identifierDrawer.DrawNpcs(330);
         var buttonWidth = new Vector2(165 * ImGuiHelpers.GlobalScale - ImGui.GetStyle().ItemSpacing.X / 2, 0);
-        if (ImUtf8.ButtonEx("Set to Character"u8, string.Empty, buttonWidth, !_identifierDrawer.CanSetPlayer))
+        if (ImUtf8.ButtonEx(Loc.T("Set to Character"), string.Empty, buttonWidth, !_identifierDrawer.CanSetPlayer))
             _manager.ChangeIdentifier(setIndex, _identifierDrawer.PlayerIdentifier);
         ImGui.SameLine();
-        if (ImUtf8.ButtonEx("Set to NPC"u8, string.Empty, buttonWidth, !_identifierDrawer.CanSetNpc))
+        if (ImUtf8.ButtonEx(Loc.T("Set to NPC"), string.Empty, buttonWidth, !_identifierDrawer.CanSetNpc))
             _manager.ChangeIdentifier(setIndex, _identifierDrawer.NpcIdentifier);
 
-        if (ImUtf8.ButtonEx("Set to Retainer"u8, string.Empty, buttonWidth, !_identifierDrawer.CanSetRetainer))
+        if (ImUtf8.ButtonEx(Loc.T("Set to Retainer"), string.Empty, buttonWidth, !_identifierDrawer.CanSetRetainer))
             _manager.ChangeIdentifier(setIndex, _identifierDrawer.RetainerIdentifier);
         ImGui.SameLine();
-        if (ImUtf8.ButtonEx("Set to Mannequin"u8, string.Empty, buttonWidth, !_identifierDrawer.CanSetRetainer))
+        if (ImUtf8.ButtonEx(Loc.T("Set to Mannequin"), string.Empty, buttonWidth, !_identifierDrawer.CanSetRetainer))
             _manager.ChangeIdentifier(setIndex, _identifierDrawer.MannequinIdentifier);
 
-        if (ImUtf8.ButtonEx("Set to Owned NPC"u8, string.Empty, buttonWidth, !_identifierDrawer.CanSetOwned))
+        if (ImUtf8.ButtonEx(Loc.T("Set to Owned NPC"), string.Empty, buttonWidth, !_identifierDrawer.CanSetOwned))
             _manager.ChangeIdentifier(setIndex, _identifierDrawer.OwnedIdentifier);
     }
 
@@ -515,7 +515,7 @@ public class SetPanel(
             CurrentSelection    = design.Jobs;
             CurrentSelectionIdx = jobs.JobGroups.Values.IndexOf(j => j.Id == design.Jobs.Id);
             if (Draw("##JobGroups", design.Jobs.Name,
-                    "Select for which job groups this design should be applied.\nControl + Right-Click to set to all classes.",
+                    Loc.T("Select for which job groups this design should be applied.\nControl + Right-Click to set to all classes."),
                     ImGui.GetContentRegionAvail().X, ImGui.GetTextLineHeightWithSpacing())
              && CurrentSelectionIdx >= 0)
                 manager.ChangeJobCondition(set, autoDesignIndex, CurrentSelection);

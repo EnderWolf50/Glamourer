@@ -283,7 +283,7 @@ public class PenumbraService : IDisposable
             return;
 
         if (_openModPage!.Invoke(TabType.Mods, mod.DirectoryName, mod.Name) == PenumbraApiEc.ModMissing)
-            Glamourer.Messager.NotificationMessage($"Could not open the mod {mod.Name}, no fitting mod was found in your Penumbra install.",
+            Glamourer.Messager.NotificationMessage(Loc.F("Could not open the mod {0}, no fitting mod was found in your Penumbra install.", mod.Name),
                 NotificationType.Info, false);
     }
 

@@ -64,7 +64,7 @@ public class CustomizeParameterDrawer(Configuration config, PaletteImport import
     private void DrawPaletteCombo()
     {
         using var id    = ImRaii.PushId("Palettes");
-        using var combo = ImRaii.Combo("##import", _paletteName.Length > 0 ? _paletteName : "Select Palette...");
+        using var combo = ImRaii.Combo("##import", _paletteName.Length > 0 ? _paletteName : Loc.T("Select Palette..."));
         if (!combo)
             return;
 
@@ -90,19 +90,19 @@ public class CustomizeParameterDrawer(Configuration config, PaletteImport import
 
         ImGui.SameLine(0, spacing);
         var value = true;
-        if (ImGui.Checkbox("Show Import", ref value))
+        if (ImGui.Checkbox(Loc.T("Show Import"), ref value))
         {
             config.ShowPalettePlusImport = false;
             config.Save();
         }
 
-        ImGuiUtil.HoverTooltip("Hide the Palette+ Import bar from all designs. You can re-enable it in Glamourers interface settings.");
+        ImGuiUtil.HoverTooltip(Loc.T("Hide the Palette+ Import bar from all designs. You can re-enable it in Glamourers interface settings."));
 
         var buttonWidth = new Vector2((_width - spacing) / 2, 0);
         var tt = _paletteName.Length > 0
-            ? $"Apply the imported data from the Palette+ palette [{_paletteName}] to this design."
-            : "Please select a palette first.";
-        if (ImGuiUtil.DrawDisabledButton("Apply Import", buttonWidth, tt, _paletteName.Length == 0 || design.WriteProtected()))
+            ? Loc.F("Apply the imported data from the Palette+ palette [{0}] to this design.", _paletteName)
+            : Loc.T("Please select a palette first.");
+        if (ImGuiUtil.DrawDisabledButton(Loc.T("Apply Import"), buttonWidth, tt, _paletteName.Length == 0 || design.WriteProtected()))
         {
             _lastData[design] = design.DesignData.Parameters;
             foreach (var parameter in _flags.Iterate())
@@ -112,9 +112,9 @@ public class CustomizeParameterDrawer(Configuration config, PaletteImport import
         ImGui.SameLine(0, spacing);
         var enabled = _lastData.TryGetValue(design, out var oldData);
         tt = enabled
-            ? $"Revert to the last set of advanced customization parameters of [{design.Name}] before importing."
-            : $"You have not imported any data that could be reverted for [{design.Name}].";
-        if (ImGuiUtil.DrawDisabledButton("Revert Import", buttonWidth, tt, !enabled || design.WriteProtected()))
+            ? Loc.F("Revert to the last set of advanced customization parameters of [{0}] before importing.", design.Name)
+            : Loc.F("You have not imported any data that could be reverted for [{0}].", design.Name);
+        if (ImGuiUtil.DrawDisabledButton(Loc.T("Revert Import"), buttonWidth, tt, !enabled || design.WriteProtected()))
         {
             _lastData.Remove(design);
             foreach (var parameter in CustomizeParameterExtensions.AllFlags)
@@ -132,14 +132,14 @@ public class CustomizeParameterDrawer(Configuration config, PaletteImport import
         DrawColorFormatOptions(withApply);
         var value = config.ShowColorConfig;
         ImGui.SameLine();
-        if (ImGui.Checkbox("Show Config", ref value))
+        if (ImGui.Checkbox(Loc.T("Show Config"), ref value))
         {
             config.ShowColorConfig = value;
             config.Save();
         }
 
         ImGuiUtil.HoverTooltip(
-            "Hide the color configuration options from the Advanced Customization panel. You can re-enable it in Glamourers interface settings.");
+            Loc.T("Hide the color configuration options from the Advanced Customization panel. You can re-enable it in Glamourers interface settings."));
     }
 
     private void DrawColorDisplayOptions()
@@ -162,8 +162,8 @@ public class CustomizeParameterDrawer(Configuration config, PaletteImport import
     private void DrawColorFormatOptions(bool withApply)
     {
         var width = _width
-          - (ImGui.CalcTextSize("Float").X
-              + ImGui.CalcTextSize("Integer").X
+          - (ImGui.CalcTextSize(Loc.T("Float")).X
+              + ImGui.CalcTextSize(Loc.T("Integer")).X
               + 2 * (ImGui.GetFrameHeight() + ImGui.GetStyle().ItemSpacing.X)
               + ImGui.GetStyle().ItemInnerSpacing.X
               + ImGui.GetItemRectSize().X);
@@ -171,14 +171,14 @@ public class CustomizeParameterDrawer(Configuration config, PaletteImport import
             width -= ImGui.GetFrameHeight() + ImGui.GetStyle().ItemInnerSpacing.X;
 
         ImGui.SameLine(0, width);
-        if (ImGui.RadioButton("Float", config.UseFloatForColors) && !config.UseFloatForColors)
+        if (ImGui.RadioButton(Loc.T("Float"), config.UseFloatForColors) && !config.UseFloatForColors)
         {
             config.UseFloatForColors = true;
             config.Save();
         }
 
         ImGui.SameLine();
-        if (ImGui.RadioButton("Integer", !config.UseFloatForColors) && config.UseFloatForColors)
+        if (ImGui.RadioButton(Loc.T("Integer"), !config.UseFloatForColors) && config.UseFloatForColors)
         {
             config.UseFloatForColors = false;
             config.Save();
@@ -199,7 +199,7 @@ public class CustomizeParameterDrawer(Configuration config, PaletteImport import
         }
 
         if (noHighlights)
-            ImGuiUtil.HoverTooltip("Highlights are disabled in your regular customizations.", ImGuiHoveredFlags.AllowWhenDisabled);
+            ImGuiUtil.HoverTooltip(Loc.T("Highlights are disabled in your regular customizations."), ImGuiHoveredFlags.AllowWhenDisabled);
 
         DrawRevert(data);
 
@@ -248,7 +248,7 @@ public class CustomizeParameterDrawer(Configuration config, PaletteImport import
         {
             if (ImGui.SliderFloat("##value", ref value, -100f, 300, "%.2f"))
                 data.ChangeParameter(new CustomizeParameterValue(value / 100f));
-            ImGuiUtil.HoverTooltip("You can control-click this to enter arbitrary values by hand instead of dragging.");
+            ImGuiUtil.HoverTooltip(Loc.T("You can control-click this to enter arbitrary values by hand instead of dragging."));
         }
 
         DrawRevert(data);
@@ -264,12 +264,12 @@ public class CustomizeParameterDrawer(Configuration config, PaletteImport import
         if (ImGui.IsItemClicked(ImGuiMouseButton.Right) && ImGui.GetIO().KeyCtrl)
             data.ChangeParameter(data.GameValue);
 
-        ImGuiUtil.HoverTooltip("Hold Control and Right-click to revert to game values.");
+        ImGuiUtil.HoverTooltip(Loc.T("Hold Control and Right-click to revert to game values."));
     }
 
     private static void DrawApply(in CustomizeParameterDrawData data)
     {
-        if (UiHelpers.DrawCheckbox("##apply", "Apply this custom parameter when applying the Design.", data.CurrentApply, out var enabled,
+        if (UiHelpers.DrawCheckbox("##apply", Loc.T("Apply this custom parameter when applying the Design."), data.CurrentApply, out var enabled,
                 data.Locked))
             data.ChangeApplyParameter(enabled);
     }
@@ -305,11 +305,11 @@ public class CustomizeParameterDrawer(Configuration config, PaletteImport import
     private void DrawCopyPasteButtons(in CustomizeParameterDrawData data, bool locked)
     {
         if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Copy.ToIconString(), new Vector2(ImGui.GetFrameHeight()),
-                "Copy this color for later use.", false, true))
+                Loc.T("Copy this color for later use."), false, true))
             _copy = data.CurrentValue;
         ImGui.SameLine(0, ImGui.GetStyle().ItemInnerSpacing.X);
         if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Paste.ToIconString(), new Vector2(ImGui.GetFrameHeight()),
-                _copy.HasValue ? "Paste the currently copied value." : "No value copied yet.", locked || !_copy.HasValue, true))
+                _copy.HasValue ? Loc.T("Paste the currently copied value.") : Loc.T("No value copied yet."), locked || !_copy.HasValue, true))
             data.ChangeParameter(_copy!.Value);
     }
 }

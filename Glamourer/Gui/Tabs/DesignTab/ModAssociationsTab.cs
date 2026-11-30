@@ -27,10 +27,10 @@ public class ModAssociationsTab(PenumbraService penumbra, DesignFileSystemSelect
             return;
 
         ImGuiUtil.HoverTooltip(
-            "This tab can store information about specific mods associated with this design.\n\n"
-          + "It does NOT change any mod settings automatically, though there is functionality to apply desired mod settings manually.\n"
-          + "You can also use it to quickly open the associated mod page in Penumbra.\n\n"
-          + "It is not feasible to apply those changes automatically in general cases, since there would be no way to revert those changes, handle multiple designs applying at once, etc.");
+            Loc.T("This tab can store information about specific mods associated with this design.\n\n")
+          + Loc.T("It does NOT change any mod settings automatically, though there is functionality to apply desired mod settings manually.\n")
+          + Loc.T("You can also use it to quickly open the associated mod page in Penumbra.\n\n")
+          + Loc.T("It is not feasible to apply those changes automatically in general cases, since there would be no way to revert those changes, handle multiple designs applying at once, etc."));
         if (!h)
             return;
 
@@ -42,24 +42,24 @@ public class ModAssociationsTab(PenumbraService penumbra, DesignFileSystemSelect
     private void DrawCopyButtons()
     {
         var size = new Vector2((ImGui.GetContentRegionAvail().X - 2 * ImGui.GetStyle().ItemSpacing.X) / 3, 0);
-        if (ImGui.Button("Copy All to Clipboard", size))
+        if (ImGui.Button(Loc.T("Copy All to Clipboard"), size))
             _copy = selector.Selected!.AssociatedMods.Select(kvp => (kvp.Key, kvp.Value)).ToArray();
 
         ImGui.SameLine();
 
-        if (ImGuiUtil.DrawDisabledButton("Add from Clipboard", size,
+        if (ImGuiUtil.DrawDisabledButton(Loc.T("Add from Clipboard"), size,
                 _copy != null
-                    ? $"Add {_copy.Length} mod association(s) from clipboard."
-                    : "Copy some mod associations to the clipboard, first.", _copy == null))
+                    ? Loc.F("Add {0} mod association(s) from clipboard.", _copy.Length)
+                    : Loc.T("Copy some mod associations to the clipboard, first."), _copy == null))
             foreach (var (mod, setting) in _copy!)
                 manager.UpdateMod(selector.Selected!, mod, setting);
 
         ImGui.SameLine();
 
-        if (ImGuiUtil.DrawDisabledButton("Set from Clipboard", size,
+        if (ImGuiUtil.DrawDisabledButton(Loc.T("Set from Clipboard"), size,
                 _copy != null
-                    ? $"Set {_copy.Length} mod association(s) from clipboard and discard existing."
-                    : "Copy some mod associations to the clipboard, first.", _copy == null))
+                    ? Loc.F("Set {0} mod association(s) from clipboard and discard existing.", _copy.Length)
+                    : Loc.T("Copy some mod associations to the clipboard, first."), _copy == null))
         {
             while (selector.Selected!.AssociatedMods.Count > 0)
                 manager.RemoveMod(selector.Selected!, selector.Selected!.AssociatedMods.Keys[0]);
@@ -73,7 +73,7 @@ public class ModAssociationsTab(PenumbraService penumbra, DesignFileSystemSelect
         var (id, name) = penumbra.CurrentCollection;
         if (config.Ephemeral.IncognitoMode)
             name = id.ShortGuid();
-        if (ImGuiUtil.DrawDisabledButton($"Try Applying All Associated Mods to {name}##applyAll",
+        if (ImGuiUtil.DrawDisabledButton(Loc.F("Try Applying All Associated Mods to {0}##applyAll", name),
                 new Vector2(ImGui.GetContentRegionAvail().X, 0), string.Empty, id == Guid.Empty))
             ApplyAll();
     }
@@ -81,8 +81,8 @@ public class ModAssociationsTab(PenumbraService penumbra, DesignFileSystemSelect
     public void DrawApplyButton()
     {
         var (id, name) = penumbra.CurrentCollection;
-        if (ImGuiUtil.DrawDisabledButton("Apply Mod Associations", Vector2.Zero,
-                $"Try to apply all associated mod settings to Penumbras current collection {name}",
+        if (ImGuiUtil.DrawDisabledButton(Loc.T("Apply Mod Associations"), Vector2.Zero,
+                Loc.F("Try to apply all associated mod settings to Penumbras current collection {0}", name),
                 selector.Selected!.AssociatedMods.Count == 0 || id == Guid.Empty))
             ApplyAll();
     }
@@ -101,12 +101,12 @@ public class ModAssociationsTab(PenumbraService penumbra, DesignFileSystemSelect
 
         ImUtf8.TableSetupColumn("##Buttons"u8, ImGuiTableColumnFlags.WidthFixed,
             ImGui.GetFrameHeight() * 3 + ImGui.GetStyle().ItemInnerSpacing.X * 2);
-        ImUtf8.TableSetupColumn("Mod Name"u8, ImGuiTableColumnFlags.WidthStretch);
+        ImUtf8.TableSetupColumn(Loc.T("Mod Name"), ImGuiTableColumnFlags.WidthStretch);
         if (config.UseTemporarySettings)
-            ImUtf8.TableSetupColumn("Remove"u8, ImGuiTableColumnFlags.WidthFixed, ImUtf8.CalcTextSize("Remove"u8).X);
-        ImUtf8.TableSetupColumn("Inherit"u8,   ImGuiTableColumnFlags.WidthFixed, ImUtf8.CalcTextSize("Inherit"u8).X);
-        ImUtf8.TableSetupColumn("State"u8,     ImGuiTableColumnFlags.WidthFixed, ImUtf8.CalcTextSize("State"u8).X);
-        ImUtf8.TableSetupColumn("Priority"u8,  ImGuiTableColumnFlags.WidthFixed, ImUtf8.CalcTextSize("Priority"u8).X);
+            ImUtf8.TableSetupColumn(Loc.T("Remove"), ImGuiTableColumnFlags.WidthFixed, ImUtf8.CalcTextSize(Loc.T("Remove")).X);
+        ImUtf8.TableSetupColumn(Loc.T("Inherit"),   ImGuiTableColumnFlags.WidthFixed, ImUtf8.CalcTextSize(Loc.T("Inherit")).X);
+        ImUtf8.TableSetupColumn(Loc.T("State"),     ImGuiTableColumnFlags.WidthFixed, ImUtf8.CalcTextSize(Loc.T("State")).X);
+        ImUtf8.TableSetupColumn(Loc.T("Priority"),  ImGuiTableColumnFlags.WidthFixed, ImUtf8.CalcTextSize(Loc.T("Priority")).X);
         ImUtf8.TableSetupColumn("##Options"u8, ImGuiTableColumnFlags.WidthFixed, ImUtf8.CalcTextSize("Applym"u8).X);
         ImGui.TableHeadersRow();
 
@@ -139,21 +139,21 @@ public class ModAssociationsTab(PenumbraService penumbra, DesignFileSystemSelect
         var canDelete = config.DeleteDesignModifier.IsActive();
         if (canDelete)
         {
-            if (ImUtf8.IconButton(FontAwesomeIcon.Trash, "Delete this mod from associations."u8))
+            if (ImUtf8.IconButton(FontAwesomeIcon.Trash, Loc.T("Delete this mod from associations."), default, false))
                 removedMod = mod;
         }
         else
         {
-            ImUtf8.IconButton(FontAwesomeIcon.Trash, $"Delete this mod from associations.\nHold {config.DeleteDesignModifier} to delete.",
+            ImUtf8.IconButton(FontAwesomeIcon.Trash, Loc.F("Delete this mod from associations.\nHold {0} to delete.", config.DeleteDesignModifier),
                 disabled: true);
         }
 
         ImUtf8.SameLineInner();
-        if (ImUtf8.IconButton(FontAwesomeIcon.Clipboard, "Copy this mod setting to clipboard."u8))
+        if (ImUtf8.IconButton(FontAwesomeIcon.Clipboard, Loc.T("Copy this mod setting to clipboard."), default, false))
             _copy = [(mod, settings)];
 
         ImUtf8.SameLineInner();
-        ImUtf8.IconButton(FontAwesomeIcon.RedoAlt, "Update the settings of this mod association."u8);
+        ImUtf8.IconButton(FontAwesomeIcon.RedoAlt, Loc.T("Update the settings of this mod association."), default, false);
         if (ImGui.IsItemHovered())
         {
             var newSettings = penumbra.GetModSettings(mod, out var source);
@@ -163,17 +163,17 @@ public class ModAssociationsTab(PenumbraService penumbra, DesignFileSystemSelect
             using var style = ImRaii.PushStyle(ImGuiStyleVar.PopupBorderSize, 2 * ImGuiHelpers.GlobalScale);
             using var tt    = ImUtf8.Tooltip();
             if (source.Length > 0)
-                ImUtf8.Text($"Using temporary settings made by {source}.");
+                ImUtf8.Text(Loc.F("Using temporary settings made by {0}.", source));
             ImGui.Separator();
             var namesDifferent = mod.Name != mod.DirectoryName;
             ImGui.Dummy(new Vector2(300 * ImGuiHelpers.GlobalScale, 0));
             using (ImRaii.Group())
             {
                 if (namesDifferent)
-                    ImUtf8.Text("Directory Name"u8);
-                ImUtf8.Text("Force Inherit"u8);
-                ImUtf8.Text("Enabled"u8);
-                ImUtf8.Text("Priority"u8);
+                    ImUtf8.Text(Loc.T("Directory Name"));
+                ImUtf8.Text(Loc.T("Force Inherit"));
+                ImUtf8.Text(Loc.T("Enabled"));
+                ImUtf8.Text(Loc.T("Priority"));
                 ModCombo.DrawSettingsLeft(newSettings);
             }
 
@@ -195,7 +195,7 @@ public class ModAssociationsTab(PenumbraService penumbra, DesignFileSystemSelect
         if (ImUtf8.Selectable($"{mod.Name}##name"))
             penumbra.OpenModPage(mod);
         if (ImGui.IsItemHovered())
-            ImGui.SetTooltip($"Mod Directory:    {mod.DirectoryName}\n\nClick to open mod page in Penumbra.");
+            ImGui.SetTooltip(Loc.F("Mod Directory:    {0}\n\nClick to open mod page in Penumbra.", mod.DirectoryName));
         if (config.UseTemporarySettings)
         {
             ImGui.TableNextColumn();
@@ -203,14 +203,14 @@ public class ModAssociationsTab(PenumbraService penumbra, DesignFileSystemSelect
             if (TwoStateCheckbox.Instance.Draw("##Remove"u8, ref remove))
                 updatedMod = (mod, settings with { Remove = remove });
             ImUtf8.HoverTooltip(
-                "Remove any temporary settings applied by Glamourer instead of applying the configured settings. Only works when using temporary settings, ignored otherwise."u8);
+                Loc.T("Remove any temporary settings applied by Glamourer instead of applying the configured settings. Only works when using temporary settings, ignored otherwise."));
         }
 
         ImGui.TableNextColumn();
         var inherit = settings.ForceInherit;
         if (TwoStateCheckbox.Instance.Draw("##ForceInherit"u8, ref inherit))
             updatedMod = (mod, settings with { ForceInherit = inherit });
-        ImUtf8.HoverTooltip("Force the mod to inherit its settings from inherited collections."u8);
+        ImUtf8.HoverTooltip(Loc.T("Force the mod to inherit its settings from inherited collections."));
         ImGui.TableNextColumn();
         var enabled = settings.Enabled;
         if (TwoStateCheckbox.Instance.Draw("##Enabled"u8, ref enabled))
@@ -222,7 +222,7 @@ public class ModAssociationsTab(PenumbraService penumbra, DesignFileSystemSelect
         if (ImUtf8.InputScalarOnDeactivated("##Priority"u8, ref priority))
             updatedMod = (mod, settings with { Priority = priority });
         ImGui.TableNextColumn();
-        if (ImGuiUtil.DrawDisabledButton("Apply", new Vector2(ImGui.GetContentRegionAvail().X, 0), string.Empty,
+        if (ImGuiUtil.DrawDisabledButton(Loc.T("Apply"), new Vector2(ImGui.GetContentRegionAvail().X, 0), string.Empty,
                 !penumbra.Available))
         {
             var text = penumbra.SetMod(mod, settings, StateSource.Manual, false);
@@ -239,7 +239,7 @@ public class ModAssociationsTab(PenumbraService penumbra, DesignFileSystemSelect
             return;
 
         using var t = ImRaii.Tooltip();
-        ImGui.TextUnformatted("This will also try to apply the following settings to the current collection:");
+        ImGui.TextUnformatted(Loc.T("This will also try to apply the following settings to the current collection:"));
 
         ImGui.NewLine();
         using (var _ = ImRaii.Group())
@@ -259,16 +259,16 @@ public class ModAssociationsTab(PenumbraService penumbra, DesignFileSystemSelect
         var currentName = _modCombo.CurrentSelection.Mod.Name;
         ImGui.TableNextColumn();
         var tt = currentName.IsNullOrEmpty()
-            ? "Please select a mod first."
+            ? Loc.T("Please select a mod first.")
             : selector.Selected!.AssociatedMods.ContainsKey(_modCombo.CurrentSelection.Mod)
-                ? "The design already contains an association with the selected mod."
+                ? Loc.T("The design already contains an association with the selected mod.")
                 : string.Empty;
 
         if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Plus.ToIconString(), new Vector2(ImGui.GetFrameHeight()), tt, tt.Length > 0,
                 true))
             manager.AddMod(selector.Selected!, _modCombo.CurrentSelection.Mod, _modCombo.CurrentSelection.Settings);
         ImGui.TableNextColumn();
-        _modCombo.Draw("##new", currentName.IsNullOrEmpty() ? "Select new Mod..." : currentName, string.Empty,
+        _modCombo.Draw("##new", currentName.IsNullOrEmpty() ? Loc.T("Select new Mod...") : currentName, string.Empty,
             ImGui.GetContentRegionAvail().X, ImGui.GetTextLineHeight());
     }
 }

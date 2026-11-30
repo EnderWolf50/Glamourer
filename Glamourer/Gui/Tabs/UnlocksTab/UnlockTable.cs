@@ -28,17 +28,17 @@ public class UnlockTable : Table<EquipItem>, IDisposable
         : base("ItemUnlockTable", new ItemList(items),
             new FavoriteColumn(favorites, @event) { Label = "F" },
             new ModdedColumn(penumbra) { Label            = "M" },
-            new NameColumn(textures, tooltip) { Label     = "Item Name..." },
-            new SlotColumn { Label                        = "Equip Slot" },
-            new TypeColumn { Label                        = "Item Type..." },
-            new UnlockDateColumn(itemUnlocks) { Label     = "Unlocked" },
-            new ItemIdColumn { Label                      = "Item Id..." },
-            new ModelDataColumn(items) { Label            = "Model Data..." },
-            new JobColumn(jobs) { Label                   = "Jobs" },
+            new NameColumn(textures, tooltip) { Label     = Loc.T("Item Name...") },
+            new SlotColumn { Label                        = Loc.T("Equip Slot") },
+            new TypeColumn { Label                        = Loc.T("Item Type...") },
+            new UnlockDateColumn(itemUnlocks) { Label     = Loc.T("Unlocked") },
+            new ItemIdColumn { Label                      = Loc.T("Item Id...") },
+            new ModelDataColumn(items) { Label            = Loc.T("Model Data...") },
+            new JobColumn(jobs) { Label                   = Loc.T("Jobs") },
             new RequiredLevelColumn { Label               = "Level..." },
-            new DyableColumn { Label                      = "Dye" },
-            new CrestColumn { Label                       = "Crest" },
-            new TradableColumn { Label                    = "Trade" }
+            new DyableColumn { Label                      = Loc.T("Dye") },
+            new CrestColumn { Label                       = Loc.T("Crest") },
+            new TradableColumn { Label                    = Loc.T("Trade") }
         )
     {
         _event    =  @event;
@@ -290,17 +290,17 @@ public class UnlockTable : Table<EquipItem>, IDisposable
         private static string ToString(EquipSlot slot)
             => slot switch
             {
-                EquipSlot.MainHand => "Mainhand",
-                EquipSlot.OffHand  => "Offhand",
-                EquipSlot.Head     => "Head",
-                EquipSlot.Body     => "Body",
-                EquipSlot.Hands    => "Hands",
-                EquipSlot.Legs     => "Legs",
-                EquipSlot.Feet     => "Feet",
-                EquipSlot.Ears     => "Ears",
-                EquipSlot.Neck     => "Neck",
-                EquipSlot.Wrists   => "Wrists",
-                EquipSlot.RFinger  => "Finger",
+                EquipSlot.MainHand => Loc.T("Mainhand"),
+                EquipSlot.OffHand  => Loc.T("Offhand"),
+                EquipSlot.Head     => Loc.T("Head"),
+                EquipSlot.Body     => Loc.T("Body"),
+                EquipSlot.Hands    => Loc.T("Hands"),
+                EquipSlot.Legs     => Loc.T("Legs"),
+                EquipSlot.Feet     => Loc.T("Feet"),
+                EquipSlot.Ears     => Loc.T("Ears"),
+                EquipSlot.Neck     => Loc.T("Neck"),
+                EquipSlot.Wrists   => Loc.T("Wrists"),
+                EquipSlot.RFinger  => Loc.T("Finger"),
                 _                  => string.Empty,
             };
     }
@@ -324,7 +324,7 @@ public class UnlockTable : Table<EquipItem>, IDisposable
                 return;
 
             ImGui.AlignTextToFramePadding();
-            ImGui.TextUnformatted(time == DateTimeOffset.MinValue ? "Always" : time.LocalDateTime.ToString("g"));
+            ImGui.TextUnformatted(time == DateTimeOffset.MinValue ? Loc.T("Always") : time.LocalDateTime.ToString("g"));
         }
 
         public override int Compare(EquipItem lhs, EquipItem rhs)
@@ -368,7 +368,7 @@ public class UnlockTable : Table<EquipItem>, IDisposable
              && _items.ItemData.TryGetValue(item.ItemId, EquipSlot.OffHand, out var offhand))
             {
                 using var tt = ImRaii.Tooltip();
-                ImGui.TextUnformatted("Offhand: " + offhand.ModelString);
+                ImGui.TextUnformatted(Loc.T("Offhand: ") + offhand.ModelString);
             }
         }
 
@@ -460,7 +460,7 @@ public class UnlockTable : Table<EquipItem>, IDisposable
                 r            = true;
             }
 
-            ImUtf8.HoverTooltip("Right-Click to disable all other jobs."u8);
+            ImUtf8.HoverTooltip(Loc.T("Right-Click to disable all other jobs."));
 
             if (idx < _names.Length - 1 && idx % 2 == 0)
                 ImGui.SameLine(ImGui.GetFrameHeight() * 4);
@@ -493,7 +493,7 @@ public class UnlockTable : Table<EquipItem>, IDisposable
 
         public override void DrawColumn(EquipItem item, int idx)
         {
-            var text = $"Unknown {item.JobRestrictions.Id}";
+            var text = Loc.F("Unknown {0}", item.JobRestrictions.Id);
             if (item.JobRestrictions.Id < _jobs.AllJobGroups.Count)
             {
                 var group = _jobs.AllJobGroups[Math.Max((int)item.JobRestrictions.Id, 1)];
@@ -552,7 +552,7 @@ public class UnlockTable : Table<EquipItem>, IDisposable
                 ImGuiUtil.Center(Icon(item));
             }
 
-            ImGuiUtil.HoverTooltip("Whether the item is dyable, and how many slots it has.");
+            ImGuiUtil.HoverTooltip(Loc.T("Whether the item is dyable, and how many slots it has."));
         }
 
         private static string Icon(EquipItem item)
@@ -571,7 +571,7 @@ public class UnlockTable : Table<EquipItem>, IDisposable
     private sealed class TradableColumn : YesNoColumn<EquipItem>
     {
         public TradableColumn()
-            => Tooltip = "Whether the item is tradable.";
+            => Tooltip = Loc.T("Whether the item is tradable.");
 
         protected override bool GetValue(EquipItem item)
             => item.Flags.HasFlag(ItemFlags.IsTradable);
@@ -580,7 +580,7 @@ public class UnlockTable : Table<EquipItem>, IDisposable
     private sealed class CrestColumn : YesNoColumn<EquipItem>
     {
         public CrestColumn()
-            => Tooltip = "Whether a crest can be applied to the item..";
+            => Tooltip = Loc.T("Whether a crest can be applied to the item..");
 
         protected override bool GetValue(EquipItem item)
             => item.Flags.HasFlag(ItemFlags.IsCrestWorthy);

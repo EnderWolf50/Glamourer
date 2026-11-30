@@ -82,7 +82,7 @@ public abstract class DesignComboBase : FilterComboCache<Tuple<IDesignStandIn, s
         if (linkedDesign != null)
             DrawRightAligned(quickDesign.ResolveName(false), linkedDesign.Name.Text, DesignColors.GetColor(linkedDesign));
         else
-            DrawRightAligned(quickDesign.ResolveName(false), "[Nothing]", DesignColors.MissingColor);
+            DrawRightAligned(quickDesign.ResolveName(false), Loc.T("[Nothing]"), DesignColors.MissingColor);
     }
 
     protected bool Draw(IDesignStandIn? currentDesign, string? label, float width)
@@ -90,7 +90,7 @@ public abstract class DesignComboBase : FilterComboCache<Tuple<IDesignStandIn, s
         _currentDesign = currentDesign;
         UpdateCurrentSelection();
         InnerWidth = 400 * ImGuiHelpers.GlobalScale;
-        var  name = label ?? "Select Design Here...";
+        var  name = label ?? Loc.T("Select Design Here...");
         bool ret;
         using (_ = currentDesign != null ? ImRaii.PushColor(ImGuiCol.Text, DesignColors.GetColor(currentDesign as Design)) : null)
         {
@@ -102,7 +102,7 @@ public abstract class DesignComboBase : FilterComboCache<Tuple<IDesignStandIn, s
         {
             if (ImGui.IsItemClicked(ImGuiMouseButton.Right) && ImGui.GetIO().KeyCtrl)
                 TabSelected.Invoke(MainWindow.TabType.Designs, design);
-            ImGuiUtil.HoverTooltip("Control + Right-Click to move to design.");
+            ImGuiUtil.HoverTooltip(Loc.T("Control + Right-Click to move to design."));
         }
 
         QuickSelectedDesignTooltip(currentDesign);
@@ -191,14 +191,14 @@ public abstract class DesignComboBase : FilterComboCache<Tuple<IDesignStandIn, s
         var       linkedDesign = q.CurrentDesign;
         if (linkedDesign != null)
         {
-            ImGui.TextUnformatted("Currently resolving to ");
+            ImGui.TextUnformatted(Loc.T("Currently resolving to "));
             using var color = ImRaii.PushColor(ImGuiCol.Text, DesignColors.GetColor(linkedDesign));
             ImGui.SameLine(0, 0);
             ImGui.TextUnformatted(linkedDesign.Name.Text);
         }
         else
         {
-            ImGui.TextUnformatted("No design selected in the Quick Design Bar.");
+            ImGui.TextUnformatted(Loc.T("No design selected in the Quick Design Bar."));
         }
     }
 
@@ -337,7 +337,7 @@ public sealed class RandomDesignCombo(
     public bool Draw(RandomPredicate.Exact exact, float width)
     {
         var design = GetDesign(exact);
-        return Draw(design, design?.ResolveName(Incognito) ?? $"Not Found [{exact.Value.Text}]", width);
+        return Draw(design, design?.ResolveName(Incognito) ?? Loc.F("Not Found [{0}]", exact.Value.Text), width);
     }
 
     public bool Draw(IDesignStandIn? design, float width)

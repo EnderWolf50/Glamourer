@@ -57,7 +57,7 @@ public class SetSelector : IDisposable
         => GetSetName(Selection, SelectionIndex);
 
     public string GetSetName(AutoDesignSet? set, int index)
-        => set == null ? "No Selection" : IncognitoMode ? $"Auto Design Set #{index + 1}" : set.Name;
+        => set == null ? Loc.T("No Selection") : IncognitoMode ? Loc.F("Auto Design Set #{0}", index + 1) : set.Name;
 
     private void OnAutomationChange(AutomationChanged.Type type, AutoDesignSet? set, object? data)
     {
@@ -160,7 +160,7 @@ public class SetSelector : IDisposable
         ImGui.GetWindowDrawList().AddLine(pos, pos with { Y = ImGui.GetItemRectMax().Y }, ImGui.GetColorU32(ImGuiCol.Border),
             ImGuiHelpers.GlobalScale);
 
-        ImGuiUtil.HoverTooltip("Filter to show only enabled or disabled sets.");
+        ImGuiUtil.HoverTooltip(Loc.T("Filter to show only enabled or disabled sets."));
 
         DrawSelector();
         DrawSelectionButtons();
@@ -224,58 +224,58 @@ public class SetSelector : IDisposable
 
     private static void HelpButton(Vector2 size)
     {
-        if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.QuestionCircle.ToIconString(), size, "How does Automation work?", false, true))
-            ImGui.OpenPopup("Automation Help");
+        if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.QuestionCircle.ToIconString(), size, Loc.T("How does Automation work?"), false, true))
+            ImGui.OpenPopup(Loc.T("Automation Help"));
 
         static void HalfLine()
             => ImGui.Dummy(new Vector2(ImGui.GetTextLineHeight() / 2));
 
-        const string longestLine =
-            "A single set can contain multiple automated designs that apply under different conditions and different parts of their design.";
+        var longestLine =
+            Loc.T("A single set can contain multiple automated designs that apply under different conditions and different parts of their design.");
 
-        ImGuiUtil.HelpPopup("Automation Help",
+        ImGuiUtil.HelpPopup(Loc.T("Automation Help"),
             new Vector2(ImGui.CalcTextSize(longestLine).X + 50 * ImGuiHelpers.GlobalScale, 33 * ImGui.GetTextLineHeightWithSpacing()), () =>
             {
                 HalfLine();
-                ImGui.TextUnformatted("What is Automation?");
-                ImGui.BulletText("Automation helps you to automatically apply Designs to specific characters under specific circumstances.");
+                ImGui.TextUnformatted(Loc.T("What is Automation?"));
+                ImGui.BulletText(Loc.T("Automation helps you to automatically apply Designs to specific characters under specific circumstances."));
                 HalfLine();
 
-                ImGui.TextUnformatted("Automated Design Sets");
-                ImGui.BulletText("First, you create automated design sets. An automated design set can be... ");
+                ImGui.TextUnformatted(Loc.T("Automated Design Sets"));
+                ImGui.BulletText(Loc.T("First, you create automated design sets. An automated design set can be... "));
                 using var indent = ImRaii.PushIndent();
-                ImGuiUtil.BulletTextColored(ColorId.EnabledAutoSet.Value(),  "... enabled, or");
-                ImGuiUtil.BulletTextColored(ColorId.DisabledAutoSet.Value(), "... disabled.");
+                ImGuiUtil.BulletTextColored(ColorId.EnabledAutoSet.Value(),  Loc.T("... enabled, or"));
+                ImGuiUtil.BulletTextColored(ColorId.DisabledAutoSet.Value(), Loc.T("... disabled."));
                 indent.Pop(1);
-                ImGui.BulletText("You can create new, empty automated design sets, or duplicate existing ones.");
-                ImGui.BulletText("You can name automated design sets arbitrarily.");
-                ImGui.BulletText("You can re-order automated design sets via drag & drop in the selector.");
-                ImGui.BulletText("Each automated design set is assigned to exactly one specific character.");
+                ImGui.BulletText(Loc.T("You can create new, empty automated design sets, or duplicate existing ones."));
+                ImGui.BulletText(Loc.T("You can name automated design sets arbitrarily."));
+                ImGui.BulletText(Loc.T("You can re-order automated design sets via drag & drop in the selector."));
+                ImGui.BulletText(Loc.T("Each automated design set is assigned to exactly one specific character."));
                 indent.Push();
-                ImGui.BulletText("On creation, it is assigned to your current Player Character.");
-                ImGui.BulletText("You can assign sets to any players, retainers, mannequins and most human NPCs.");
-                ImGui.BulletText("Only one automated design set can be enabled at the same time for each specific character.");
+                ImGui.BulletText(Loc.T("On creation, it is assigned to your current Player Character."));
+                ImGui.BulletText(Loc.T("You can assign sets to any players, retainers, mannequins and most human NPCs."));
+                ImGui.BulletText(Loc.T("Only one automated design set can be enabled at the same time for each specific character."));
                 indent.Push();
-                ImGui.BulletText("Enabling another automatically disables the prior one.");
+                ImGui.BulletText(Loc.T("Enabling another automatically disables the prior one."));
                 indent.Pop(2);
 
                 HalfLine();
-                ImGui.TextUnformatted("Automated Designs");
+                ImGui.TextUnformatted(Loc.T("Automated Designs"));
                 ImGui.BulletText(longestLine);
                 ImGui.BulletText(
-                    "The order of these automated designs can also be changed via drag & drop, and is relevant for the application.");
-                ImGui.BulletText("Automated designs respect their own, coarse applications rules, and the designs own application rules.");
-                ImGui.BulletText("Automated designs can be configured to be job- or job-group specific and only apply on these jobs, then.");
-                ImGui.BulletText("There is also the special option 'Reset', which can be used to reset remaining slots to the game's values.");
+                    Loc.T("The order of these automated designs can also be changed via drag & drop, and is relevant for the application."));
+                ImGui.BulletText(Loc.T("Automated designs respect their own, coarse applications rules, and the designs own application rules."));
+                ImGui.BulletText(Loc.T("Automated designs can be configured to be job- or job-group specific and only apply on these jobs, then."));
+                ImGui.BulletText(Loc.T("There is also the special option 'Reset', which can be used to reset remaining slots to the game's values."));
                 ImGui.BulletText(
-                    "Automated designs apply from top to bottom, either on top of your characters current state, or its game state.");
-                ImGui.BulletText("For a value to apply, it needs to:");
+                    Loc.T("Automated designs apply from top to bottom, either on top of your characters current state, or its game state."));
+                ImGui.BulletText(Loc.T("For a value to apply, it needs to:"));
                 indent.Push();
-                ImGui.BulletText("Be configured to apply in the design itself.");
-                ImGui.BulletText("Be configured to apply in the automation rules.");
-                ImGui.BulletText("Fulfill the conditions of the automation rules.");
-                ImGui.BulletText("Be a valid value for the current (on its own application) state of the character.");
-                ImGui.BulletText("Not have had anything applied to the same value before from a different design.");
+                ImGui.BulletText(Loc.T("Be configured to apply in the design itself."));
+                ImGui.BulletText(Loc.T("Be configured to apply in the automation rules."));
+                ImGui.BulletText(Loc.T("Fulfill the conditions of the automation rules."));
+                ImGui.BulletText(Loc.T("Be a valid value for the current (on its own application) state of the character."));
+                ImGui.BulletText(Loc.T("Not have had anything applied to the same value before from a different design."));
                 indent.Pop(1);
             });
     }
@@ -286,13 +286,13 @@ public class SetSelector : IDisposable
         if (!id.IsValid)
             id = _objects.Actors.CreatePlayer(ByteString.FromSpanUnsafe("New Design"u8, true, false, true), ushort.MaxValue);
         if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Plus.ToIconString(), size,
-                $"Create a new Automatic Design Set for {id}. The associated player can be changed later.", !id.IsValid, true))
+                Loc.F("Create a new Automatic Design Set for {0}. The associated player can be changed later.", id), !id.IsValid, true))
             _manager.AddDesignSet("New Automation Set", id);
     }
 
     private void DuplicateSetButton(Vector2 size)
     {
-        if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Clone.ToIconString(), size, "Duplicate the current Automatic Design Set.",
+        if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Clone.ToIconString(), size, Loc.T("Duplicate the current Automatic Design Set."),
                 Selection == null, true))
             _manager.DuplicateDesignSet(Selection!);
     }
@@ -303,9 +303,9 @@ public class SetSelector : IDisposable
         var keyValid = _config.DeleteDesignModifier.IsActive();
         var (disabled, tt) = HasSelection
             ? keyValid
-                ? (false, "Delete the currently selected design set.")
-                : (true, $"Delete the currently selected design set.\nHold {_config.DeleteDesignModifier} to delete.")
-            : (true, "No Automatic Design Set selected.");
+                ? (false, Loc.T("Delete the currently selected design set."))
+                : (true, Loc.F("Delete the currently selected design set.\nHold {0} to delete.", _config.DeleteDesignModifier))
+            : (true, Loc.T("No Automatic Design Set selected."));
         if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Trash.ToIconString(), size, tt, disabled, true))
             _manager.DeleteDesignSet(SelectionIndex);
     }
@@ -346,7 +346,7 @@ public class SetSelector : IDisposable
         {
             if (source)
             {
-                ImGui.TextUnformatted($"Moving design set {GetSetName(set, index)} from position {index + 1}...");
+                ImGui.TextUnformatted(Loc.F("Moving design set {0} from position {1}...", GetSetName(set, index), index + 1));
                 if (ImGui.SetDragDropPayload(dragDropLabel, null, 0))
                     _dragIndex = index;
             }

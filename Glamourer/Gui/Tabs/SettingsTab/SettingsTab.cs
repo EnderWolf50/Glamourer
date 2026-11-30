@@ -44,8 +44,8 @@ public class SettingsTab(
         if (!child)
             return;
 
-        Checkbox("Enable Auto Designs"u8,
-            "Enable the application of designs associated to characters in the Automation tab to be applied automatically."u8,
+        Checkbox(Loc.T("Enable Auto Designs"),
+            Loc.T("Enable the application of designs associated to characters in the Automation tab to be applied automatically."),
             config.EnableAutoDesigns, v =>
             {
                 config.EnableAutoDesigns = v;
@@ -71,70 +71,70 @@ public class SettingsTab(
 
     private void DrawBehaviorSettings()
     {
-        if (!ImUtf8.CollapsingHeader("Glamourer Behavior"u8))
+        if (!ImUtf8.CollapsingHeader(Loc.T("Glamourer Behavior")))
             return;
 
-        Checkbox("Always Apply Entire Weapon for Mainhand"u8,
-            "When manually applying a mainhand item, will also apply a corresponding offhand and potentially gauntlets for certain fist weapons."u8,
+        Checkbox(Loc.T("Always Apply Entire Weapon for Mainhand"),
+            Loc.T("When manually applying a mainhand item, will also apply a corresponding offhand and potentially gauntlets for certain fist weapons."),
             config.ChangeEntireItem, v => config.ChangeEntireItem = v);
-        Checkbox("Use Replacement Gear for Gear Unavailable to Your Race or Gender"u8,
-            "Use different gender- and race-appropriate models as a substitute when detecting certain items not available for a characters current gender and race."u8,
+        Checkbox(Loc.T("Use Replacement Gear for Gear Unavailable to Your Race or Gender"),
+            Loc.T("Use different gender- and race-appropriate models as a substitute when detecting certain items not available for a characters current gender and race."),
             config.UseRestrictedGearProtection, v => config.UseRestrictedGearProtection = v);
-        Checkbox("Do Not Apply Unobtained Items in Automation"u8,
-            "Enable this if you want automatically applied designs to only consider items and customizations you have actually unlocked once, and skip those you have not."u8,
+        Checkbox(Loc.T("Do Not Apply Unobtained Items in Automation"),
+            Loc.T("Enable this if you want automatically applied designs to only consider items and customizations you have actually unlocked once, and skip those you have not."),
             config.UnlockedItemMode, v => config.UnlockedItemMode = v);
-        Checkbox("Respect Manual Changes When Editing Automation"u8,
-            "Whether changing any currently active automation group will respect manual changes to the character before re-applying the changed automation or not."u8,
+        Checkbox(Loc.T("Respect Manual Changes When Editing Automation"),
+            Loc.T("Whether changing any currently active automation group will respect manual changes to the character before re-applying the changed automation or not."),
             config.RespectManualOnAutomationUpdate, v => config.RespectManualOnAutomationUpdate = v);
-        Checkbox("Enable Festival Easter-Eggs"u8,
-            "Glamourer may do some fun things on specific dates. Disable this if you do not want your experience disrupted by this."u8,
+        Checkbox(Loc.T("Enable Festival Easter-Eggs"),
+            Loc.T("Glamourer may do some fun things on specific dates. Disable this if you do not want your experience disrupted by this."),
             config.DisableFestivals == 0, v => config.DisableFestivals = v ? (byte)0 : (byte)2);
-        Checkbox("Auto-Reload Gear"u8,
-            "Automatically reload equipment pieces on your own character when changing any mod options in Penumbra in their associated collection."u8,
+        Checkbox(Loc.T("Auto-Reload Gear"),
+            Loc.T("Automatically reload equipment pieces on your own character when changing any mod options in Penumbra in their associated collection."),
             config.AutoRedrawEquipOnChanges, v => config.AutoRedrawEquipOnChanges = v);
-        Checkbox("Attach to PCP-Handling"u8,
-            "Add the actor's glamourer state when a PCP is created by Penumbra, and create a design and apply it if possible when a PCP is installed by Penumbra."u8,
+        Checkbox(Loc.T("Attach to PCP-Handling"),
+            Loc.T("Add the actor's glamourer state when a PCP is created by Penumbra, and create a design and apply it if possible when a PCP is installed by Penumbra."),
             config.AttachToPcp, pcpService.Set);
         var active = config.DeleteDesignModifier.IsActive();
         ImGui.SameLine();
-        if (ImUtf8.ButtonEx("Delete all PCP Designs"u8, "Deletes all designs tagged with 'PCP' from the design list."u8, disabled: !active))
+        if (ImUtf8.ButtonEx(Loc.T("Delete all PCP Designs"), Loc.T("Deletes all designs tagged with 'PCP' from the design list."), disabled: !active))
             pcpService.CleanPcpDesigns();
         if (!active)
-            ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, $"\nHold {config.DeleteDesignModifier} while clicking.");
-        Checkbox("Revert Manual Changes on Zone Change"u8,
-            "Restores the old behaviour of reverting your character to its game or automation base whenever you change the zone."u8,
+            ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, Loc.F("\nHold {0} while clicking.", config.DeleteDesignModifier));
+        Checkbox(Loc.T("Revert Manual Changes on Zone Change"),
+            Loc.T("Restores the old behaviour of reverting your character to its game or automation base whenever you change the zone."),
             config.RevertManualChangesOnZoneChange, v => config.RevertManualChangesOnZoneChange = v);
         PaletteImportButton();
-        Checkbox("Always Apply Associated Mods"u8,
-            "Whenever a design is applied to a character (including via automation), Glamourer will try to apply its associated mod settings to the collection currently associated with that character, if it is available.\n\n"u8
-          + "Glamourer will NOT revert these applied settings automatically. This may mess up your collection and configuration.\n\n"u8
-          + "If you enable this setting, you are aware that any resulting misconfiguration is your own fault."u8,
+        Checkbox(Loc.T("Always Apply Associated Mods"),
+            Loc.T("Whenever a design is applied to a character (including via automation), Glamourer will try to apply its associated mod settings to the collection currently associated with that character, if it is available.\n\n")
+          + Loc.T("Glamourer will NOT revert these applied settings automatically. This may mess up your collection and configuration.\n\n")
+          + Loc.T("If you enable this setting, you are aware that any resulting misconfiguration is your own fault."),
             config.AlwaysApplyAssociatedMods, v => config.AlwaysApplyAssociatedMods = v);
-        Checkbox("Use Temporary Mod Settings"u8,
-            "Apply all settings as temporary settings so they will be reset when Glamourer or the game shut down."u8,
+        Checkbox(Loc.T("Use Temporary Mod Settings"),
+            Loc.T("Apply all settings as temporary settings so they will be reset when Glamourer or the game shut down."),
             config.UseTemporarySettings,
             v => config.UseTemporarySettings = v);
-        Checkbox("Prevent Random Design Repeats"u8,
-            "When using random designs, prevent the same design from being chosen twice in a row."u8,
+        Checkbox(Loc.T("Prevent Random Design Repeats"),
+            Loc.T("When using random designs, prevent the same design from being chosen twice in a row."),
             config.PreventRandomRepeats, v => config.PreventRandomRepeats = v);
         ImGui.NewLine();
     }
 
     private void DrawDesignDefaultSettings()
     {
-        if (!ImUtf8.CollapsingHeader("Design Defaults"))
+        if (!ImUtf8.CollapsingHeader(Loc.T("Design Defaults")))
             return;
 
-        Checkbox("Locked Designs"u8, "Newly created designs will be locked to prevent unintended changes."u8,
+        Checkbox(Loc.T("Locked Designs"), Loc.T("Newly created designs will be locked to prevent unintended changes."),
             config.DefaultDesignSettings.Locked, v => config.DefaultDesignSettings.Locked = v);
-        Checkbox("Show in Quick Design Bar"u8, "Newly created designs will be shown in the quick design bar by default."u8,
+        Checkbox(Loc.T("Show in Quick Design Bar"), Loc.T("Newly created designs will be shown in the quick design bar by default."),
             config.DefaultDesignSettings.ShowQuickDesignBar, v => config.DefaultDesignSettings.ShowQuickDesignBar = v);
-        Checkbox("Reset Advanced Dyes"u8, "Newly created designs will be configured to reset advanced dyes on application by default."u8,
+        Checkbox(Loc.T("Reset Advanced Dyes"), Loc.T("Newly created designs will be configured to reset advanced dyes on application by default."),
             config.DefaultDesignSettings.ResetAdvancedDyes, v => config.DefaultDesignSettings.ResetAdvancedDyes = v);
-        Checkbox("Always Force Redraw"u8, "Newly created designs will be configured to force character redraws on application by default."u8,
+        Checkbox(Loc.T("Always Force Redraw"), Loc.T("Newly created designs will be configured to force character redraws on application by default."),
             config.DefaultDesignSettings.AlwaysForceRedrawing, v => config.DefaultDesignSettings.AlwaysForceRedrawing = v);
-        Checkbox("Reset Temporary Settings"u8,
-            "Newly created designs will be configured to clear all advanced settings applied by Glamourer to the collection by default."u8,
+        Checkbox(Loc.T("Reset Temporary Settings"),
+            Loc.T("Newly created designs will be configured to clear all advanced settings applied by Glamourer to the collection by default."),
             config.DefaultDesignSettings.ResetTemporarySettings, v => config.DefaultDesignSettings.ResetTemporarySettings = v);
 
         var tmp = config.PcpFolder;
@@ -145,8 +145,8 @@ public class SettingsTab(
         if (ImGui.IsItemDeactivatedAfterEdit())
             config.Save();
 
-        ImGuiUtil.LabeledHelpMarker("Default PCP Organizational Folder",
-            "The folder any designs created due to penumbra character packs are moved to on creation.\nLeave blank to import into Root.");
+        ImGuiUtil.LabeledHelpMarker(Loc.T("Default PCP Organizational Folder"),
+            Loc.T("The folder any designs created due to penumbra character packs are moved to on creation.\nLeave blank to import into Root."));
 
         tmp = config.PcpColor;
         ImGui.SetNextItemWidth(0.4f * ImGui.GetContentRegionAvail().X);
@@ -156,28 +156,28 @@ public class SettingsTab(
         if (ImGui.IsItemDeactivatedAfterEdit())
             config.Save();
 
-        ImGuiUtil.LabeledHelpMarker("Default PCP Design Color",
-            "The name of the color group any designs created due to penumbra character packs are assigned.\nLeave blank for no specific color assignment.");
+        ImGuiUtil.LabeledHelpMarker(Loc.T("Default PCP Design Color"),
+            Loc.T("The name of the color group any designs created due to penumbra character packs are assigned.\nLeave blank for no specific color assignment."));
     }
 
     private void DrawInterfaceSettings()
     {
-        if (!ImUtf8.CollapsingHeader("Interface"u8))
+        if (!ImUtf8.CollapsingHeader(Loc.T("Interface")))
             return;
 
-        EphemeralCheckbox("Show Quick Design Bar"u8,
-            "Show a bar separate from the main window that allows you to quickly apply designs or revert your character and target."u8,
+        EphemeralCheckbox(Loc.T("Show Quick Design Bar"),
+            Loc.T("Show a bar separate from the main window that allows you to quickly apply designs or revert your character and target."),
             config.Ephemeral.ShowDesignQuickBar, v => config.Ephemeral.ShowDesignQuickBar = v);
-        EphemeralCheckbox("Lock Quick Design Bar"u8, "Prevent the quick design bar from being moved and lock it in place."u8,
+        EphemeralCheckbox(Loc.T("Lock Quick Design Bar"), Loc.T("Prevent the quick design bar from being moved and lock it in place."),
             config.Ephemeral.LockDesignQuickBar,
             v => config.Ephemeral.LockDesignQuickBar = v);
-        if (Widget.ModifiableKeySelector("Hotkey to Toggle Quick Design Bar", "Set a hotkey that opens or closes the quick design bar.",
+        if (Widget.ModifiableKeySelector(Loc.T("Hotkey to Toggle Quick Design Bar"), Loc.T("Set a hotkey that opens or closes the quick design bar."),
                 100 * ImGuiHelpers.GlobalScale,
                 config.ToggleQuickDesignBar, v => config.ToggleQuickDesignBar = v, _validKeys))
             config.Save();
 
-        Checkbox("Show Quick Design Bar in Main Window"u8,
-            "Show the quick design bar in the tab selection part of the main window, too."u8,
+        Checkbox(Loc.T("Show Quick Design Bar in Main Window"),
+            Loc.T("Show the quick design bar in the tab selection part of the main window, too."),
             config.ShowQuickBarInTabs, v => config.ShowQuickBarInTabs = v);
         DrawQuickDesignBoxes();
 
@@ -185,7 +185,7 @@ public class SettingsTab(
         ImGui.Separator();
         ImGui.Dummy(Vector2.Zero);
 
-        Checkbox("Enable Game Context Menus"u8, "Whether to show a Try On via Glamourer button on context menus for equippable items."u8,
+        Checkbox(Loc.T("Enable Game Context Menus"), Loc.T("Whether to show a Try On via Glamourer button on context menus for equippable items."),
             config.EnableGameContextMenu,       v =>
             {
                 config.EnableGameContextMenu = v;
@@ -194,51 +194,51 @@ public class SettingsTab(
                 else
                     contextMenuService.Disable();
             });
-        Checkbox("Show Window when UI is Hidden"u8, "Whether to show Glamourer windows even when the games UI is hidden."u8,
+        Checkbox(Loc.T("Show Window when UI is Hidden"), Loc.T("Whether to show Glamourer windows even when the games UI is hidden."),
             config.ShowWindowWhenUiHidden,          v =>
             {
                 config.ShowWindowWhenUiHidden = v;
                 uiBuilder.DisableUserUiHide   = v;
             });
-        Checkbox("Hide Window in Cutscenes"u8,
-            "Whether the main Glamourer window should automatically be hidden when entering cutscenes or not."u8,
+        Checkbox(Loc.T("Hide Window in Cutscenes"),
+            Loc.T("Whether the main Glamourer window should automatically be hidden when entering cutscenes or not."),
             config.HideWindowInCutscene,
             v =>
             {
                 config.HideWindowInCutscene     = v;
                 uiBuilder.DisableCutsceneUiHide = !v;
             });
-        EphemeralCheckbox("Lock Main Window"u8, "Prevent the main window from being moved and lock it in place."u8,
+        EphemeralCheckbox(Loc.T("Lock Main Window"), Loc.T("Prevent the main window from being moved and lock it in place."),
             config.Ephemeral.LockMainWindow,
             v => config.Ephemeral.LockMainWindow = v);
-        Checkbox("Open Main Window at Game Start"u8, "Whether the main Glamourer window should be open or closed after launching the game."u8,
+        Checkbox(Loc.T("Open Main Window at Game Start"), Loc.T("Whether the main Glamourer window should be open or closed after launching the game."),
             config.OpenWindowAtStart,                v => config.OpenWindowAtStart = v);
         ImGui.Dummy(Vector2.Zero);
         ImGui.Separator();
         ImGui.Dummy(Vector2.Zero);
 
-        Checkbox("Smaller Equip Display"u8, "Use single-line display without icons and small dye buttons instead of double-line display."u8,
+        Checkbox(Loc.T("Smaller Equip Display"), Loc.T("Use single-line display without icons and small dye buttons instead of double-line display."),
             config.SmallEquip,              v => config.SmallEquip = v);
         DrawHeightUnitSettings();
-        Checkbox("Show Application Checkboxes"u8,
-            "Show the application checkboxes in the Customization and Equipment panels of the design tab, instead of only showing them under Application Rules."u8,
+        Checkbox(Loc.T("Show Application Checkboxes"),
+            Loc.T("Show the application checkboxes in the Customization and Equipment panels of the design tab, instead of only showing them under Application Rules."),
             !config.HideApplyCheckmarks, v => config.HideApplyCheckmarks = !v);
-        if (Widget.DoubleModifierSelector("Design Deletion Modifier",
-                "A modifier you need to hold while clicking the Delete Design button for it to take effect.", 100 * ImGuiHelpers.GlobalScale,
+        if (Widget.DoubleModifierSelector(Loc.T("Design Deletion Modifier"),
+                Loc.T("A modifier you need to hold while clicking the Delete Design button for it to take effect."), 100 * ImGuiHelpers.GlobalScale,
                 config.DeleteDesignModifier, v => config.DeleteDesignModifier = v))
             config.Save();
-        if (Widget.DoubleModifierSelector("Incognito Modifier",
-                "A modifier you need to hold while clicking the Incognito button for it to take effect.", 100 * ImGuiHelpers.GlobalScale,
+        if (Widget.DoubleModifierSelector(Loc.T("Incognito Modifier"),
+                Loc.T("A modifier you need to hold while clicking the Incognito button for it to take effect."), 100 * ImGuiHelpers.GlobalScale,
                 config.IncognitoModifier, v => config.IncognitoModifier = v))
             config.Save();
         DrawRenameSettings();
-        Checkbox("Auto-Open Design Folders"u8,
-            "Have design folders open or closed as their default state after launching."u8, config.OpenFoldersByDefault,
+        Checkbox(Loc.T("Auto-Open Design Folders"),
+            Loc.T("Have design folders open or closed as their default state after launching."), config.OpenFoldersByDefault,
             v => config.OpenFoldersByDefault = v);
         DrawFolderSortType();
 
         ImGui.NewLine();
-        ImUtf8.Text("Show the following panels in their respective tabs:"u8);
+        ImUtf8.Text(Loc.T("Show the following panels in their respective tabs:"));
         ImGui.Dummy(Vector2.Zero);
         DesignPanelFlagExtensions.DrawTable("##panelTable"u8, config.HideDesignPanel, config.AutoExpandDesignPanel, v =>
         {
@@ -255,30 +255,30 @@ public class SettingsTab(
         ImGui.Separator();
         ImGui.Dummy(Vector2.Zero);
 
-        Checkbox("Allow Double-Clicking Designs to Apply"u8,
-            "Tries to apply a design to the current player character When double-clicking it in the design selector."u8,
+        Checkbox(Loc.T("Allow Double-Clicking Designs to Apply"),
+            Loc.T("Tries to apply a design to the current player character When double-clicking it in the design selector."),
             config.AllowDoubleClickToApply, v => config.AllowDoubleClickToApply = v);
-        Checkbox("Show all Application Rule Checkboxes for Automation"u8,
-            "Show multiple separate application rule checkboxes for automated designs, instead of a single box for enabling or disabling."u8,
+        Checkbox(Loc.T("Show all Application Rule Checkboxes for Automation"),
+            Loc.T("Show multiple separate application rule checkboxes for automated designs, instead of a single box for enabling or disabling."),
             config.ShowAllAutomatedApplicationRules, v => config.ShowAllAutomatedApplicationRules = v);
-        Checkbox("Show Unobtained Item Warnings"u8,
-            "Show information whether you have unlocked all items and customizations in your automated design or not."u8,
+        Checkbox(Loc.T("Show Unobtained Item Warnings"),
+            Loc.T("Show information whether you have unlocked all items and customizations in your automated design or not."),
             config.ShowUnlockedItemWarnings, v => config.ShowUnlockedItemWarnings = v);
-        Checkbox("Show Color Display Config"u8, "Show the Color Display configuration options in the Advanced Customization panels."u8,
+        Checkbox(Loc.T("Show Color Display Config"), Loc.T("Show the Color Display configuration options in the Advanced Customization panels."),
             config.ShowColorConfig,             v => config.ShowColorConfig = v);
-        Checkbox("Show Palette+ Import Button"u8,
-            "Show the import button that allows you to import Palette+ palettes onto a design in the Advanced Customization options section for designs."u8,
+        Checkbox(Loc.T("Show Palette+ Import Button"),
+            Loc.T("Show the import button that allows you to import Palette+ palettes onto a design in the Advanced Customization options section for designs."),
             config.ShowPalettePlusImport, v => config.ShowPalettePlusImport = v);
         using (ImRaii.PushId(1))
         {
             PaletteImportButton();
         }
 
-        Checkbox("Keep Advanced Dye Window Attached"u8,
-            "Keeps the advanced dye window expansion attached to the main window, or makes it freely movable."u8,
+        Checkbox(Loc.T("Keep Advanced Dye Window Attached"),
+            Loc.T("Keeps the advanced dye window expansion attached to the main window, or makes it freely movable."),
             config.KeepAdvancedDyesAttached, v => config.KeepAdvancedDyesAttached = v);
 
-        Checkbox("Debug Mode"u8, "Show the debug tab. Only useful for debugging or advanced use. Not recommended in general."u8,
+        Checkbox(Loc.T("Debug Mode"), Loc.T("Show the debug tab. Only useful for debugging or advanced use. Not recommended in general."),
             config.DebugMode,
             v => config.DebugMode = v);
         ImGui.NewLine();
@@ -289,7 +289,7 @@ public class SettingsTab(
         var showAuto   = config.EnableAutoDesigns;
         var numColumns = 9 - (showAuto ? 0 : 2) - (config.UseTemporarySettings ? 0 : 1);
         ImGui.NewLine();
-        ImUtf8.Text("Show the Following Buttons in the Quick Design Bar:"u8);
+        ImUtf8.Text(Loc.T("Show the Following Buttons in the Quick Design Bar:"));
         ImGui.Dummy(Vector2.Zero);
         using var table = ImUtf8.Table("##tableQdb"u8, numColumns,
             ImGuiTableFlags.SizingFixedFit | ImGuiTableFlags.Borders | ImGuiTableFlags.NoHostExtendX);
@@ -315,7 +315,7 @@ public class SettingsTab(
                 continue;
 
             ImGui.TableNextColumn();
-            ImUtf8.TableHeader(columns[i].Item1);
+            ImUtf8.TableHeader(Loc.T(columns[i].Item1));
         }
 
         for (var i = 0; i < columns.Length; ++i)
@@ -347,25 +347,25 @@ public class SettingsTab(
             return;
 
         ImGui.SameLine();
-        if (ImUtf8.Button("Import Palette+ to Designs"u8))
+        if (ImUtf8.Button(Loc.T("Import Palette+ to Designs")))
             paletteImport.ImportDesigns();
         ImUtf8.HoverTooltip(
-            $"Import all existing Palettes from your Palette+ Config into Designs at PalettePlus/[Name] if these do not exist. Existing Palettes are:\n\n\t - {string.Join("\n\t - ", paletteImport.Data.Keys)}");
+            Loc.F("Import all existing Palettes from your Palette+ Config into Designs at PalettePlus/[Name] if these do not exist. Existing Palettes are:\n\n\t - {0}", string.Join("\n\t - ", paletteImport.Data.Keys)));
     }
 
     /// <summary> Draw the entire Color subsection. </summary>
     private void DrawColorSettings()
     {
-        if (!ImUtf8.CollapsingHeader("Colors"u8))
+        if (!ImUtf8.CollapsingHeader(Loc.T("Colors")))
             return;
 
-        using (var tree = ImUtf8.TreeNode("Custom Design Colors"u8))
+        using (var tree = ImUtf8.TreeNode(Loc.T("Custom Design Colors")))
         {
             if (tree)
                 designColorUi.Draw();
         }
 
-        using (var tree = ImUtf8.TreeNode("Color Settings"u8))
+        using (var tree = ImUtf8.TreeNode(Loc.T("Color Settings")))
         {
             if (tree)
                 foreach (var color in Enum.GetValues<ColorId>())
@@ -381,7 +381,7 @@ public class SettingsTab(
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    private void Checkbox(ReadOnlySpan<byte> label, ReadOnlySpan<byte> tooltip, bool current, Action<bool> setter)
+    private void Checkbox(ReadOnlySpan<char> label, ReadOnlySpan<char> tooltip, bool current, Action<bool> setter)
     {
         using var id  = ImUtf8.PushId(label);
         var       tmp = current;
@@ -396,7 +396,7 @@ public class SettingsTab(
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    private void EphemeralCheckbox(ReadOnlySpan<byte> label, ReadOnlySpan<byte> tooltip, bool current, Action<bool> setter)
+    private void EphemeralCheckbox(ReadOnlySpan<char> label, ReadOnlySpan<char> tooltip, bool current, Action<bool> setter)
     {
         using var id  = ImUtf8.PushId(label);
         var       tmp = current;
@@ -431,7 +431,7 @@ public class SettingsTab(
                 }
         }
 
-        ImUtf8.LabeledHelpMarker("Sort Mode"u8, "Choose the sort mode for the mod selector in the designs tab."u8);
+        ImUtf8.LabeledHelpMarker(Loc.T("Sort Mode"), Loc.T("Choose the sort mode for the mod selector in the designs tab."));
     }
 
     private void DrawRenameSettings()
@@ -455,11 +455,11 @@ public class SettingsTab(
         }
 
         ImGui.SameLine();
-        const string tt =
-            "Select which of the two renaming input fields are visible when opening the right-click context menu of a design in the design selector.";
+        var tt =
+            Loc.T("Select which of the two renaming input fields are visible when opening the right-click context menu of a design in the design selector.");
         ImGuiComponents.HelpMarker(tt);
         ImGui.SameLine();
-        ImUtf8.Text("Rename Fields in Design Context Menu"u8);
+        ImUtf8.Text(Loc.T("Rename Fields in Design Context Menu"));
         ImUtf8.HoverTooltip(tt);
     }
 
@@ -480,10 +480,10 @@ public class SettingsTab(
         }
 
         ImGui.SameLine();
-        const string tt = "Select how to display the height of characters in real-world units, if at all.";
+        var tt = Loc.T("Select how to display the height of characters in real-world units, if at all.");
         ImGuiComponents.HelpMarker(tt);
         ImGui.SameLine();
-        ImUtf8.Text("Character Height Display Type"u8);
+        ImUtf8.Text(Loc.T("Character Height Display Type"));
         ImUtf8.HoverTooltip(tt);
     }
 

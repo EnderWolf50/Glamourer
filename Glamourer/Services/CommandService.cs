@@ -66,9 +66,9 @@ public class CommandService : IDisposable, IApiService
         _resolver          = resolver;
         _penumbra          = penumbra;
 
-        _commands.AddHandler(MainCommandString, new CommandInfo(OnGlamourer) { HelpMessage = "Open or close the Glamourer window." });
+        _commands.AddHandler(MainCommandString, new CommandInfo(OnGlamourer) { HelpMessage = Loc.T("Open or close the Glamourer window.") });
         _commands.AddHandler(ApplyCommandString,
-            new CommandInfo(OnGlamour) { HelpMessage = "Use Glamourer Functions. Use with 'help' or '?' for extended help." });
+            new CommandInfo(OnGlamour) { HelpMessage = Loc.T("Use Glamourer Functions. Use with 'help' or '?' for extended help.") });
     }
 
     public void Dispose()
@@ -103,11 +103,11 @@ public class CommandService : IDisposable, IApiService
                     _config.Save();
                     return;
                 default:
-                    _chat.Print("Use without argument to toggle the main window.");
-                    _chat.Print(new SeStringBuilder().AddText("Use ").AddPurple("/glamour").AddText(" instead of ").AddRed("/glamourer")
-                        .AddText(" for application commands.").BuiltString);
-                    _chat.Print(new SeStringBuilder().AddCommand("qdb",  "Toggles the quick design bar on or off.").BuiltString);
-                    _chat.Print(new SeStringBuilder().AddCommand("lock", "Toggles the lock of the main window on or off.").BuiltString);
+                    _chat.Print(Loc.T("Use without argument to toggle the main window."));
+                    _chat.Print(new SeStringBuilder().AddText(Loc.T("Use ")).AddPurple("/glamour").AddText(Loc.T(" instead of ")).AddRed("/glamourer")
+                        .AddText(Loc.T(" for application commands.")).BuiltString);
+                    _chat.Print(new SeStringBuilder().AddCommand("qdb",  Loc.T("Toggles the quick design bar on or off.")).BuiltString);
+                    _chat.Print(new SeStringBuilder().AddCommand("lock", Loc.T("Toggles the lock of the main window on or off.")).BuiltString);
                     return;
             }
 
@@ -146,35 +146,35 @@ public class CommandService : IDisposable, IApiService
     private bool PrintHelp(string argument)
     {
         if (!string.Equals(argument, "help", StringComparison.OrdinalIgnoreCase) && argument != "?")
-            _chat.Print(new SeStringBuilder().AddText("The given argument ").AddRed(argument, true)
-                .AddText(" is not valid. Valid arguments are:").BuiltString);
+            _chat.Print(new SeStringBuilder().AddText(Loc.T("The given argument ")).AddRed(argument, true)
+                .AddText(Loc.T(" is not valid. Valid arguments are:")).BuiltString);
         else
-            _chat.Print("Valid arguments for /glamour are:");
+            _chat.Print(Loc.T("Valid arguments for /glamour are:"));
 
-        _chat.Print(new SeStringBuilder().AddCommand("apply", "Applies a given design to a given character. Use without arguments for help.")
+        _chat.Print(new SeStringBuilder().AddCommand("apply", Loc.T("Applies a given design to a given character. Use without arguments for help."))
             .BuiltString);
         _chat.Print(new SeStringBuilder()
-            .AddCommand("reapply", "Re-applies the current supposed state of a given character. Use without arguments for help.").BuiltString);
-        _chat.Print(new SeStringBuilder().AddCommand("revert", "Reverts a given character to its game state. Use without arguments for help.")
+            .AddCommand("reapply", Loc.T("Re-applies the current supposed state of a given character. Use without arguments for help.")).BuiltString);
+        _chat.Print(new SeStringBuilder().AddCommand("revert", Loc.T("Reverts a given character to its game state. Use without arguments for help."))
             .BuiltString);
         _chat.Print(new SeStringBuilder().AddCommand("reapplyautomation",
-            "Reapplies the current automation state on top of the characters current state.. Use without arguments for help.").BuiltString);
+            Loc.T("Reapplies the current automation state on top of the characters current state.. Use without arguments for help.")).BuiltString);
         _chat.Print(new SeStringBuilder().AddCommand("reverttoautomation",
-            "Reverts a given character to its supposed state using automated designs. Use without arguments for help.").BuiltString);
+            Loc.T("Reverts a given character to its supposed state using automated designs. Use without arguments for help.")).BuiltString);
         _chat.Print(new SeStringBuilder().AddCommand("resetdesign",
-            "Reapplies the current automation and resets the random design. Use without arguments for help.").BuiltString);
+            Loc.T("Reapplies the current automation and resets the random design. Use without arguments for help.")).BuiltString);
         _chat.Print(new SeStringBuilder()
-            .AddCommand("clearsettings", "Clears all temporary settings applied by Glamourer. Use without arguments for help.").BuiltString);
+            .AddCommand("clearsettings", Loc.T("Clears all temporary settings applied by Glamourer. Use without arguments for help.")).BuiltString);
         _chat.Print(new SeStringBuilder()
-            .AddCommand("copy", "Copy the current state of a character to clipboard. Use without arguments for help.").BuiltString);
+            .AddCommand("copy", Loc.T("Copy the current state of a character to clipboard. Use without arguments for help.")).BuiltString);
         _chat.Print(new SeStringBuilder()
-            .AddCommand("save", "Save the current state of a character to a named design. Use without arguments for help.").BuiltString);
+            .AddCommand("save", Loc.T("Save the current state of a character to a named design. Use without arguments for help.")).BuiltString);
         _chat.Print(new SeStringBuilder()
-            .AddCommand("automation", "Change the state of automated design sets. Use without arguments for help.").BuiltString);
+            .AddCommand("automation", Loc.T("Change the state of automated design sets. Use without arguments for help.")).BuiltString);
         _chat.Print(new SeStringBuilder()
-            .AddCommand("applyitem", "Apply a specific item to a character. Use without arguments for help.").BuiltString);
+            .AddCommand("applyitem", Loc.T("Apply a specific item to a character. Use without arguments for help.")).BuiltString);
         _chat.Print(new SeStringBuilder()
-            .AddCommand("applycustomization", "Apply a specific customization value to a character. Use without arguments for help.")
+            .AddCommand("applycustomization", Loc.T("Apply a specific customization value to a character. Use without arguments for help."))
             .BuiltString);
         return true;
     }
@@ -184,15 +184,15 @@ public class CommandService : IDisposable, IApiService
         var argumentList = argument.Split('|', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
         if (argumentList.Length < 1)
         {
-            _chat.Print(new SeStringBuilder().AddText("Use with /glamour clearsettings ").AddGreen("[Character Identifier]").AddText(" | ")
+            _chat.Print(new SeStringBuilder().AddText(Loc.T("Use with /glamour clearsettings ")).AddGreen(Loc.T("[Character Identifier]")).AddText(" | ")
                 .AddPurple("<true or false>").AddText(" | ").AddBlue("<true or false>").BuiltString);
             PlayerIdentifierHelp(false, true);
             _chat.Print(new SeStringBuilder()
-                .AddText("    》 The character identifier specifies the collection to clear settings from. It also accepts '").AddGreen("all")
-                .AddText("' to clear all collections.").BuiltString);
-            _chat.Print(new SeStringBuilder().AddText("    》 The booleans are optional and default to 'true', the ").AddPurple("first")
-                .AddText(" determines whether ").AddPurple("manually").AddText(" applied settings are cleared, the ").AddBlue("second")
-                .AddText(" determines whether ").AddBlue("automatically").AddText(" applied settings are cleared.").BuiltString);
+                .AddText(Loc.T("    》 The character identifier specifies the collection to clear settings from. It also accepts '")).AddGreen("all")
+                .AddText(Loc.T("' to clear all collections.")).BuiltString);
+            _chat.Print(new SeStringBuilder().AddText(Loc.T("    》 The booleans are optional and default to 'true', the ")).AddPurple(Loc.T("first"))
+                .AddText(Loc.T(" determines whether ")).AddPurple(Loc.T("manually")).AddText(Loc.T(" applied settings are cleared, the ")).AddBlue(Loc.T("second"))
+                .AddText(Loc.T(" determines whether ")).AddBlue(Loc.T("automatically")).AddText(Loc.T(" applied settings are cleared.")).BuiltString);
             return false;
         }
 
@@ -242,26 +242,26 @@ public class CommandService : IDisposable, IApiService
         var argumentList = arguments.Split(' ', 2, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
         if (argumentList.Length != 2)
         {
-            _chat.Print(new SeStringBuilder().AddText("Use with /glamour automation ").AddBlue("enable, disable or application", true)
+            _chat.Print(new SeStringBuilder().AddText(Loc.T("Use with /glamour automation ")).AddBlue("enable, disable or application", true)
                 .AddText(" ")
-                .AddRed("Automated Design Set Index or Name", true).AddText(" | ").AddYellow("<Design Index>").AddText(" ")
-                .AddPurple("<Application Flags>")
+                .AddRed(Loc.T("Automated Design Set Index or Name"), true).AddText(" | ").AddYellow(Loc.T("<Design Index>")).AddText(" ")
+                .AddPurple(Loc.T("<Application Flags>"))
                 .BuiltString);
             _chat.Print(
-                "    》 If the design set name is a valid natural number it will be used as a index. Design names that are such numbers can not be dealt with.");
-            _chat.Print("    》 If multiple design sets have the same name, the first one will be changed.");
-            _chat.Print("    》 The name is case-insensitive.");
-            _chat.Print(new SeStringBuilder().AddText("    》 If the command is ").AddBlue("application")
-                .AddText(" the ").AddYellow("design index").AddText(" and ").AddPurple("flags").AddText(" are required.").BuiltString);
-            _chat.Print(new SeStringBuilder().AddText("    》 The ").AddYellow("design index")
-                .AddText(" is the number in front of the relevant design in the automated design set.").BuiltString);
-            _chat.Print(new SeStringBuilder().AddText("    》 The ").AddPurple("Application Flags").AddText(" are a combination of the letters ")
+                Loc.T("    》 If the design set name is a valid natural number it will be used as a index. Design names that are such numbers can not be dealt with."));
+            _chat.Print(Loc.T("    》 If multiple design sets have the same name, the first one will be changed."));
+            _chat.Print(Loc.T("    》 The name is case-insensitive."));
+            _chat.Print(new SeStringBuilder().AddText(Loc.T("    》 If the command is ")).AddBlue("application")
+                .AddText(Loc.T(" the ")).AddYellow(Loc.T("design index")).AddText(Loc.T(" and ")).AddPurple(Loc.T("flags")).AddText(Loc.T(" are required.")).BuiltString);
+            _chat.Print(new SeStringBuilder().AddText(Loc.T("    》 The ")).AddYellow(Loc.T("design index"))
+                .AddText(Loc.T(" is the number in front of the relevant design in the automated design set.")).BuiltString);
+            _chat.Print(new SeStringBuilder().AddText(Loc.T("    》 The ")).AddPurple(Loc.T("Application Flags")).AddText(Loc.T(" are a combination of the letters "))
                 .AddInitialPurple("Customizations, ")
                 .AddInitialPurple("Equipment, ")
                 .AddInitialPurple("Accessories, ")
                 .AddInitialPurple("Dyes & Crests and ")
                 .AddInitialPurple("Weapons, where ").AddPurple("CEADW")
-                .AddText(" means everything should be toggled on, and no value means nothing should be toggled on.")
+                .AddText(Loc.T(" means everything should be toggled on, and no value means nothing should be toggled on."))
                 .BuiltString);
             return false;
         }
@@ -286,10 +286,10 @@ public class CommandService : IDisposable, IApiService
                 break;
             case "application": return HandleApplication(argumentList[1]);
             default:
-                _chat.Print(new SeStringBuilder().AddText("The command ")
-                    .AddBlue(argumentList[0], true).AddText(" is unknown. Currently only ").AddBlue("enable").AddText(", ").AddBlue("disable")
-                    .AddText(" or ").AddBlue("application")
-                    .AddText(" are supported.").BuiltString);
+                _chat.Print(new SeStringBuilder().AddText(Loc.T("The command "))
+                    .AddBlue(argumentList[0], true).AddText(Loc.T(" is unknown. Currently only ")).AddBlue("enable").AddText(", ").AddBlue("disable")
+                    .AddText(Loc.T(" or ")).AddBlue("application")
+                    .AddText(Loc.T(" are supported.")).BuiltString);
                 return false;
         }
 
@@ -310,8 +310,8 @@ public class CommandService : IDisposable, IApiService
         if (idx >= 0)
             return true;
 
-        _chat.Print(new SeStringBuilder().AddText("Could not change state of automated design set ")
-            .AddRed(name, true).AddText(" No automated design set of that name or index exists.").BuiltString);
+        _chat.Print(new SeStringBuilder().AddText(Loc.T("Could not change state of automated design set "))
+            .AddRed(name, true).AddText(Loc.T(" No automated design set of that name or index exists.")).BuiltString);
         return false;
     }
 
@@ -320,8 +320,8 @@ public class CommandService : IDisposable, IApiService
         var split = argument.Split('|', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
         if (split.Length != 2)
         {
-            _chat.Print(new SeStringBuilder().AddText("The command ").AddBlue("automation")
-                .AddText(" requires a design index and application flags.").BuiltString);
+            _chat.Print(new SeStringBuilder().AddText(Loc.T("The command ")).AddBlue("automation")
+                .AddText(Loc.T(" requires a design index and application flags.")).BuiltString);
             return false;
         }
 
@@ -334,14 +334,14 @@ public class CommandService : IDisposable, IApiService
         var split2 = split[1].Split(' ', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
         if (!int.TryParse(split2[0], out var designIdx) || designIdx <= 0)
         {
-            _chat.Print(new SeStringBuilder().AddText("The value ").AddYellow(split2[0], true)
-                .AddText(" is not a valid design index.").BuiltString);
+            _chat.Print(new SeStringBuilder().AddText(Loc.T("The value ")).AddYellow(split2[0], true)
+                .AddText(Loc.T(" is not a valid design index.")).BuiltString);
             return false;
         }
 
         if (designIdx > set.Designs.Count)
         {
-            _chat.Print(new SeStringBuilder().AddText($"The set {setIdx} does not have {designIdx} designs.").BuiltString);
+            _chat.Print(new SeStringBuilder().AddText(Loc.F("The set {0} does not have {1} designs.", setIdx, designIdx)).BuiltString);
             return false;
         }
 
@@ -358,8 +358,8 @@ public class CommandService : IDisposable, IApiService
                     case 'd': applicationFlags |= ApplicationType.GearCustomization; break;
                     case 'w': applicationFlags |= ApplicationType.Weapons; break;
                     default:
-                        _chat.Print(new SeStringBuilder().AddText("The value ").AddPurple(split2[1], true)
-                            .AddText(" is not a valid set of application flags.").BuiltString);
+                        _chat.Print(new SeStringBuilder().AddText(Loc.T("The value ")).AddPurple(split2[1], true)
+                            .AddText(Loc.T(" is not a valid set of application flags.")).BuiltString);
                         return false;
                 }
             }
@@ -372,7 +372,7 @@ public class CommandService : IDisposable, IApiService
     {
         if (argument.Length == 0)
         {
-            _chat.Print(new SeStringBuilder().AddText($"Use with /glamour {command} ").AddGreen("[Character Identifier]").BuiltString);
+            _chat.Print(new SeStringBuilder().AddText(Loc.F("Use with /glamour {0} ", command)).AddGreen(Loc.T("[Character Identifier]")).BuiltString);
             PlayerIdentifierHelp(false, true);
             return true;
         }
@@ -402,7 +402,7 @@ public class CommandService : IDisposable, IApiService
     {
         if (argument.Length == 0)
         {
-            _chat.Print(new SeStringBuilder().AddText("Use with /glamour revert ").AddGreen("[Character Identifier]").BuiltString);
+            _chat.Print(new SeStringBuilder().AddText(Loc.T("Use with /glamour revert ")).AddGreen(Loc.T("[Character Identifier]")).BuiltString);
             PlayerIdentifierHelp(false, true);
             return true;
         }
@@ -424,7 +424,7 @@ public class CommandService : IDisposable, IApiService
     {
         if (argument.Length == 0)
         {
-            _chat.Print(new SeStringBuilder().AddText("Use with /glamour revert ").AddGreen("[Character Identifier]").BuiltString);
+            _chat.Print(new SeStringBuilder().AddText(Loc.T("Use with /glamour revert ")).AddGreen(Loc.T("[Character Identifier]")).BuiltString);
             PlayerIdentifierHelp(false, true);
             return true;
         }
@@ -450,13 +450,13 @@ public class CommandService : IDisposable, IApiService
         var split = arguments.Split('|', 2, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
         if (split.Length is not 2)
         {
-            _chat.Print(new SeStringBuilder().AddText("Use with /glamour applyitem ").AddYellow("[Item ID or Item Name]")
+            _chat.Print(new SeStringBuilder().AddText(Loc.T("Use with /glamour applyitem ")).AddYellow(Loc.T("[Item ID or Item Name]"))
                 .AddText(" | ")
-                .AddGreen("[Character Identifier]")
+                .AddGreen(Loc.T("[Character Identifier]"))
                 .BuiltString);
             _chat.Print(new SeStringBuilder()
                 .AddText(
-                    "    》 The item name is case-insensitive. Numeric IDs are preferred before item names.")
+                    Loc.T("    》 The item name is case-insensitive. Numeric IDs are preferred before item names."))
                 .BuiltString);
             PlayerIdentifierHelp(false, true);
             return true;
@@ -476,8 +476,8 @@ public class CommandService : IDisposable, IApiService
 
         if (!items[0].Valid)
         {
-            _chat.Print(new SeStringBuilder().AddText("The item ").AddYellow(split[0], true)
-                .AddText(" could not be identified as a valid item.").BuiltString);
+            _chat.Print(new SeStringBuilder().AddText(Loc.T("The item ")).AddYellow(split[0], true)
+                .AddText(Loc.T(" could not be identified as a valid item.")).BuiltString);
             return false;
         }
 
@@ -534,8 +534,8 @@ public class CommandService : IDisposable, IApiService
              || customizeInt < 0
              || customizeInt >= CustomizationExtensions.AllBasic.Length)
             {
-                _chat.Print(new SeStringBuilder().AddText("The customization type ").AddYellow(customizationSplit[0], true)
-                    .AddText(" could not be identified as a valid type.").BuiltString);
+                _chat.Print(new SeStringBuilder().AddText(Loc.T("The customization type ")).AddYellow(customizationSplit[0], true)
+                    .AddText(Loc.T(" could not be identified as a valid type.")).BuiltString);
                 return false;
             }
 
@@ -560,8 +560,8 @@ public class CommandService : IDisposable, IApiService
             }
             else
             {
-                _chat.Print(new SeStringBuilder().AddText("The customization value ").AddPurple(valueString, true)
-                    .AddText(" could not be parsed.")
+                _chat.Print(new SeStringBuilder().AddText(Loc.T("The customization value ")).AddPurple(valueString, true)
+                    .AddText(Loc.T(" could not be parsed."))
                     .BuiltString);
                 return false;
             }
@@ -634,28 +634,28 @@ public class CommandService : IDisposable, IApiService
 
         bool PrintCustomizationHelp()
         {
-            _chat.Print(new SeStringBuilder().AddText("Use with /glamour applycustomization ").AddYellow("[Customization Type]")
-                .AddPurple(" [Value, Next, Previous, Minus, or Plus] ")
-                .AddBlue("<Amount>")
+            _chat.Print(new SeStringBuilder().AddText(Loc.T("Use with /glamour applycustomization ")).AddYellow(Loc.T("[Customization Type]"))
+                .AddPurple(Loc.T(" [Value, Next, Previous, Minus, or Plus] "))
+                .AddBlue(Loc.T("<Amount>"))
                 .AddText(" | ")
-                .AddGreen("[Character Identifier]")
+                .AddGreen(Loc.T("[Character Identifier]"))
                 .BuiltString);
-            _chat.Print(new SeStringBuilder().AddText("    》 Valid ").AddPurple("values")
-                .AddText(" depend on the the character's gender, clan, and the customization type.").BuiltString);
-            _chat.Print(new SeStringBuilder().AddText("    》 ").AddPurple("Plus").AddText(" and ").AddPurple("Minus")
-                .AddText(" are the same as pressing the + and - buttons in the UI, times the optional ").AddBlue(" amount").AddText(".")
+            _chat.Print(new SeStringBuilder().AddText(Loc.T("    》 Valid ")).AddPurple(Loc.T("values"))
+                .AddText(Loc.T(" depend on the the character's gender, clan, and the customization type.")).BuiltString);
+            _chat.Print(new SeStringBuilder().AddText("    》 ").AddPurple("Plus").AddText(Loc.T(" and ")).AddPurple("Minus")
+                .AddText(Loc.T(" are the same as pressing the + and - buttons in the UI, times the optional ")).AddBlue(Loc.T(" amount")).AddText(".")
                 .BuiltString);
-            _chat.Print(new SeStringBuilder().AddText("    》 ").AddPurple("Next").AddText(" and ").AddPurple("Previous")
-                .AddText(" is similar to Plus and Minus, but with wrap-around on reaching the end.").BuiltString);
-            var builder = new SeStringBuilder().AddText("    》 Available ").AddYellow("Customization Types")
-                .AddText(" are either a number in ")
+            _chat.Print(new SeStringBuilder().AddText("    》 ").AddPurple("Next").AddText(Loc.T(" and ")).AddPurple("Previous")
+                .AddText(Loc.T(" is similar to Plus and Minus, but with wrap-around on reaching the end.")).BuiltString);
+            var builder = new SeStringBuilder().AddText(Loc.T("    》 Available ")).AddYellow(Loc.T("Customization Types"))
+                .AddText(Loc.T(" are either a number in "))
                 .AddYellow($"[0, {CustomizationExtensions.AllBasic.Length}]")
-                .AddText(" or one of ");
+                .AddText(Loc.T(" or one of "));
             foreach (var index in CustomizationExtensions.AllBasic.SkipLast(1))
                 builder.AddYellow(index.ToString()).AddText(", ");
             _chat.Print(builder.AddYellow(CustomizationExtensions.AllBasic[^1].ToString()).AddText(".").BuiltString);
             _chat.Print(new SeStringBuilder()
-                .AddText("    》 The item name is case-insensitive. Numeric IDs are preferred before item names.")
+                .AddText(Loc.T("    》 The item name is case-insensitive. Numeric IDs are preferred before item names."))
                 .BuiltString);
             PlayerIdentifierHelp(false, true);
             return true;
@@ -667,40 +667,40 @@ public class CommandService : IDisposable, IApiService
         var split = arguments.Split('|', 2, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
         if (split.Length is not 2)
         {
-            _chat.Print(new SeStringBuilder().AddText("Use with /glamour apply ")
-                .AddYellow("[Design Name, Path or Identifier, Quick, Selection, Random, or Clipboard]")
+            _chat.Print(new SeStringBuilder().AddText(Loc.T("Use with /glamour apply "))
+                .AddYellow(Loc.T("[Design Name, Path or Identifier, Quick, Selection, Random, or Clipboard]"))
                 .AddText(" | ")
-                .AddGreen("[Character Identifier]")
+                .AddGreen(Loc.T("[Character Identifier]"))
                 .AddText("; ")
-                .AddBlue("<Apply Mods>")
+                .AddBlue(Loc.T("<Apply Mods>"))
                 .BuiltString);
             _chat.Print(new SeStringBuilder()
                 .AddText(
-                    "    》 The design name is case-insensitive. If multiple designs of that name up to case exist, the first one is chosen.")
+                    Loc.T("    》 The design name is case-insensitive. If multiple designs of that name up to case exist, the first one is chosen."))
                 .BuiltString);
             _chat.Print(new SeStringBuilder()
                 .AddText(
-                    "    》 If using the design identifier, you need to specify at least 4 characters for it, and the first one starting with the provided characters is chosen.")
+                    Loc.T("    》 If using the design identifier, you need to specify at least 4 characters for it, and the first one starting with the provided characters is chosen."))
                 .BuiltString);
             _chat.Print(new SeStringBuilder()
-                .AddText("    》 The design path is the folder path in the selector, with '/' as separators. It is also case-insensitive.")
+                .AddText(Loc.T("    》 The design path is the folder path in the selector, with '/' as separators. It is also case-insensitive."))
                 .BuiltString);
             _chat.Print(new SeStringBuilder()
-                .AddText("    》 Quick will use the design currently selected in the Quick Design Bar, if any.").BuiltString);
+                .AddText(Loc.T("    》 Quick will use the design currently selected in the Quick Design Bar, if any.")).BuiltString);
             _chat.Print(new SeStringBuilder()
-                .AddText("    》 Selection will use the design currently selected in the main interfaces Designs tab, if any.").BuiltString);
+                .AddText(Loc.T("    》 Selection will use the design currently selected in the main interfaces Designs tab, if any.")).BuiltString);
             _chat.Print(new SeStringBuilder()
-                .AddText("    》 Clipboard as a single word will try to apply a design string currently in your clipboard.").BuiltString);
+                .AddText(Loc.T("    》 Clipboard as a single word will try to apply a design string currently in your clipboard.")).BuiltString);
             _chat.Print(new SeStringBuilder()
                 .AddText("    》 ").AddYellow("Random")
                 .AddText(
-                    " supports many restrictions, see the Restriction Builder when adding a Random design to Automations for valid strings.")
+                    Loc.T(" supports many restrictions, see the Restriction Builder when adding a Random design to Automations for valid strings."))
                 .BuiltString);
             _chat.Print(new SeStringBuilder()
-                .AddText("    》 ").AddBlue("<Enable Mods>").AddText(" is optional and can be omitted (together with the ;), ").AddBlue("true")
-                .AddText(" or ").AddBlue("false").AddText(".").BuiltString);
-            _chat.Print(new SeStringBuilder().AddText("If ").AddBlue("true")
-                .AddText(", it will try to apply mod associations to the collection assigned to the identified character.").BuiltString);
+                .AddText("    》 ").AddBlue(Loc.T("<Enable Mods>")).AddText(Loc.T(" is optional and can be omitted (together with the ;), ")).AddBlue("true")
+                .AddText(Loc.T(" or ")).AddBlue("false").AddText(".").BuiltString);
+            _chat.Print(new SeStringBuilder().AddText(Loc.T("If ")).AddBlue("true")
+                .AddText(Loc.T(", it will try to apply mod associations to the collection assigned to the identified character.")).BuiltString);
             PlayerIdentifierHelp(false, true);
             return true;
         }
@@ -752,28 +752,28 @@ public class CommandService : IDisposable, IApiService
             _modApplier.ApplyModSettings(d.AssociatedMods, actor, StateSource.Manual, d.ResetTemporarySettings);
 
         foreach (var message in messages)
-            Glamourer.Messager.Chat.Print($"Error applying mod settings: {message}");
+            Glamourer.Messager.Chat.Print(Loc.F("Error applying mod settings: {0}", message));
 
         if (appliedMods > 0)
             Glamourer.Messager.Chat.Print(
-                $"Applied {appliedMods} mod settings to {name}{(overridden ? " (overridden by settings)" : string.Empty)}.");
+                Loc.F("Applied {0} mod settings to {1}{2}.", appliedMods, name, overridden ? Loc.T(" (overridden by settings)") : string.Empty));
     }
 
     private bool Delete(string argument)
     {
         if (argument.Length == 0)
         {
-            _chat.Print(new SeStringBuilder().AddText("Use with /glamour delete ").AddYellow("[Design Name, Path or Identifier]").BuiltString);
+            _chat.Print(new SeStringBuilder().AddText(Loc.T("Use with /glamour delete ")).AddYellow(Loc.T("[Design Name, Path or Identifier]")).BuiltString);
             _chat.Print(new SeStringBuilder()
                 .AddText(
-                    "    》 The design name is case-insensitive. If multiple designs of that name up to case exist, the first one is chosen.")
+                    Loc.T("    》 The design name is case-insensitive. If multiple designs of that name up to case exist, the first one is chosen."))
                 .BuiltString);
             _chat.Print(new SeStringBuilder()
                 .AddText(
-                    "    》 If using the design identifier, you need to specify at least 4 characters for it, and the first one starting with the provided characters is chosen.")
+                    Loc.T("    》 If using the design identifier, you need to specify at least 4 characters for it, and the first one starting with the provided characters is chosen."))
                 .BuiltString);
             _chat.Print(new SeStringBuilder()
-                .AddText("    》 The design path is the folder path in the selector, with '/' as separators. It is also case-insensitive.")
+                .AddText(Loc.T("    》 The design path is the folder path in the selector, with '/' as separators. It is also case-insensitive."))
                 .BuiltString);
             return false;
         }
@@ -790,7 +790,7 @@ public class CommandService : IDisposable, IApiService
     {
         if (argument.Length == 0)
         {
-            _chat.Print(new SeStringBuilder().AddText("Use with /glamour copy ").AddGreen("[Character Identifier]").BuiltString);
+            _chat.Print(new SeStringBuilder().AddText(Loc.T("Use with /glamour copy ")).AddGreen(Loc.T("[Character Identifier]")).BuiltString);
             PlayerIdentifierHelp(false, true);
         }
 
@@ -813,12 +813,12 @@ public class CommandService : IDisposable, IApiService
             }
             catch
             {
-                _chat.Print("Could not copy state to clipboard: Failure to write to clipboard.");
+                _chat.Print(Loc.T("Could not copy state to clipboard: Failure to write to clipboard."));
                 return false;
             }
         }
 
-        _chat.Print(new SeStringBuilder().AddText("Could not copy state to clipboard: No identified object is available or has stored state.")
+        _chat.Print(new SeStringBuilder().AddText(Loc.T("Could not copy state to clipboard: No identified object is available or has stored state."))
             .BuiltString);
 
         return false;
@@ -829,8 +829,8 @@ public class CommandService : IDisposable, IApiService
         var split = arguments.Split('|', 2, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
         if (split.Length != 2)
         {
-            _chat.Print(new SeStringBuilder().AddText("Use with /glamour save ").AddYellow("[New Design Name]").AddText(" | ")
-                .AddGreen("[Character Identifier]").BuiltString);
+            _chat.Print(new SeStringBuilder().AddText(Loc.T("Use with /glamour save ")).AddYellow(Loc.T("[New Design Name]")).AddText(" | ")
+                .AddGreen(Loc.T("[Character Identifier]")).BuiltString);
             PlayerIdentifierHelp(false, true);
         }
 
@@ -850,8 +850,8 @@ public class CommandService : IDisposable, IApiService
             return true;
         }
 
-        _chat.Print(new SeStringBuilder().AddText("Could not save state to design ").AddYellow(split[0], true)
-            .AddText(": No identified object is available or has stored state.").BuiltString);
+        _chat.Print(new SeStringBuilder().AddText(Loc.T("Could not save state to design ")).AddYellow(split[0], true)
+            .AddText(Loc.T(": No identified object is available or has stored state.")).BuiltString);
         return false;
     }
 
@@ -864,8 +864,8 @@ public class CommandService : IDisposable, IApiService
                 var identifier = _actors.FromObject(obj.AsObject, out _, true, true, true);
                 if (!identifier.IsValid)
                 {
-                    _chat.Print(new SeStringBuilder().AddText("The placeholder ").AddGreen(argument)
-                        .AddText(" did not resolve to a game object with a valid identifier.").BuiltString);
+                    _chat.Print(new SeStringBuilder().AddText(Loc.T("The placeholder ")).AddGreen(argument)
+                        .AddText(Loc.T(" did not resolve to a game object with a valid identifier.")).BuiltString);
                     identifiers = [];
                     return false;
                 }
@@ -884,8 +884,8 @@ public class CommandService : IDisposable, IApiService
                  && identifiers[0].Type is IdentifierType.Player or IdentifierType.Owned
                  && identifiers[0].HomeWorld == ushort.MaxValue)
                 {
-                    _chat.Print(new SeStringBuilder().AddText("The argument ").AddRed(argument, true)
-                        .AddText(" did not specify a world.").BuiltString);
+                    _chat.Print(new SeStringBuilder().AddText(Loc.T("The argument ")).AddRed(argument, true)
+                        .AddText(Loc.T(" did not specify a world.")).BuiltString);
                     return false;
                 }
             }
@@ -894,8 +894,8 @@ public class CommandService : IDisposable, IApiService
         }
         catch (ActorIdentifierFactory.IdentifierParseError e)
         {
-            _chat.Print(new SeStringBuilder().AddText("The argument ").AddRed(argument, true)
-                .AddText($" could not be converted to an identifier. {e.Message}")
+            _chat.Print(new SeStringBuilder().AddText(Loc.T("The argument ")).AddRed(argument, true)
+                .AddText(Loc.F(" could not be converted to an identifier. {0}", e.Message))
                 .BuiltString);
             identifiers = [];
             return false;
@@ -904,27 +904,27 @@ public class CommandService : IDisposable, IApiService
 
     private void PlayerIdentifierHelp(bool allowAnyWorld, bool allowIndex)
     {
-        var npcGuide = new SeStringBuilder().AddText("    》》》").AddGreen("n").AddText(" | ").AddPurple("[NPC Type]").AddText(" : ")
-            .AddRed("[NPC Name]").AddBlue(allowIndex ? "@<Object Index>" : string.Empty).AddText(", where NPC Type can be ")
+        var npcGuide = new SeStringBuilder().AddText("    》》》").AddGreen("n").AddText(" | ").AddPurple(Loc.T("[NPC Type]")).AddText(" : ")
+            .AddRed(Loc.T("[NPC Name]")).AddBlue(allowIndex ? Loc.T("@<Object Index>") : string.Empty).AddText(Loc.T(", where NPC Type can be "))
             .AddInitialPurple("Mount")
             .AddInitialPurple("Companion")
-            .AddInitialPurple("Accessory").AddInitialPurple("Event NPC").AddText("or ").AddInitialPurple("Battle NPC", false);
+            .AddInitialPurple("Accessory").AddInitialPurple("Event NPC").AddText(Loc.T("or ")).AddInitialPurple("Battle NPC", false);
         if (allowIndex)
-            npcGuide = npcGuide.AddText(", and the ").AddBlue("index").AddText(" is an optional non-negative number in the object table.");
+            npcGuide = npcGuide.AddText(Loc.T(", and the ")).AddBlue(Loc.T("index")).AddText(Loc.T(" is an optional non-negative number in the object table."));
         else
             npcGuide = npcGuide.AddText(".");
 
-        _chat.Print(new SeStringBuilder().AddText("    》 Valid Character Identifiers have the form:").BuiltString);
-        _chat.Print(new SeStringBuilder().AddText("    》》》").AddGreen("<me>").AddText(" or ").AddGreen("<t>").AddText(" or ").AddGreen("<mo>")
-            .AddText(" or ").AddGreen("<f>")
-            .AddText(" as placeholders for your character, your target, your mouseover or your focus, if they exist.").BuiltString);
-        _chat.Print(new SeStringBuilder().AddText("    》》》").AddGreen("p").AddText(" | ").AddWhite("[Player Name]@[World Name]")
-            .AddText(allowAnyWorld ? ", if no @ is provided, Any World is used." : ".")
+        _chat.Print(new SeStringBuilder().AddText(Loc.T("    》 Valid Character Identifiers have the form:")).BuiltString);
+        _chat.Print(new SeStringBuilder().AddText("    》》》").AddGreen("<me>").AddText(Loc.T(" or ")).AddGreen("<t>").AddText(Loc.T(" or ")).AddGreen("<mo>")
+            .AddText(Loc.T(" or ")).AddGreen("<f>")
+            .AddText(Loc.T(" as placeholders for your character, your target, your mouseover or your focus, if they exist.")).BuiltString);
+        _chat.Print(new SeStringBuilder().AddText("    》》》").AddGreen("p").AddText(" | ").AddWhite(Loc.T("[Player Name]@[World Name]"))
+            .AddText(allowAnyWorld ? Loc.T(", if no @ is provided, Any World is used.") : ".")
             .BuiltString);
-        _chat.Print(new SeStringBuilder().AddText("    》》》").AddGreen("r").AddText(" | ").AddWhite("[Retainer Name]").AddText(".").BuiltString);
+        _chat.Print(new SeStringBuilder().AddText("    》》》").AddGreen("r").AddText(" | ").AddWhite(Loc.T("[Retainer Name]")).AddText(".").BuiltString);
         _chat.Print(npcGuide.BuiltString);
-        _chat.Print(new SeStringBuilder().AddText("    》》》 ").AddGreen("o").AddText(" | ").AddPurple("[NPC Type]")
+        _chat.Print(new SeStringBuilder().AddText("    》》》 ").AddGreen("o").AddText(" | ").AddPurple(Loc.T("[NPC Type]"))
             .AddText(" : ")
-            .AddRed("[NPC Name]").AddText(" | ").AddWhite("[Player Name]@<World Name>").AddText(".").BuiltString);
+            .AddRed(Loc.T("[NPC Name]")).AddText(" | ").AddWhite(Loc.T("[Player Name]@<World Name>")).AddText(".").BuiltString);
     }
 }

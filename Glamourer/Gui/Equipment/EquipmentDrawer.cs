@@ -166,7 +166,7 @@ public class EquipmentDrawer
     public bool DrawAllStain(out StainIds ret, bool locked)
     {
         using var disabled = ImRaii.Disabled(locked);
-        var       change   = _stainCombo.Draw("Dye All Slots", Stain.None.RgbaColor, string.Empty, false, false, MouseWheelType.None);
+        var       change   = _stainCombo.Draw(Loc.T("Dye All Slots"), Stain.None.RgbaColor, string.Empty, false, false, MouseWheelType.None);
         ret = StainIds.None;
         if (change)
             if (_stainData.TryGetValue(_stainCombo.CurrentSelection.Key, out var stain))
@@ -182,7 +182,7 @@ public class EquipmentDrawer
                 change = true;
             }
 
-            ImUtf8.HoverTooltip($"{_config.DeleteDesignModifier.ToString()} and Right-click to clear.");
+            ImUtf8.HoverTooltip(Loc.F("{0} and Right-click to clear.", _config.DeleteDesignModifier.ToString()));
         }
 
         return change;
@@ -209,7 +209,7 @@ public class EquipmentDrawer
         }
 
         if (VerifyRestrictedGear(equipDrawData))
-            label += " (Restricted)";
+            label += Loc.T(" (Restricted)");
 
         DrawEquipLabel(equipDrawData is { IsDesign: true, HasAdvancedDyes: true }, label);
     }
@@ -308,7 +308,7 @@ public class EquipmentDrawer
         if (VerifyRestrictedGear(equipDrawData))
         {
             ImGui.SameLine();
-            ImUtf8.Text("(Restricted)"u8);
+            ImUtf8.Text(Loc.T("(Restricted)"));
         }
     }
 
@@ -434,7 +434,7 @@ public class EquipmentDrawer
             {
                 DragDropSource.SetPayload("stainDragDrop"u8);
                 _draggedStain = stain;
-                ImUtf8.Text($"Dragging {stain.Name}...");
+                ImUtf8.Text(Loc.F("Dragging {0}...", stain.Name));
             }
         }
 
@@ -538,9 +538,9 @@ public class EquipmentDrawer
 
         using var tt = ImUtf8.Tooltip();
         if (_dragTarget is EquipSlot.Unknown)
-            ImUtf8.Text($"Dragging {_draggedItem.Dragged.Name}...");
+            ImUtf8.Text(Loc.F("Dragging {0}...", _draggedItem.Dragged.Name));
         else
-            ImUtf8.Text($"Converting to {_draggedItem[_dragTarget].Name}...");
+            ImUtf8.Text(Loc.F("Converting to {0}...", _draggedItem[_dragTarget].Name));
     }
 
     private static bool ResetOrClear<T>(bool locked, bool clicked, bool allowRevert, bool allowClear,
@@ -557,14 +557,14 @@ public class EquipmentDrawer
         (var tt, item, var valid) = (allowRevert && !revertItem.Equals(currentItem), allowClear && !clearItem.Equals(currentItem),
                 ImGui.GetIO().KeyCtrl) switch
             {
-                (true, true, true) => ("Right-click to clear. Control and Right-Click to revert to game.\nControl and mouse wheel to scroll.",
+                (true, true, true) => (Loc.T("Right-click to clear. Control and Right-Click to revert to game.\nControl and mouse wheel to scroll."),
                     revertItem, true),
-                (true, true, false) => ("Right-click to clear. Control and Right-Click to revert to game.\nControl and mouse wheel to scroll.",
+                (true, true, false) => (Loc.T("Right-click to clear. Control and Right-Click to revert to game.\nControl and mouse wheel to scroll."),
                     clearItem, true),
-                (true, false, true)  => ("Control and Right-Click to revert to game.\nControl and mouse wheel to scroll.", revertItem, true),
-                (true, false, false) => ("Control and Right-Click to revert to game.\nControl and mouse wheel to scroll.", default, false),
-                (false, true, _)     => ("Right-click to clear.\nControl and mouse wheel to scroll.", clearItem, true),
-                (false, false, _)    => ("Control and mouse wheel to scroll.", default, false),
+                (true, false, true)  => (Loc.T("Control and Right-Click to revert to game.\nControl and mouse wheel to scroll."), revertItem, true),
+                (true, false, false) => (Loc.T("Control and Right-Click to revert to game.\nControl and mouse wheel to scroll."), default, false),
+                (false, true, _)     => (Loc.T("Right-click to clear.\nControl and mouse wheel to scroll."), clearItem, true),
+                (false, false, _)    => (Loc.T("Control and mouse wheel to scroll."), default, false),
             };
         ImUtf8.HoverTooltip(tt);
 
@@ -615,7 +615,7 @@ public class EquipmentDrawer
 
         if (unknown)
             ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled,
-                "The weapon type could not be identified, thus changing it to other weapons of that type is not possible."u8);
+                Loc.T("The weapon type could not be identified, thus changing it to other weapons of that type is not possible."));
     }
 
     private void DrawOffhand(in EquipDrawData mainhand, in EquipDrawData offhand, out string label, bool small, bool clear, bool open)
@@ -647,21 +647,21 @@ public class EquipmentDrawer
 
     private static void DrawApply(in EquipDrawData data)
     {
-        if (UiHelpers.DrawCheckbox($"##apply{data.Slot}", "Apply this item when applying the Design.", data.CurrentApply, out var enabled,
+        if (UiHelpers.DrawCheckbox($"##apply{data.Slot}", Loc.T("Apply this item when applying the Design."), data.CurrentApply, out var enabled,
                 data.Locked))
             data.SetApplyItem(enabled);
     }
 
     private static void DrawApply(in BonusDrawData data)
     {
-        if (UiHelpers.DrawCheckbox($"##apply{data.Slot}", "Apply this bonus item when applying the Design.", data.CurrentApply, out var enabled,
+        if (UiHelpers.DrawCheckbox($"##apply{data.Slot}", Loc.T("Apply this bonus item when applying the Design."), data.CurrentApply, out var enabled,
                 data.Locked))
             data.SetApplyItem(enabled);
     }
 
     private static void DrawApplyStain(in EquipDrawData data)
     {
-        if (UiHelpers.DrawCheckbox($"##applyStain{data.Slot}", "Apply this dye to the item when applying the Design.", data.CurrentApplyStain,
+        if (UiHelpers.DrawCheckbox($"##applyStain{data.Slot}", Loc.T("Apply this dye to the item when applying the Design."), data.CurrentApplyStain,
                 out var enabled,
                 data.Locked))
             data.SetApplyStain(enabled);
@@ -673,8 +673,8 @@ public class EquipmentDrawer
     {
         ImGui.SameLine();
         ImGuiComponents.HelpMarker(
-            "Changing weapons to weapons of different types can cause crashes, freezes, soft- and hard locks and cheating, "
-          + "thus it is only allowed to change weapons to other weapons of the same type.");
+            Loc.T("Changing weapons to weapons of different types can cause crashes, freezes, soft- and hard locks and cheating, ")
+          + Loc.T("thus it is only allowed to change weapons to other weapons of the same type."));
         DrawEquipLabel(hasAdvancedDyes, label);
 
         if (type == null)
@@ -695,6 +695,6 @@ public class EquipmentDrawer
         }
 
         if (hasAdvancedDyes)
-            ImUtf8.HoverTooltip("This design has advanced dyes setup for this slot."u8);
+            ImUtf8.HoverTooltip(Loc.T("This design has advanced dyes setup for this slot."));
     }
 }

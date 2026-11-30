@@ -106,7 +106,7 @@ public sealed class DesignFileSystem : FileSystem<Design>, IDisposable, ISavable
                     }
                     catch (Exception ex)
                     {
-                        Glamourer.Messager.NotificationMessage(ex, $"Could not move design to {path} because the folder could not be created.",
+                        Glamourer.Messager.NotificationMessage(ex, Loc.F("Could not move design to {0} because the folder could not be created.", path),
                             NotificationType.Error);
                     }
 

@@ -28,7 +28,7 @@ public partial class CustomizationDrawer
         if (!DragDropSource.SetPayload("##colorDragDrop"u8))
             _draggedColorValue = _customize[index];
         ImUtf8.Text(
-            $"Dragging {(custom.Color == 0 ? $"{_currentOption} (NPC)" : _currentOption)} #{_draggedColorValue.Value}...");
+            Loc.F("Dragging {0} #{1}...", custom.Color == 0 ? Loc.F("{0} (NPC)", _currentOption) : _currentOption, _draggedColorValue.Value));
         _draggedColorType = index;
     }
 
@@ -125,7 +125,7 @@ public partial class CustomizationDrawer
             }
 
             ImGui.AlignTextToFramePadding();
-            ImGui.TextUnformatted(custom.Color == 0 ? $"{_currentOption} (NPC)" : _currentOption);
+            ImGui.TextUnformatted(custom.Color == 0 ? Loc.F("{0} (NPC)", _currentOption) : _currentOption);
         }
 
         DrawColorPickerPopup(current);

@@ -25,10 +25,10 @@ public class CollectionOverrideDrawer(
 
     public void Draw()
     {
-        using var header = ImRaii.CollapsingHeader("Collection Overrides");
+        using var header = ImRaii.CollapsingHeader(Loc.T("Collection Overrides"));
         ImGuiUtil.HoverTooltip(
-            "Here you can set up overrides for Penumbra collections that should have their settings changed when automatically applying mod settings from a design.\n"
-          + "Instead of the collection associated with the overridden character, the overridden collection will be manipulated.");
+            Loc.T("Here you can set up overrides for Penumbra collections that should have their settings changed when automatically applying mod settings from a design.\n")
+          + Loc.T("Instead of the collection associated with the overridden character, the overridden collection will be manipulated."));
         if (!header)
             return;
 
@@ -54,14 +54,14 @@ public class CollectionOverrideDrawer(
         var (exists, actor, collection, name) = collectionOverrides.Fetch(idx);
 
         ImGui.TableNextColumn();
-        if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Trash.ToIconString(), buttonSize, "Delete this override.", false, true))
+        if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Trash.ToIconString(), buttonSize, Loc.T("Delete this override."), false, true))
             collectionOverrides.DeleteOverride(idx--);
 
         ImGui.TableNextColumn();
         DrawActorIdentifier(idx, actor);
 
         ImGui.TableNextColumn();
-        if (combo.Draw("##collection", name, $"Select the overriding collection. Current GUID:", ImGui.GetContentRegionAvail().X,
+        if (combo.Draw("##collection", name, Loc.F("Select the overriding collection. Current GUID:"), ImGui.GetContentRegionAvail().X,
                 ImGui.GetTextLineHeight()))
         {
             var (guid, _, newName) = combo.CurrentSelection;
@@ -83,18 +83,18 @@ public class CollectionOverrideDrawer(
     {
         if (!exists)
         {
-            ImGui.TextUnformatted("<Does not Exist>");
+            ImGui.TextUnformatted(Loc.T("<Does not Exist>"));
             if (!ImGui.IsItemHovered())
                 return;
 
             using var tt1 = ImRaii.Tooltip();
-            ImGui.TextUnformatted($"The design {name} with the GUID");
+            ImGui.TextUnformatted(Loc.F("The design {0} with the GUID", name));
             using (ImRaii.PushFont(UiBuilder.MonoFont))
             {
                 ImGui.TextUnformatted($"    {collection}");
             }
 
-            ImGui.TextUnformatted("does not exist in Penumbra.");
+            ImGui.TextUnformatted(Loc.T("does not exist in Penumbra."));
             return;
         }
 
@@ -124,7 +124,7 @@ public class CollectionOverrideDrawer(
             if (source)
             {
                 ImGui.SetDragDropPayload("DraggingOverride", null, 0);
-                ImGui.TextUnformatted($"Reordering Override #{idx + 1}...");
+                ImGui.TextUnformatted(Loc.F("Reordering Override #{0}...", idx + 1));
                 _dragDropIndex = idx;
             }
         }
@@ -134,13 +134,13 @@ public class CollectionOverrideDrawer(
     {
         var (currentId, currentName) = penumbra.CurrentCollection;
         ImGui.TableNextColumn();
-        if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.PersonCirclePlus.ToIconString(), buttonSize, "Add override for current player.",
+        if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.PersonCirclePlus.ToIconString(), buttonSize, Loc.T("Add override for current player."),
                 !objects.Player.Valid && currentId != Guid.Empty, true))
             collectionOverrides.AddOverride([objects.PlayerData.Identifier], currentId, currentName);
 
         ImGui.TableNextColumn();
         ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X);
-        if (ImGui.InputTextWithHint("##newActor", "New Identifier...", ref _newIdentifier, 80))
+        if (ImGui.InputTextWithHint("##newActor", Loc.T("New Identifier..."), ref _newIdentifier, 80))
             try
             {
                 _identifiers = actors.FromUserString(_newIdentifier, false);
@@ -152,10 +152,10 @@ public class CollectionOverrideDrawer(
             }
 
         var tt = _identifiers.Any(i => i.IsValid)
-            ? $"Add a new override for {_identifiers.First(i => i.IsValid)}."
+            ? Loc.F("Add a new override for {0}.", _identifiers.First(i => i.IsValid))
             : _newIdentifier.Length == 0
-                ? "Please enter an identifier string first."
-                : $"The identifier string {_newIdentifier} does not result in a valid identifier{(_exception == null ? "." : $":\n\n{_exception?.Message}")}";
+                ? Loc.T("Please enter an identifier string first.")
+                : Loc.F("The identifier string {0} does not result in a valid identifier{1}", _newIdentifier, _exception == null ? "." : $":\n\n{_exception?.Message}");
 
         ImGui.TableNextColumn();
         if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Plus.ToIconString(), buttonSize, tt, tt[0] is not 'A', true))

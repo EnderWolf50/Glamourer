@@ -79,7 +79,7 @@ public sealed unsafe class AdvancedDyePopup(
             }
         }
 
-        ImUtf8.HoverTooltip("Open advanced dyes for this slot."u8);
+        ImUtf8.HoverTooltip(Loc.T("Open advanced dyes for this slot."));
     }
 
     private (string Path, string GamePath) ResourceName(MaterialValueIndex index)
@@ -135,15 +135,15 @@ public sealed unsafe class AdvancedDyePopup(
                 using var tt = ImUtf8.Tooltip();
 
                 if (gamePath.Length == 0 || path.Length == 0)
-                    ImUtf8.Text("This material does not exist."u8);
+                    ImUtf8.Text(Loc.T("This material does not exist."));
                 else if (!available)
-                    ImUtf8.Text($"This material does not have an associated color set.\n\n{gamePath}\n{path}");
+                    ImUtf8.Text(Loc.F("This material does not have an associated color set.\n\n{0}\n{1}", gamePath, path));
                 else
                     ImUtf8.Text($"{gamePath}\n{path}");
 
                 if (hasAdvancedDyes && !available)
                 {
-                    ImUtf8.Text("\nRight-Click to remove ineffective advanced dyes."u8);
+                    ImUtf8.Text(Loc.T("\nRight-Click to remove ineffective advanced dyes."));
                     if (ImGui.IsMouseClicked(ImGuiMouseButton.Right))
                         for (byte row = 0; row < ColorTable.NumRows; ++row)
                             stateManager.ResetMaterialValue(_state, index with { RowIndex = row }, ApplySettings.Game);
@@ -167,7 +167,7 @@ public sealed unsafe class AdvancedDyePopup(
 
         using (ImRaii.PushColor(ImGuiCol.Button, ImGui.GetColorU32(_rowOffset == 0 ? ImGuiCol.TabActive : ImGuiCol.Tab)))
         {
-            if (ToggleButton.ButtonEx("Row Pairs 1-8 ", buttonWidth, ImGuiButtonFlags.MouseButtonLeft, ImDrawFlags.RoundCornersLeft))
+            if (ToggleButton.ButtonEx(Loc.T("Row Pairs 1-8 "), buttonWidth, ImGuiButtonFlags.MouseButtonLeft, ImDrawFlags.RoundCornersLeft))
                 _rowOffset = 0;
         }
 
@@ -175,7 +175,7 @@ public sealed unsafe class AdvancedDyePopup(
 
         using (ImRaii.PushColor(ImGuiCol.Button, ImGui.GetColorU32(_rowOffset == RowsPerPage ? ImGuiCol.TabActive : ImGuiCol.Tab)))
         {
-            if (ToggleButton.ButtonEx("Row Pairs 9-16", buttonWidth, ImGuiButtonFlags.MouseButtonLeft, ImDrawFlags.RoundCornersRight))
+            if (ToggleButton.ButtonEx(Loc.T("Row Pairs 9-16"), buttonWidth, ImGuiButtonFlags.MouseButtonLeft, ImDrawFlags.RoundCornersRight))
                 _rowOffset = RowsPerPage;
         }
     }
@@ -186,7 +186,7 @@ public sealed unsafe class AdvancedDyePopup(
         DrawTabBar(textures, materials, ref firstAvailable);
 
         if (firstAvailable)
-            ImUtf8.Text("No Editable Materials available."u8);
+            ImUtf8.Text(Loc.T("No Editable Materials available."));
     }
 
     private void DrawWindow(ReadOnlySpan<Pointer<Texture>> textures, ReadOnlySpan<Pointer<Material>> materials)
@@ -311,8 +311,8 @@ public sealed unsafe class AdvancedDyePopup(
         }
         catch (Exception ex)
         {
-            Glamourer.Messager.AddMessage(new Notification(ex, "Could not paste color table from clipboard.",
-                "Could not paste color table from clipboard.", NotificationType.Error));
+            Glamourer.Messager.AddMessage(new Notification(ex, Loc.T("Could not paste color table from clipboard."),
+                Loc.T("Could not paste color table from clipboard."), NotificationType.Error));
         }
 
         table = default;
@@ -323,26 +323,26 @@ public sealed unsafe class AdvancedDyePopup(
     {
         using var id         = ImRaii.PushId(100);
         var       buttonSize = new Vector2(ImGui.GetFrameHeight());
-        ImUtf8.IconButton(FontAwesomeIcon.Crosshairs, "Highlight all affected colors on the character."u8, buttonSize);
+        ImUtf8.IconButton(FontAwesomeIcon.Crosshairs, Loc.T("Highlight all affected colors on the character."), buttonSize);
         if (ImGui.IsItemHovered())
             preview.OnHover(materialIndex with { RowIndex = byte.MaxValue }, _actor.Index, table);
         ImGui.SameLine();
         ImGui.AlignTextToFramePadding();
         using (ImRaii.PushFont(UiBuilder.MonoFont))
         {
-            ImUtf8.Text("All Color Row Pairs (1-16)"u8);
+            ImUtf8.Text(Loc.T("All Color Row Pairs (1-16)"));
         }
 
         var spacing = ImGui.GetStyle().ItemInnerSpacing.X;
         ImGui.SameLine(ImGui.GetWindowSize().X - 3 * buttonSize.X - 2 * spacing - ImGui.GetStyle().WindowPadding.X);
-        if (ImUtf8.IconButton(FontAwesomeIcon.Clipboard, "Export this table to your clipboard."u8, buttonSize))
+        if (ImUtf8.IconButton(FontAwesomeIcon.Clipboard, Loc.T("Export this table to your clipboard."), buttonSize))
         {
             ColorRowClipboard.Table = table;
             CopyToClipboard(table);
         }
 
         ImGui.SameLine(0, spacing);
-        if (ImUtf8.IconButton(FontAwesomeIcon.Paste, "Import an exported table from your clipboard onto this table."u8, buttonSize)
+        if (ImUtf8.IconButton(FontAwesomeIcon.Paste, Loc.T("Import an exported table from your clipboard onto this table."), buttonSize)
          && ImportFromClipboard(out var newTable))
             for (var idx = 0; idx < ColorTable.NumRows; ++idx)
             {
@@ -357,7 +357,7 @@ public sealed unsafe class AdvancedDyePopup(
             }
 
         ImGui.SameLine(0, spacing);
-        if (ImUtf8.IconButton(FontAwesomeIcon.UndoAlt, "Reset this table to game state."u8, buttonSize, !_anyChanged))
+        if (ImUtf8.IconButton(FontAwesomeIcon.UndoAlt, Loc.T("Reset this table to game state."), buttonSize, !_anyChanged))
             for (byte i = 0; i < ColorTable.NumRows; ++i)
                 stateManager.ResetMaterialValue(_state, materialIndex with { RowIndex = i }, ApplySettings.Game);
     }
@@ -387,7 +387,7 @@ public sealed unsafe class AdvancedDyePopup(
         }
 
         var buttonSize = new Vector2(ImGui.GetFrameHeight());
-        ImUtf8.IconButton(FontAwesomeIcon.Crosshairs, "Highlight the affected colors on the character."u8, buttonSize);
+        ImUtf8.IconButton(FontAwesomeIcon.Crosshairs, Loc.T("Highlight the affected colors on the character."), buttonSize);
         if (ImGui.IsItemHovered())
             preview.OnHover(index, _actor.Index, table);
 
@@ -397,20 +397,20 @@ public sealed unsafe class AdvancedDyePopup(
         {
             var rowIndex  = index.RowIndex / 2 + 1;
             var rowSuffix = (index.RowIndex & 1) == 0 ? 'A' : 'B';
-            ImUtf8.Text($"Row {rowIndex,2}{rowSuffix}");
+            ImUtf8.Text(Loc.F("Row {0,2}{1}", rowIndex, rowSuffix));
         }
 
         ImGui.SameLine(0, ImGui.GetStyle().ItemSpacing.X * 2);
-        var applied = ImUtf8.ColorPicker("##diffuse"u8, "Change the diffuse value for this row."u8, value.Model.Diffuse,
+        var applied = ImUtf8.ColorPicker("##diffuse"u8, Loc.T("Change the diffuse value for this row."), value.Model.Diffuse,
             v => value.Model.Diffuse = v, "D"u8);
 
         var spacing = ImGui.GetStyle().ItemInnerSpacing;
         ImGui.SameLine(0, spacing.X);
-        applied |= ImUtf8.ColorPicker("##specular"u8, "Change the specular value for this row."u8, value.Model.Specular,
+        applied |= ImUtf8.ColorPicker("##specular"u8, Loc.T("Change the specular value for this row."), value.Model.Specular,
             v => value.Model.Specular = v, "S"u8);
 
         ImGui.SameLine(0, spacing.X);
-        applied |= ImUtf8.ColorPicker("##emissive"u8, "Change the emissive value for this row."u8, value.Model.Emissive,
+        applied |= ImUtf8.ColorPicker("##emissive"u8, Loc.T("Change the emissive value for this row."), value.Model.Emissive,
             v => value.Model.Emissive = v, "E"u8);
 
         ImGui.SameLine(0, spacing.X);
@@ -418,7 +418,7 @@ public sealed unsafe class AdvancedDyePopup(
         {
             ImGui.SetNextItemWidth(100 * ImGuiHelpers.GlobalScale);
             applied |= DragGloss(ref value.Model.GlossStrength);
-            ImUtf8.HoverTooltip("Change the gloss strength for this row."u8);
+            ImUtf8.HoverTooltip(Loc.T("Change the gloss strength for this row."));
         }
         else
         {
@@ -430,7 +430,7 @@ public sealed unsafe class AdvancedDyePopup(
         {
             ImGui.SetNextItemWidth(100 * ImGuiHelpers.GlobalScale);
             applied |= DragSpecularStrength(ref value.Model.SpecularStrength);
-            ImUtf8.HoverTooltip("Change the specular strength for this row."u8);
+            ImUtf8.HoverTooltip(Loc.T("Change the specular strength for this row."));
         }
         else
         {
@@ -438,10 +438,10 @@ public sealed unsafe class AdvancedDyePopup(
         }
 
         ImGui.SameLine(0, spacing.X);
-        if (ImUtf8.IconButton(FontAwesomeIcon.Clipboard, "Export this row to your clipboard."u8, buttonSize))
+        if (ImUtf8.IconButton(FontAwesomeIcon.Clipboard, Loc.T("Export this row to your clipboard."), buttonSize))
             ColorRowClipboard.Row = value.Model;
         ImGui.SameLine(0, spacing.X);
-        if (ImUtf8.IconButton(FontAwesomeIcon.Paste, "Import an exported row from your clipboard onto this row."u8, buttonSize,
+        if (ImUtf8.IconButton(FontAwesomeIcon.Paste, Loc.T("Import an exported row from your clipboard onto this row."), buttonSize,
                 !ColorRowClipboard.IsSet))
         {
             value.Model = ColorRowClipboard.Row;
@@ -449,7 +449,7 @@ public sealed unsafe class AdvancedDyePopup(
         }
 
         ImGui.SameLine(0, spacing.X);
-        if (ImUtf8.IconButton(FontAwesomeIcon.UndoAlt, "Reset this row to game state."u8, buttonSize, !changed))
+        if (ImUtf8.IconButton(FontAwesomeIcon.UndoAlt, Loc.T("Reset this row to game state."), buttonSize, !changed))
             stateManager.ResetMaterialValue(_state, index, ApplySettings.Game);
 
         if (applied)

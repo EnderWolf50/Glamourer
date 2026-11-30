@@ -21,7 +21,7 @@ public sealed class DesignColorCombo(DesignColors _designColors, bool _skipAutom
         var       ret         = base.DrawSelectable(globalIdx, selected);
         if (isAutomatic)
             ImGuiUtil.HoverTooltip(
-                "The automatic color uses the colors dependent on the design state, as defined in the regular color definitions.");
+                Loc.T("The automatic color uses the colors dependent on the design state, as defined in the regular color definitions."));
         return ret;
     }
 }

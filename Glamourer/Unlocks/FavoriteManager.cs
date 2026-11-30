@@ -72,7 +72,7 @@ public class FavoriteManager : ISavable
         }
         catch (Exception ex)
         {
-            Glamourer.Messager.NotificationMessage(ex, "Could not read Favorite file.", NotificationType.Error);
+            Glamourer.Messager.NotificationMessage(ex, Loc.T("Could not read Favorite file."), NotificationType.Error);
         }
     }
 

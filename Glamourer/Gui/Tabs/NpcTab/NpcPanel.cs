@@ -78,7 +78,7 @@ public class NpcPanel
 
     private void DrawHeader()
     {
-        HeaderDrawer.Draw(_selector.HasSelection ? _selector.Selection.Name : "No Selection", ColorId.NormalDesign.Value(),
+        HeaderDrawer.Draw(_selector.HasSelection ? _selector.Selection.Name : Loc.T("No Selection"), ColorId.NormalDesign.Value(),
             ImGui.GetColorU32(ImGuiCol.FrameBg), _leftButtons, _rightButtons);
         SaveDesignDrawPopup();
     }
@@ -87,8 +87,8 @@ public class NpcPanel
     {
         protected override string Description
             => panel._favorites.IsFavorite(panel._selector.Selection)
-                ? "Remove this NPC appearance from your favorites."
-                : "Add this NPC Appearance to your favorites.";
+                ? Loc.T("Remove this NPC appearance from your favorites.")
+                : Loc.T("Add this NPC Appearance to your favorites.");
 
         protected override uint TextColor
             => panel._favorites.IsFavorite(panel._selector.Selection)
@@ -107,7 +107,7 @@ public class NpcPanel
 
     private void SaveDesignDrawPopup()
     {
-        if (!ImGuiUtil.OpenNameField("Save as Design", ref _newName))
+        if (!ImGuiUtil.OpenNameField(Loc.T("Save as Design"), ref _newName))
             return;
 
         if (_newDesign != null && _newName.Length > 0)
@@ -146,8 +146,8 @@ public class NpcPanel
             return;
 
         var header = _selector.Selection.ModelId == 0
-            ? "Customization"
-            : $"Customization (Model Id #{_selector.Selection.ModelId})###Customization";
+            ? Loc.T("Customization")
+            : Loc.F("Customization (Model Id #{0})###Customization", _selector.Selection.ModelId);
         var       expand = _config.AutoExpandDesignPanel.HasFlag(DesignPanelFlag.Customization);
         using var h      = ImUtf8.CollapsingHeaderId(header, expand ? ImGuiTreeNodeFlags.DefaultOpen : ImGuiTreeNodeFlags.None);
         if (!h)
@@ -198,8 +198,8 @@ public class NpcPanel
     private void DrawApplyToSelf()
     {
         var (id, data) = _objects.PlayerData;
-        if (!ImUtf8.ButtonEx("Apply to Yourself"u8,
-                "Apply the current NPC appearance to your character.\nHold Control to only apply gear.\nHold Shift to only apply customizations."u8,
+        if (!ImUtf8.ButtonEx(Loc.T("Apply to Yourself"),
+                Loc.T("Apply the current NPC appearance to your character.\nHold Control to only apply gear.\nHold Shift to only apply customizations."),
                 Vector2.Zero, !data.Valid))
             return;
 
@@ -215,10 +215,10 @@ public class NpcPanel
         var (id, data) = _objects.TargetData;
         var tt = id.IsValid
             ? data.Valid
-                ? "Apply the current NPC appearance to your current target.\nHold Control to only apply gear.\nHold Shift to only apply customizations."u8
-                : "The current target can not be manipulated."u8
-            : "No valid target selected."u8;
-        if (!ImUtf8.ButtonEx("Apply to Target"u8, tt, Vector2.Zero, !data.Valid))
+                ? Loc.T("Apply the current NPC appearance to your current target.\nHold Control to only apply gear.\nHold Shift to only apply customizations.")
+                : Loc.T("The current target can not be manipulated.")
+            : Loc.T("No valid target selected.");
+        if (!ImUtf8.ButtonEx(Loc.T("Apply to Target"), tt, Vector2.Zero, !data.Valid))
             return;
 
         if (_state.GetOrCreate(id, data.Objects[0], out var state))
@@ -240,26 +240,26 @@ public class NpcPanel
             return;
 
         using var style = ImRaii.PushStyle(ImGuiStyleVar.ButtonTextAlign, new Vector2(0, 0.5f));
-        ImUtf8.TableSetupColumn("Type"u8, ImGuiTableColumnFlags.WidthFixed, ImGui.CalcTextSize("Last Update Datem").X);
-        ImUtf8.TableSetupColumn("Data"u8, ImGuiTableColumnFlags.WidthStretch);
+        ImUtf8.TableSetupColumn(Loc.T("Type"), ImGuiTableColumnFlags.WidthFixed, ImGui.CalcTextSize("Last Update Datem").X);
+        ImUtf8.TableSetupColumn(Loc.T("Data"), ImGuiTableColumnFlags.WidthStretch);
 
         var selection = _selector.Selection;
         CopyButton("NPC Name"u8, selection.Name);
         CopyButton("NPC ID"u8,   selection.Id.Id.ToString());
-        ImGuiUtil.DrawFrameColumn("NPC Type");
+        ImGuiUtil.DrawFrameColumn(Loc.T("NPC Type"));
         ImGui.TableNextColumn();
         var width = ImGui.GetContentRegionAvail().X;
-        ImGuiUtil.DrawTextButton(selection.Kind is ObjectKind.BattleNpc ? "Battle NPC" : "Event NPC", new Vector2(width, 0),
+        ImGuiUtil.DrawTextButton(selection.Kind is ObjectKind.BattleNpc ? Loc.T("Battle NPC") : Loc.T("Event NPC"), new Vector2(width, 0),
             ImGui.GetColorU32(ImGuiCol.FrameBg));
 
-        ImUtf8.DrawFrameColumn("Color"u8);
+        ImUtf8.DrawFrameColumn(Loc.T("Color"));
         var color     = _favorites.GetColor(selection);
         var colorName = color.Length == 0 ? DesignColors.AutomaticName : color;
         ImGui.TableNextColumn();
         if (_colorCombo.Draw("##colorCombo", colorName,
-                "Associate a color with this NPC appearance.\n"
-              + "Right-Click to revert to automatic coloring.\n"
-              + "Hold Control and scroll the mousewheel to scroll.",
+                Loc.T("Associate a color with this NPC appearance.\n")
+              + Loc.T("Right-Click to revert to automatic coloring.\n")
+              + Loc.T("Hold Control and scroll the mousewheel to scroll."),
                 width - ImGui.GetStyle().ItemSpacing.X - ImGui.GetFrameHeight(), ImGui.GetTextLineHeight())
          && _colorCombo.CurrentSelection != null)
         {
@@ -276,7 +276,7 @@ public class NpcPanel
         if (_colors.TryGetValue(color, out var currentColor))
         {
             ImGui.SameLine();
-            if (DesignColorUi.DrawColorButton($"Color associated with {color}", currentColor, out var newColor))
+            if (DesignColorUi.DrawColorButton(Loc.F("Color associated with {0}", color), currentColor, out var newColor))
                 _colors.SetColor(color, newColor);
         }
         else if (color.Length != 0)
@@ -285,7 +285,7 @@ public class NpcPanel
             var       size = new Vector2(ImGui.GetFrameHeight());
             using var font = ImRaii.PushFont(UiBuilder.IconFont);
             ImGuiUtil.DrawTextButton(FontAwesomeIcon.ExclamationCircle.ToIconString(), size, 0, _colors.MissingColor);
-            ImUtf8.HoverTooltip("The color associated with this design does not exist."u8);
+            ImUtf8.HoverTooltip(Loc.T("The color associated with this design does not exist."));
         }
 
         return;
@@ -296,14 +296,14 @@ public class NpcPanel
             ImGui.TableNextColumn();
             if (ImUtf8.Button(text, new Vector2(ImGui.GetContentRegionAvail().X, 0)))
                 ImUtf8.SetClipboardText(text);
-            ImUtf8.HoverTooltip("Click to copy to clipboard."u8);
+            ImUtf8.HoverTooltip(Loc.T("Click to copy to clipboard."));
         }
     }
 
     private sealed class ExportToClipboardButton(NpcPanel panel) : Button
     {
         protected override string Description
-            => "Copy the current NPCs appearance to your clipboard.\nHold Control to disable applying of customizations for the copied design.\nHold Shift to disable applying of gear for the copied design.";
+            => Loc.T("Copy the current NPCs appearance to your clipboard.\nHold Control to disable applying of customizations for the copied design.\nHold Shift to disable applying of gear for the copied design.");
 
         protected override FontAwesomeIcon Icon
             => FontAwesomeIcon.Copy;
@@ -321,8 +321,8 @@ public class NpcPanel
             }
             catch (Exception ex)
             {
-                Glamourer.Messager.NotificationMessage(ex, $"Could not copy {panel._selector.Selection.Name}'s data to clipboard.",
-                    $"Could not copy data from NPC appearance {panel._selector.Selection.Kind} {panel._selector.Selection.Id.Id} to clipboard",
+                Glamourer.Messager.NotificationMessage(ex, Loc.F("Could not copy {0}'s data to clipboard.", panel._selector.Selection.Name),
+                    Loc.F("Could not copy data from NPC appearance {0} {1} to clipboard", panel._selector.Selection.Kind, panel._selector.Selection.Id.Id),
                     NotificationType.Error);
             }
         }
@@ -331,7 +331,7 @@ public class NpcPanel
     private sealed class SaveAsDesignButton(NpcPanel panel) : Button
     {
         protected override string Description
-            => "Save this NPCs appearance as a design.\nHold Control to disable applying of customizations for the saved design.\nHold Shift to disable applying of gear for the saved design.";
+            => Loc.T("Save this NPCs appearance as a design.\nHold Control to disable applying of customizations for the saved design.\nHold Shift to disable applying of gear for the saved design.");
 
         protected override FontAwesomeIcon Icon
             => FontAwesomeIcon.Save;

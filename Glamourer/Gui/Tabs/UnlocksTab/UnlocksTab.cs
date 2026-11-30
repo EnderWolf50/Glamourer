@@ -14,7 +14,7 @@ public class UnlocksTab : Window, ITab
     private readonly UnlockTable    _table;
 
     public UnlocksTab(EphemeralConfig config, UnlockOverview overview, UnlockTable table)
-        : base("Unlocked Equipment")
+        : base(Loc.T("Unlocked Equipment"))
     {
         _config   = config;
         _overview = overview;
@@ -67,11 +67,11 @@ public class UnlocksTab : Window, ITab
         if (DetailMode)
             buttonSize.X -= ImGui.GetFrameHeight() / 2;
 
-        if (ImGuiUtil.DrawDisabledButton("Overview Mode", buttonSize, "Show tinted icons of sets of unlocks.", !DetailMode))
+        if (ImGuiUtil.DrawDisabledButton(Loc.T("Overview Mode"), buttonSize, Loc.T("Show tinted icons of sets of unlocks."), !DetailMode))
             DetailMode = false;
 
         ImGui.SameLine();
-        if (ImGuiUtil.DrawDisabledButton("Detailed Mode", buttonSize, "Show all unlockable data as a combined filterable and sortable table.",
+        if (ImGuiUtil.DrawDisabledButton(Loc.T("Detailed Mode"), buttonSize, Loc.T("Show all unlockable data as a combined filterable and sortable table."),
                 DetailMode))
             DetailMode = true;
 
@@ -79,7 +79,7 @@ public class UnlocksTab : Window, ITab
         {
             ImGui.SameLine();
             if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Expand.ToIconString(), new Vector2(ImGui.GetFrameHeight()),
-                    "Restore all columns to their original size.", false, true))
+                    Loc.T("Restore all columns to their original size."), false, true))
                 _table.Flags &= ~ImGuiTableFlags.Resizable;
         }
 
@@ -87,7 +87,7 @@ public class UnlocksTab : Window, ITab
         {
             ImGui.SameLine();
             if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.SquareArrowUpRight.ToIconString(), new Vector2(ImGui.GetFrameHeight()),
-                    "Pop the unlocks tab out into its own window.", false, true))
+                    Loc.T("Pop the unlocks tab out into its own window."), false, true))
                 IsOpen = true;
         }
     }

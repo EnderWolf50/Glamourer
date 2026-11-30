@@ -53,9 +53,9 @@ public class MultiDesignPanel(
         var text = (_numDesigns, numFolders) switch
         {
             (0, 0)   => string.Empty, // should not happen
-            (> 0, 0) => $"{_numDesigns} Designs",
-            (0, > 0) => $"{numFolders} Folders",
-            _        => $"{_numDesigns} Designs, {numFolders} Folders",
+            (> 0, 0) => Loc.F("{0} Designs", _numDesigns),
+            (0, > 0) => Loc.F("{0} Folders", numFolders),
+            _        => Loc.F("{0} Designs, {1} Folders", _numDesigns, numFolders),
         };
         ImGui.SetCursorPos(treeNodePos);
         ImUtf8.TextRightAligned(text);
@@ -100,7 +100,7 @@ public class MultiDesignPanel(
     private int DrawDesignList()
     {
         ResetCounts();
-        using var tree = ImUtf8.TreeNode("Currently Selected Objects"u8, ImGuiTreeNodeFlags.DefaultOpen | ImGuiTreeNodeFlags.NoTreePushOnOpen);
+        using var tree = ImUtf8.TreeNode(Loc.T("Currently Selected Objects"), ImGuiTreeNodeFlags.DefaultOpen | ImGuiTreeNodeFlags.NoTreePushOnOpen);
         ImGui.Separator();
         if (!tree)
             return selector.SelectedPaths.Count(CountLeaves);
@@ -129,7 +129,7 @@ public class MultiDesignPanel(
                     ? (FontAwesomeIcon.FileCircleMinus, l.Value.Name.Text)
                     : (FontAwesomeIcon.FolderMinus, string.Empty);
                 ImGui.TableNextColumn();
-                if (ImUtf8.IconButton(icon, "Remove from selection."u8, sizeType))
+                if (ImUtf8.IconButton(icon, Loc.T("Remove from selection."), sizeType))
                     selector.RemovePathFromMultiSelection(path);
 
                 ImUtf8.DrawFrameColumn(text);
@@ -158,34 +158,34 @@ public class MultiDesignPanel(
 
     private float DrawMultiTagger(Vector2 width)
     {
-        ImUtf8.TextFrameAligned("Multi Tagger:"u8);
+        ImUtf8.TextFrameAligned(Loc.T("Multi Tagger:"));
         ImGui.SameLine();
         var offset = ImGui.GetItemRectSize().X + ImGui.GetStyle().WindowPadding.X;
         ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X - 2 * (width.X + ImGui.GetStyle().ItemSpacing.X));
-        ImUtf8.InputText("##tag"u8, ref _tag, "Tag Name..."u8);
+        ImUtf8.InputText("##tag"u8, ref _tag, Loc.T("Tag Name..."));
 
         UpdateTagCache();
         var label = _addDesigns.Count > 0
-            ? $"Add to {_addDesigns.Count} Designs"
-            : "Add";
+            ? Loc.F("Add to {0} Designs", _addDesigns.Count)
+            : Loc.T("Add");
         var tooltip = _addDesigns.Count == 0
             ? _tag.Length == 0
-                ? "No tag specified."
-                : $"All designs selected already contain the tag \"{_tag}\"."
-            : $"Add the tag \"{_tag}\" to {_addDesigns.Count} designs as a local tag:\n\n\t{string.Join("\n\t", _addDesigns.Select(m => m.Name.Text))}";
+                ? Loc.T("No tag specified.")
+                : Loc.F("All designs selected already contain the tag \"{0}\".", _tag)
+            : Loc.F("Add the tag \"{0}\" to {1} designs as a local tag:\n\n\t{2}", _tag, _addDesigns.Count, string.Join("\n\t", _addDesigns.Select(m => m.Name.Text)));
         ImGui.SameLine();
         if (ImUtf8.ButtonEx(label, tooltip, width, _addDesigns.Count == 0))
             foreach (var design in _addDesigns)
                 editor.AddTag(design, _tag);
 
         label = _removeDesigns.Count > 0
-            ? $"Remove from {_removeDesigns.Count} Designs"
-            : "Remove";
+            ? Loc.F("Remove from {0} Designs", _removeDesigns.Count)
+            : Loc.T("Remove");
         tooltip = _removeDesigns.Count == 0
             ? _tag.Length == 0
-                ? "No tag specified."
-                : $"No selected design contains the tag \"{_tag}\" locally."
-            : $"Remove the local tag \"{_tag}\" from {_removeDesigns.Count} designs:\n\n\t{string.Join("\n\t", _removeDesigns.Select(m => m.Item1.Name.Text))}";
+                ? Loc.T("No tag specified.")
+                : Loc.F("No selected design contains the tag \"{0}\" locally.", _tag)
+            : Loc.F("Remove the local tag \"{0}\" from {1} designs:\n\n\t{2}", _tag, _removeDesigns.Count, string.Join("\n\t", _removeDesigns.Select(m => m.Item1.Name.Text)));
         ImGui.SameLine();
         if (ImUtf8.ButtonEx(label, tooltip, width, _removeDesigns.Count == 0))
             foreach (var (design, index) in _removeDesigns)
@@ -196,14 +196,14 @@ public class MultiDesignPanel(
 
     private void DrawMultiQuickDesignBar(float offset)
     {
-        ImUtf8.TextFrameAligned("Multi QDB:"u8);
+        ImUtf8.TextFrameAligned(Loc.T("Multi QDB:"));
         ImGui.SameLine(offset, ImGui.GetStyle().ItemSpacing.X);
         var buttonWidth = new Vector2((ImGui.GetContentRegionAvail().X - ImGui.GetStyle().ItemSpacing.X) / 2, 0);
         var diff        = _numDesigns - _numQuickDesignEnabled;
         var tt = diff == 0
-            ? $"All {_numDesigns} selected designs are already displayed in the quick design bar."
-            : $"Display all {_numDesigns} selected designs in the quick design bar. Changes {diff} designs.";
-        if (ImUtf8.ButtonEx("Display Selected Designs in QDB"u8, tt, buttonWidth, diff == 0))
+            ? Loc.F("All {0} selected designs are already displayed in the quick design bar.", _numDesigns)
+            : Loc.F("Display all {0} selected designs in the quick design bar. Changes {1} designs.", _numDesigns, diff);
+        if (ImUtf8.ButtonEx(Loc.T("Display Selected Designs in QDB"), tt, buttonWidth, diff == 0))
         {
             foreach (var design in selector.SelectedPaths.OfType<DesignFileSystem.Leaf>())
                 editor.SetQuickDesign(design.Value, true);
@@ -211,9 +211,9 @@ public class MultiDesignPanel(
 
         ImGui.SameLine();
         tt = _numQuickDesignEnabled == 0
-            ? $"All {_numDesigns} selected designs are already hidden in the quick design bar."
-            : $"Hide all {_numDesigns} selected designs in the quick design bar. Changes {_numQuickDesignEnabled} designs.";
-        if (ImUtf8.ButtonEx("Hide Selected Designs in QDB"u8, tt, buttonWidth, _numQuickDesignEnabled == 0))
+            ? Loc.F("All {0} selected designs are already hidden in the quick design bar.", _numDesigns)
+            : Loc.F("Hide all {0} selected designs in the quick design bar. Changes {1} designs.", _numDesigns, _numQuickDesignEnabled);
+        if (ImUtf8.ButtonEx(Loc.T("Hide Selected Designs in QDB"), tt, buttonWidth, _numQuickDesignEnabled == 0))
         {
             foreach (var design in selector.SelectedPaths.OfType<DesignFileSystem.Leaf>())
                 editor.SetQuickDesign(design.Value, false);
@@ -224,22 +224,22 @@ public class MultiDesignPanel(
 
     private void DrawMultiLock(float offset)
     {
-        ImUtf8.TextFrameAligned("Multi Lock:"u8);
+        ImUtf8.TextFrameAligned(Loc.T("Multi Lock:"));
         ImGui.SameLine(offset, ImGui.GetStyle().ItemSpacing.X);
         var buttonWidth = new Vector2((ImGui.GetContentRegionAvail().X - ImGui.GetStyle().ItemSpacing.X) / 2, 0);
         var diff        = _numDesigns - _numDesignsLocked;
         var tt = diff == 0
-            ? $"All {_numDesigns} selected designs are already write protected."
-            : $"Write-protect all {_numDesigns} designs. Changes {diff} designs.";
-        if (ImUtf8.ButtonEx("Turn Write-Protected"u8, tt, buttonWidth, diff == 0))
+            ? Loc.F("All {0} selected designs are already write protected.", _numDesigns)
+            : Loc.F("Write-protect all {0} designs. Changes {1} designs.", _numDesigns, diff);
+        if (ImUtf8.ButtonEx(Loc.T("Turn Write-Protected"), tt, buttonWidth, diff == 0))
             foreach (var design in selector.SelectedPaths.OfType<DesignFileSystem.Leaf>())
                 editor.SetWriteProtection(design.Value, true);
 
         ImGui.SameLine();
         tt = _numDesignsLocked == 0
-            ? $"None of the {_numDesigns} selected designs are write-protected."
-            : $"Remove the write protection of the {_numDesigns} selected designs. Changes {_numDesignsLocked} designs.";
-        if (ImUtf8.ButtonEx("Remove Write-Protection"u8, tt, buttonWidth, _numDesignsLocked == 0))
+            ? Loc.F("None of the {0} selected designs are write-protected.", _numDesigns)
+            : Loc.F("Remove the write protection of the {0} selected designs. Changes {1} designs.", _numDesigns, _numDesignsLocked);
+        if (ImUtf8.ButtonEx(Loc.T("Remove Write-Protection"), tt, buttonWidth, _numDesignsLocked == 0))
             foreach (var design in selector.SelectedPaths.OfType<DesignFileSystem.Leaf>())
                 editor.SetWriteProtection(design.Value, false);
         ImGui.Separator();
@@ -247,22 +247,22 @@ public class MultiDesignPanel(
 
     private void DrawMultiResetSettings(float offset)
     {
-        ImUtf8.TextFrameAligned("Settings:"u8);
+        ImUtf8.TextFrameAligned(Loc.T("Settings:"));
         ImGui.SameLine(offset, ImGui.GetStyle().ItemSpacing.X);
         var buttonWidth = new Vector2((ImGui.GetContentRegionAvail().X - ImGui.GetStyle().ItemSpacing.X) / 2, 0);
         var diff        = _numDesigns - _numDesignsResetSettings;
         var tt = diff == 0
-            ? $"All {_numDesigns} selected designs already reset temporary settings."
-            : $"Make all {_numDesigns} selected designs reset temporary settings. Changes {diff} designs.";
-        if (ImUtf8.ButtonEx("Set Reset Temp. Settings"u8, tt, buttonWidth, diff == 0))
+            ? Loc.F("All {0} selected designs already reset temporary settings.", _numDesigns)
+            : Loc.F("Make all {0} selected designs reset temporary settings. Changes {1} designs.", _numDesigns, diff);
+        if (ImUtf8.ButtonEx(Loc.T("Set Reset Temp. Settings"), tt, buttonWidth, diff == 0))
             foreach (var design in selector.SelectedPaths.OfType<DesignFileSystem.Leaf>())
                 editor.ChangeResetTemporarySettings(design.Value, true);
 
         ImGui.SameLine();
         tt = _numDesignsResetSettings == 0
-            ? $"None of the {_numDesigns} selected designs reset temporary settings."
-            : $"Stop all {_numDesigns} selected designs from resetting temporary settings. Changes {_numDesignsResetSettings} designs.";
-        if (ImUtf8.ButtonEx("Remove Reset Temp. Settings"u8, tt, buttonWidth, _numDesignsResetSettings == 0))
+            ? Loc.F("None of the {0} selected designs reset temporary settings.", _numDesigns)
+            : Loc.F("Stop all {0} selected designs from resetting temporary settings. Changes {1} designs.", _numDesigns, _numDesignsResetSettings);
+        if (ImUtf8.ButtonEx(Loc.T("Remove Reset Temp. Settings"), tt, buttonWidth, _numDesignsResetSettings == 0))
             foreach (var design in selector.SelectedPaths.OfType<DesignFileSystem.Leaf>())
                 editor.ChangeResetTemporarySettings(design.Value, false);
         ImGui.Separator();
@@ -270,22 +270,22 @@ public class MultiDesignPanel(
 
     private void DrawMultiResetDyes(float offset)
     {
-        ImUtf8.TextFrameAligned("Adv. Dyes:"u8);
+        ImUtf8.TextFrameAligned(Loc.T("Adv. Dyes:"));
         ImGui.SameLine(offset, ImGui.GetStyle().ItemSpacing.X);
         var buttonWidth = new Vector2((ImGui.GetContentRegionAvail().X - ImGui.GetStyle().ItemSpacing.X) / 2, 0);
         var diff        = _numDesigns - _numDesignsResetDyes;
         var tt = diff == 0
-            ? $"All {_numDesigns} selected designs already reset advanced dyes."
-            : $"Make all {_numDesigns} selected designs reset advanced dyes. Changes {diff} designs.";
-        if (ImUtf8.ButtonEx("Set Reset Dyes"u8, tt, buttonWidth, diff == 0))
+            ? Loc.F("All {0} selected designs already reset advanced dyes.", _numDesigns)
+            : Loc.F("Make all {0} selected designs reset advanced dyes. Changes {1} designs.", _numDesigns, diff);
+        if (ImUtf8.ButtonEx(Loc.T("Set Reset Dyes"), tt, buttonWidth, diff == 0))
             foreach (var design in selector.SelectedPaths.OfType<DesignFileSystem.Leaf>())
                 editor.ChangeResetAdvancedDyes(design.Value, true);
 
         ImGui.SameLine();
         tt = _numDesignsLocked == 0
-            ? $"None of the {_numDesigns} selected designs reset advanced dyes."
-            : $"Stop all {_numDesigns} selected designs from resetting advanced dyes. Changes {_numDesignsResetDyes} designs.";
-        if (ImUtf8.ButtonEx("Remove Reset Dyes"u8, tt, buttonWidth, _numDesignsResetDyes == 0))
+            ? Loc.F("None of the {0} selected designs reset advanced dyes.", _numDesigns)
+            : Loc.F("Stop all {0} selected designs from resetting advanced dyes. Changes {1} designs.", _numDesigns, _numDesignsResetDyes);
+        if (ImUtf8.ButtonEx(Loc.T("Remove Reset Dyes"), tt, buttonWidth, _numDesignsResetDyes == 0))
             foreach (var design in selector.SelectedPaths.OfType<DesignFileSystem.Leaf>())
                 editor.ChangeResetAdvancedDyes(design.Value, false);
         ImGui.Separator();
@@ -293,22 +293,22 @@ public class MultiDesignPanel(
 
     private void DrawMultiForceRedraw(float offset)
     {
-        ImUtf8.TextFrameAligned("Redrawing:"u8);
+        ImUtf8.TextFrameAligned(Loc.T("Redrawing:"));
         ImGui.SameLine(offset, ImGui.GetStyle().ItemSpacing.X);
         var buttonWidth = new Vector2((ImGui.GetContentRegionAvail().X - ImGui.GetStyle().ItemSpacing.X) / 2, 0);
         var diff        = _numDesigns - _numDesignsForcedRedraw;
         var tt = diff == 0
-            ? $"All {_numDesigns} selected designs already force redraws."
-            : $"Make all {_numDesigns} designs force redraws. Changes {diff} designs.";
-        if (ImUtf8.ButtonEx("Force Redraws"u8, tt, buttonWidth, diff == 0))
+            ? Loc.F("All {0} selected designs already force redraws.", _numDesigns)
+            : Loc.F("Make all {0} designs force redraws. Changes {1} designs.", _numDesigns, diff);
+        if (ImUtf8.ButtonEx(Loc.T("Force Redraws"), tt, buttonWidth, diff == 0))
             foreach (var design in selector.SelectedPaths.OfType<DesignFileSystem.Leaf>())
                 editor.ChangeForcedRedraw(design.Value, true);
 
         ImGui.SameLine();
         tt = _numDesignsLocked == 0
-            ? $"None of the {_numDesigns} selected designs force redraws."
-            : $"Stop all {_numDesigns} selected designs from forcing redraws. Changes {_numDesignsForcedRedraw} designs.";
-        if (ImUtf8.ButtonEx("Remove Forced Redraws"u8, tt, buttonWidth, _numDesignsForcedRedraw == 0))
+            ? Loc.F("None of the {0} selected designs force redraws.", _numDesigns)
+            : Loc.F("Stop all {0} selected designs from forcing redraws. Changes {1} designs.", _numDesigns, _numDesignsForcedRedraw);
+        if (ImUtf8.ButtonEx(Loc.T("Remove Forced Redraws"), tt, buttonWidth, _numDesignsForcedRedraw == 0))
             foreach (var design in selector.SelectedPaths.OfType<DesignFileSystem.Leaf>())
                 editor.ChangeForcedRedraw(design.Value, false);
         ImGui.Separator();
@@ -316,23 +316,23 @@ public class MultiDesignPanel(
 
     private void DrawMultiColor(Vector2 width, float offset)
     {
-        ImUtf8.TextFrameAligned("Multi Colors:"u8);
+        ImUtf8.TextFrameAligned(Loc.T("Multi Colors:"));
         ImGui.SameLine(offset, ImGui.GetStyle().ItemSpacing.X);
-        _colorCombo.Draw("##color", _colorCombo.CurrentSelection ?? string.Empty, "Select a design color.",
+        _colorCombo.Draw("##color", _colorCombo.CurrentSelection ?? string.Empty, Loc.T("Select a design color."),
             ImGui.GetContentRegionAvail().X - 2 * (width.X + ImGui.GetStyle().ItemSpacing.X), ImGui.GetTextLineHeight());
 
         UpdateColorCache();
         var label = _addDesigns.Count > 0
-            ? $"Set for {_addDesigns.Count} Designs"
-            : "Set";
+            ? Loc.F("Set for {0} Designs", _addDesigns.Count)
+            : Loc.T("Set");
         var tooltip = _addDesigns.Count == 0
             ? _colorCombo.CurrentSelection switch
             {
-                null                       => "No color specified.",
-                DesignColors.AutomaticName => "Use the other button to set to automatic.",
-                _                          => $"All designs selected are already set to the color \"{_colorCombo.CurrentSelection}\".",
+                null                       => Loc.T("No color specified."),
+                DesignColors.AutomaticName => Loc.T("Use the other button to set to automatic."),
+                _                          => Loc.F("All designs selected are already set to the color \"{0}\".", _colorCombo.CurrentSelection),
             }
-            : $"Set the color of {_addDesigns.Count} designs to \"{_colorCombo.CurrentSelection}\"\n\n\t{string.Join("\n\t", _addDesigns.Select(m => m.Name.Text))}";
+            : Loc.F("Set the color of {0} designs to \"{1}\"\n\n\t{2}", _addDesigns.Count, _colorCombo.CurrentSelection, string.Join("\n\t", _addDesigns.Select(m => m.Name.Text)));
         ImGui.SameLine();
         if (ImUtf8.ButtonEx(label, tooltip, width, _addDesigns.Count == 0))
         {
@@ -341,11 +341,11 @@ public class MultiDesignPanel(
         }
 
         label = _removeDesigns.Count > 0
-            ? $"Unset {_removeDesigns.Count} Designs"
-            : "Unset";
+            ? Loc.F("Unset {0} Designs", _removeDesigns.Count)
+            : Loc.T("Unset");
         tooltip = _removeDesigns.Count == 0
-            ? "No selected design is set to a non-automatic color."
-            : $"Set {_removeDesigns.Count} designs to use automatic color again:\n\n\t{string.Join("\n\t", _removeDesigns.Select(m => m.Item1.Name.Text))}";
+            ? Loc.T("No selected design is set to a non-automatic color.")
+            : Loc.F("Set {0} designs to use automatic color again:\n\n\t{1}", _removeDesigns.Count, string.Join("\n\t", _removeDesigns.Select(m => m.Item1.Name.Text)));
         ImGui.SameLine();
         if (ImUtf8.ButtonEx(label, tooltip, width, _removeDesigns.Count == 0))
         {
@@ -358,13 +358,13 @@ public class MultiDesignPanel(
 
     private void DrawAdvancedButtons(float offset)
     {
-        ImUtf8.TextFrameAligned("Delete Adv."u8);
+        ImUtf8.TextFrameAligned(Loc.T("Delete Adv."));
         ImGui.SameLine(offset, ImGui.GetStyle().ItemSpacing.X);
         var enabled = config.DeleteDesignModifier.IsActive();
         var tt = _numDesignsWithAdvancedDyes is 0
-            ? "No selected designs contain any advanced dyes."
-            : $"Delete {_numAdvancedDyes} advanced dyes from {_numDesignsWithAdvancedDyes} of the selected designs.";
-        if (ImUtf8.ButtonEx("Delete All Advanced Dyes"u8, tt, new Vector2(ImGui.GetContentRegionAvail().X, 0),
+            ? Loc.T("No selected designs contain any advanced dyes.")
+            : Loc.F("Delete {0} advanced dyes from {1} of the selected designs.", _numAdvancedDyes, _numDesignsWithAdvancedDyes);
+        if (ImUtf8.ButtonEx(Loc.T("Delete All Advanced Dyes"), tt, new Vector2(ImGui.GetContentRegionAvail().X, 0),
                 !enabled || _numDesignsWithAdvancedDyes is 0))
 
             foreach (var design in selector.SelectedPaths.OfType<DesignFileSystem.Leaf>())
@@ -374,73 +374,73 @@ public class MultiDesignPanel(
             }
 
         if (!enabled && _numDesignsWithAdvancedDyes is not 0)
-            ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, $"Hold {config.DeleteDesignModifier} while clicking to delete.");
+            ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, Loc.F("Hold {0} while clicking to delete.", config.DeleteDesignModifier));
         ImGui.Separator();
     }
 
     private void DrawApplicationButtons(float offset)
     {
-        ImUtf8.TextFrameAligned("Application"u8);
+        ImUtf8.TextFrameAligned(Loc.T("Application"));
         ImGui.SameLine(offset, ImGui.GetStyle().ItemSpacing.X);
         var   width     = new Vector2((ImGui.GetContentRegionAvail().X - ImGui.GetStyle().ItemSpacing.X) / 2, 0);
         var   enabled   = config.DeleteDesignModifier.IsActive();
         bool? equip     = null;
         bool? customize = null;
         var   group     = ImUtf8.Group();
-        if (ImUtf8.ButtonEx("Disable Everything"u8,
+        if (ImUtf8.ButtonEx(Loc.T("Disable Everything"),
                 _numDesigns > 0
-                    ? $"Disable application of everything, including any existing advanced dyes, advanced customizations, crests and wetness for all {_numDesigns} designs."
-                    : "No designs selected.", width, !enabled))
+                    ? Loc.F("Disable application of everything, including any existing advanced dyes, advanced customizations, crests and wetness for all {0} designs.", _numDesigns)
+                    : Loc.T("No designs selected."), width, !enabled))
         {
             equip     = false;
             customize = false;
         }
 
         if (!enabled)
-            ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, $"Hold {config.DeleteDesignModifier} while clicking.");
+            ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, Loc.F("Hold {0} while clicking.", config.DeleteDesignModifier));
 
         ImGui.SameLine();
-        if (ImUtf8.ButtonEx("Enable Everything"u8,
+        if (ImUtf8.ButtonEx(Loc.T("Enable Everything"),
                 _numDesigns > 0
-                    ? $"Enable application of everything, including any existing advanced dyes, advanced customizations, crests and wetness for all {_numDesigns} designs."
-                    : "No designs selected.", width, !enabled))
+                    ? Loc.F("Enable application of everything, including any existing advanced dyes, advanced customizations, crests and wetness for all {0} designs.", _numDesigns)
+                    : Loc.T("No designs selected."), width, !enabled))
         {
             equip     = true;
             customize = true;
         }
 
         if (!enabled)
-            ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, $"Hold {config.DeleteDesignModifier} while clicking.");
+            ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, Loc.F("Hold {0} while clicking.", config.DeleteDesignModifier));
 
-        if (ImUtf8.ButtonEx("Equipment Only"u8,
+        if (ImUtf8.ButtonEx(Loc.T("Equipment Only"),
                 _numDesigns > 0
-                    ? $"Enable application of anything related to gear, disable anything that is not related to gear for all {_numDesigns} designs."
-                    : "No designs selected.", width, !enabled))
+                    ? Loc.F("Enable application of anything related to gear, disable anything that is not related to gear for all {0} designs.", _numDesigns)
+                    : Loc.T("No designs selected."), width, !enabled))
         {
             equip     = true;
             customize = false;
         }
 
         if (!enabled)
-            ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, $"Hold {config.DeleteDesignModifier} while clicking.");
+            ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, Loc.F("Hold {0} while clicking.", config.DeleteDesignModifier));
 
         ImGui.SameLine();
-        if (ImUtf8.ButtonEx("Customization Only"u8,
+        if (ImUtf8.ButtonEx(Loc.T("Customization Only"),
                 _numDesigns > 0
-                    ? $"Enable application of anything related to customization, disable anything that is not related to customization for all {_numDesigns} designs."
-                    : "No designs selected.", width, !enabled))
+                    ? Loc.F("Enable application of anything related to customization, disable anything that is not related to customization for all {0} designs.", _numDesigns)
+                    : Loc.T("No designs selected."), width, !enabled))
         {
             equip     = false;
             customize = true;
         }
 
         if (!enabled)
-            ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, $"Hold {config.DeleteDesignModifier} while clicking.");
+            ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, Loc.F("Hold {0} while clicking.", config.DeleteDesignModifier));
 
-        if (ImUtf8.ButtonEx("Default Application"u8,
+        if (ImUtf8.ButtonEx(Loc.T("Default Application"),
                 _numDesigns > 0
-                    ? $"Set the application rules to the default values as if the {_numDesigns} were newly created,without any advanced features or wetness."
-                    : "No designs selected.", width, !enabled))
+                    ? Loc.F("Set the application rules to the default values as if the {0} were newly created,without any advanced features or wetness.", _numDesigns)
+                    : Loc.T("No designs selected."), width, !enabled))
             foreach (var design in selector.SelectedPaths.OfType<DesignFileSystem.Leaf>().Select(l => l.Value))
             {
                 editor.ChangeApplyMulti(design, true, true, true, false, true, true, false, true);
@@ -448,17 +448,17 @@ public class MultiDesignPanel(
             }
 
         if (!enabled)
-            ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, $"Hold {config.DeleteDesignModifier} while clicking.");
+            ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, Loc.F("Hold {0} while clicking.", config.DeleteDesignModifier));
 
         ImGui.SameLine();
-        if (ImUtf8.ButtonEx("Disable Advanced"u8, _numDesigns > 0
-                ? $"Disable all advanced dyes and customizations but keep everything else as is for all {_numDesigns} designs."
-                : "No designs selected.", width, !enabled))
+        if (ImUtf8.ButtonEx(Loc.T("Disable Advanced"), _numDesigns > 0
+                ? Loc.F("Disable all advanced dyes and customizations but keep everything else as is for all {0} designs.", _numDesigns)
+                : Loc.T("No designs selected."), width, !enabled))
             foreach (var design in selector.SelectedPaths.OfType<DesignFileSystem.Leaf>().Select(l => l.Value))
                 editor.ChangeApplyMulti(design, null, null, null, false, null, null, false, null);
 
         if (!enabled)
-            ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, $"Hold {config.DeleteDesignModifier} while clicking.");
+            ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, Loc.F("Hold {0} while clicking.", config.DeleteDesignModifier));
 
         group.Dispose();
         ImGui.Separator();

@@ -474,7 +474,7 @@ public unsafe class FunModule : IDisposable
             tmp.SetDesignData(_customizations, _stateManager.FromActor(actor, true, true));
             var data = _designConverter.ShareBase64(tmp);
             ImGui.SetClipboardText(data);
-            Glamourer.Messager.NotificationMessage($"Copied current actual design of {actor.Utf8Name} to clipboard.", NotificationType.Info,
+            Glamourer.Messager.NotificationMessage(Loc.F("Copied current actual design of {0} to clipboard.", actor.Utf8Name), NotificationType.Info,
                 false);
         }
         catch

@@ -423,7 +423,7 @@ public class AutoDesignManager : ISavable, IReadOnlyList<AutoDesignSet>, IDispos
             {
                 case < 1:
                 case > CurrentVersion:
-                    Glamourer.Messager.NotificationMessage("Failure to load automated designs: No valid version available.",
+                    Glamourer.Messager.NotificationMessage(Loc.T("Failure to load automated designs: No valid version available."),
                         NotificationType.Error);
                     break;
                 case 1:
@@ -433,8 +433,8 @@ public class AutoDesignManager : ISavable, IReadOnlyList<AutoDesignSet>, IDispos
         }
         catch (Exception ex)
         {
-            Glamourer.Messager.NotificationMessage(ex, "Failure to load automated designs: Error during parsing.",
-                "Failure to load automated designs", NotificationType.Error);
+            Glamourer.Messager.NotificationMessage(ex, Loc.T("Failure to load automated designs: Error during parsing."),
+                Loc.T("Failure to load automated designs"), NotificationType.Error);
         }
     }
 
@@ -448,14 +448,14 @@ public class AutoDesignManager : ISavable, IReadOnlyList<AutoDesignSet>, IDispos
             var name = obj["Name"]?.ToObject<string>() ?? string.Empty;
             if (name.Length == 0)
             {
-                Glamourer.Messager.NotificationMessage("Skipped loading Automation Set: No name provided.", NotificationType.Warning);
+                Glamourer.Messager.NotificationMessage(Loc.T("Skipped loading Automation Set: No name provided."), NotificationType.Warning);
                 continue;
             }
 
             var id = _actors.FromJson(obj["Identifier"] as JObject);
             if (!IdentifierValid(id, out var group))
             {
-                Glamourer.Messager.NotificationMessage("Skipped loading Automation Set: Invalid Identifier.", NotificationType.Warning);
+                Glamourer.Messager.NotificationMessage(Loc.T("Skipped loading Automation Set: Invalid Identifier."), NotificationType.Warning);
                 continue;
             }
 
@@ -485,7 +485,7 @@ public class AutoDesignManager : ISavable, IReadOnlyList<AutoDesignSet>, IDispos
                 if (designObj is not JObject j)
                 {
                     Glamourer.Messager.NotificationMessage(
-                        $"Skipped loading design in Automation Set {name}: Unknown design.", NotificationType.Warning);
+                        Loc.F("Skipped loading design in Automation Set {0}: Unknown design.", name), NotificationType.Warning);
                     continue;
                 }
 
@@ -516,7 +516,7 @@ public class AutoDesignManager : ISavable, IReadOnlyList<AutoDesignSet>, IDispos
         {
             if (designIdentifier.Length == 0)
             {
-                Glamourer.Messager.NotificationMessage($"Error parsing automatically applied design for set {setName}: No design specified.",
+                Glamourer.Messager.NotificationMessage(Loc.F("Error parsing automatically applied design for set {0}: No design specified.", setName),
                     NotificationType.Warning);
                 return null;
             }
@@ -524,7 +524,7 @@ public class AutoDesignManager : ISavable, IReadOnlyList<AutoDesignSet>, IDispos
             if (!Guid.TryParse(designIdentifier, out var guid))
             {
                 Glamourer.Messager.NotificationMessage(
-                    $"Error parsing automatically applied design for set {setName}: {designIdentifier} is not a valid GUID.",
+                    Loc.F("Error parsing automatically applied design for set {0}: {1} is not a valid GUID.", setName, designIdentifier),
                     NotificationType.Warning);
 
                 return null;
@@ -533,7 +533,7 @@ public class AutoDesignManager : ISavable, IReadOnlyList<AutoDesignSet>, IDispos
             if (!_designs.Designs.TryGetValue(guid, out var d))
             {
                 Glamourer.Messager.NotificationMessage(
-                    $"Error parsing automatically applied design for set {setName}: The specified design {guid} does not exist.",
+                    Loc.F("Error parsing automatically applied design for set {0}: The specified design {1} does not exist.", setName, guid),
                     NotificationType.Warning);
                 return null;
             }
@@ -566,7 +566,7 @@ public class AutoDesignManager : ISavable, IReadOnlyList<AutoDesignSet>, IDispos
             if (!_jobs.JobGroups.TryGetValue((JobGroupId)jobs, out var jobGroup))
             {
                 Glamourer.Messager.NotificationMessage(
-                    $"Error parsing automatically applied design for set {setName}: The job condition {jobs} does not exist.",
+                    Loc.F("Error parsing automatically applied design for set {0}: The job condition {1} does not exist.", setName, jobs),
                     NotificationType.Warning);
                 return false;
             }

@@ -61,10 +61,10 @@ public class DesignDetailTab
         if (!table)
             return;
 
-        ImUtf8.TableSetupColumn("Type"u8, ImGuiTableColumnFlags.WidthFixed, ImUtf8.CalcTextSize("Reset Temporary Settings"u8).X);
-        ImUtf8.TableSetupColumn("Data"u8, ImGuiTableColumnFlags.WidthStretch);
+        ImUtf8.TableSetupColumn(Loc.T("Type"), ImGuiTableColumnFlags.WidthFixed, ImUtf8.CalcTextSize(Loc.T("Reset Temporary Settings")).X);
+        ImUtf8.TableSetupColumn(Loc.T("Data"), ImGuiTableColumnFlags.WidthStretch);
 
-        ImUtf8.DrawFrameColumn("Design Name"u8);
+        ImUtf8.DrawFrameColumn(Loc.T("Design Name"));
         ImGui.TableNextColumn();
         var width = new Vector2(ImGui.GetContentRegionAvail().X, 0);
         var name  = _newName ?? _selector.Selected!.Name;
@@ -83,7 +83,7 @@ public class DesignDetailTab
         }
 
         var identifier = _selector.Selected!.Identifier.ToString();
-        ImUtf8.DrawFrameColumn("Unique Identifier"u8);
+        ImUtf8.DrawFrameColumn(Loc.T("Unique Identifier"));
         ImGui.TableNextColumn();
         var fileName = _saveService.FileNames.DesignFile(_selector.Selected!);
         using (ImRaii.PushFont(UiBuilder.MonoFont))
@@ -95,7 +95,7 @@ public class DesignDetailTab
                 }
                 catch (Exception ex)
                 {
-                    Glamourer.Messager.NotificationMessage(ex, $"Could not open file {fileName}.", $"Could not open file {fileName}",
+                    Glamourer.Messager.NotificationMessage(ex, Loc.F("Could not open file {0}.", fileName), Loc.F("Could not open file {0}", fileName),
                         NotificationType.Warning);
                 }
 
@@ -104,9 +104,9 @@ public class DesignDetailTab
         }
 
         ImUtf8.HoverTooltip(
-            $"Open the file\n\t{fileName}\ncontaining this design in the .json-editor of your choice.\n\nRight-Click to copy identifier to clipboard.");
+            Loc.F("Open the file\n\t{0}\ncontaining this design in the .json-editor of your choice.\n\nRight-Click to copy identifier to clipboard.", fileName));
 
-        ImUtf8.DrawFrameColumn("Full Selector Path"u8);
+        ImUtf8.DrawFrameColumn(Loc.T("Full Selector Path"));
         ImGui.TableNextColumn();
         var path = _newPath ?? _selector.SelectedLeaf!.FullName();
         ImGui.SetNextItemWidth(width.X);
@@ -125,51 +125,51 @@ public class DesignDetailTab
             }
             catch (Exception ex)
             {
-                Glamourer.Messager.NotificationMessage(ex, ex.Message, "Could not rename or move design", NotificationType.Error);
+                Glamourer.Messager.NotificationMessage(ex, ex.Message, Loc.T("Could not rename or move design"), NotificationType.Error);
             }
 
         ImUtf8.DrawFrameColumn("Quick Design Bar"u8);
         ImGui.TableNextColumn();
-        if (ImUtf8.RadioButton("Display##qdb"u8, _selector.Selected.QuickDesign))
+        if (ImUtf8.RadioButton(Loc.T("Display##qdb"), _selector.Selected.QuickDesign))
             _manager.SetQuickDesign(_selector.Selected!, true);
         var hovered = ImGui.IsItemHovered();
         ImGui.SameLine();
-        if (ImUtf8.RadioButton("Hide##qdb"u8, !_selector.Selected.QuickDesign))
+        if (ImUtf8.RadioButton(Loc.T("Hide##qdb"), !_selector.Selected.QuickDesign))
             _manager.SetQuickDesign(_selector.Selected!, false);
         if (hovered || ImGui.IsItemHovered())
         {
             using var tt = ImUtf8.Tooltip();
-            ImUtf8.Text("Display or hide this design in your quick design bar."u8);
+            ImUtf8.Text(Loc.T("Display or hide this design in your quick design bar."));
         }
 
         var forceRedraw = _selector.Selected!.ForcedRedraw;
-        ImUtf8.DrawFrameColumn("Force Redrawing"u8);
+        ImUtf8.DrawFrameColumn(Loc.T("Force Redrawing"));
         ImGui.TableNextColumn();
         if (ImUtf8.Checkbox("##ForceRedraw"u8, ref forceRedraw))
             _manager.ChangeForcedRedraw(_selector.Selected!, forceRedraw);
-        ImUtf8.HoverTooltip("Set this design to always force a redraw when it is applied through any means."u8);
+        ImUtf8.HoverTooltip(Loc.T("Set this design to always force a redraw when it is applied through any means."));
 
         var resetAdvancedDyes = _selector.Selected!.ResetAdvancedDyes;
-        ImUtf8.DrawFrameColumn("Reset Advanced Dyes"u8);
+        ImUtf8.DrawFrameColumn(Loc.T("Reset Advanced Dyes"));
         ImGui.TableNextColumn();
         if (ImUtf8.Checkbox("##ResetAdvancedDyes"u8, ref resetAdvancedDyes))
             _manager.ChangeResetAdvancedDyes(_selector.Selected!, resetAdvancedDyes);
-        ImUtf8.HoverTooltip("Set this design to reset any previously applied advanced dyes when it is applied through any means."u8);
+        ImUtf8.HoverTooltip(Loc.T("Set this design to reset any previously applied advanced dyes when it is applied through any means."));
 
         var resetTemporarySettings = _selector.Selected!.ResetTemporarySettings;
-        ImUtf8.DrawFrameColumn("Reset Temporary Settings"u8);
+        ImUtf8.DrawFrameColumn(Loc.T("Reset Temporary Settings"));
         ImGui.TableNextColumn();
         if (ImUtf8.Checkbox("##ResetTemporarySettings"u8, ref resetTemporarySettings))
             _manager.ChangeResetTemporarySettings(_selector.Selected!, resetTemporarySettings);
         ImUtf8.HoverTooltip(
-            "Set this design to reset any temporary settings previously applied to the associated collection when it is applied through any means."u8);
+            Loc.T("Set this design to reset any temporary settings previously applied to the associated collection when it is applied through any means."));
 
-        ImUtf8.DrawFrameColumn("Color"u8);
+        ImUtf8.DrawFrameColumn(Loc.T("Color"));
         var colorName = _selector.Selected!.Color.Length == 0 ? DesignColors.AutomaticName : _selector.Selected!.Color;
         ImGui.TableNextColumn();
-        if (_colorCombo.Draw("##colorCombo", colorName, "Associate a color with this design.\n"
-              + "Right-Click to revert to automatic coloring.\n"
-              + "Hold Control and scroll the mousewheel to scroll.",
+        if (_colorCombo.Draw("##colorCombo", colorName, Loc.T("Associate a color with this design.\n")
+              + Loc.T("Right-Click to revert to automatic coloring.\n")
+              + Loc.T("Hold Control and scroll the mousewheel to scroll."),
                 width.X - ImGui.GetStyle().ItemSpacing.X - ImGui.GetFrameHeight(), ImGui.GetTextLineHeight())
          && _colorCombo.CurrentSelection != null)
         {
@@ -183,24 +183,24 @@ public class DesignDetailTab
         if (_colors.TryGetValue(_selector.Selected!.Color, out var currentColor))
         {
             ImGui.SameLine();
-            if (DesignColorUi.DrawColorButton($"Color associated with {_selector.Selected!.Color}", currentColor, out var newColor))
+            if (DesignColorUi.DrawColorButton(Loc.F("Color associated with {0}", _selector.Selected!.Color), currentColor, out var newColor))
                 _colors.SetColor(_selector.Selected!.Color, newColor);
         }
         else if (_selector.Selected!.Color.Length != 0)
         {
             ImGui.SameLine();
-            ImUtf8.Icon(FontAwesomeIcon.ExclamationCircle, "The color associated with this design does not exist."u8, _colors.MissingColor);
+            ImUtf8.Icon(FontAwesomeIcon.ExclamationCircle, Loc.T("The color associated with this design does not exist."), _colors.MissingColor);
         }
 
-        ImUtf8.DrawFrameColumn("Creation Date"u8);
+        ImUtf8.DrawFrameColumn(Loc.T("Creation Date"));
         ImGui.TableNextColumn();
         ImGuiUtil.DrawTextButton(_selector.Selected!.CreationDate.LocalDateTime.ToString("F"), width, 0);
 
-        ImUtf8.DrawFrameColumn("Last Update Date"u8);
+        ImUtf8.DrawFrameColumn(Loc.T("Last Update Date"));
         ImGui.TableNextColumn();
         ImGuiUtil.DrawTextButton(_selector.Selected!.LastEdit.LocalDateTime.ToString("F"), width, 0);
 
-        ImUtf8.DrawFrameColumn("Tags"u8);
+        ImUtf8.DrawFrameColumn(Loc.T("Tags"));
         ImGui.TableNextColumn();
         DrawTags();
     }
@@ -235,7 +235,7 @@ public class DesignDetailTab
                 ImUtf8.TextWrapped(desc);
             }
 
-            if (ImUtf8.Button("Edit Description"u8))
+            if (ImUtf8.Button(Loc.T("Edit Description")))
                 _editDescriptionMode = true;
         }
         else
@@ -250,7 +250,7 @@ public class DesignDetailTab
                 _newDescription = null;
             }
 
-            if (ImUtf8.Button("Stop Editing"u8))
+            if (ImUtf8.Button(Loc.T("Stop Editing")))
                 _editDescriptionMode = false;
         }
     }

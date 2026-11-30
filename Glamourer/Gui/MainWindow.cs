@@ -132,7 +132,7 @@ public class MainWindow : Window, IDisposable
         {
             if (_penumbra.CurrentMajor == 0)
                 DrawProblemWindow(
-                    "Could not attach to Penumbra. Please make sure Penumbra is installed and running.\n\nPenumbra is required for Glamourer to work properly.");
+                    Loc.T("Could not attach to Penumbra. Please make sure Penumbra is installed and running.\n\nPenumbra is required for Glamourer to work properly."));
             else if (_penumbra is
                      {
 
@@ -140,10 +140,10 @@ public class MainWindow : Window, IDisposable
                          CurrentMinor: >= PenumbraService.RequiredPenumbraFeatureVersion,
                      })
                 DrawProblemWindow(
-                    $"You are currently not attached to Penumbra, seemingly by manually detaching from it.\n\nPenumbra's last API Version was {_penumbra.CurrentMajor}.{_penumbra.CurrentMinor}.\n\nPenumbra is required for Glamourer to work properly.");
+                    Loc.F("You are currently not attached to Penumbra, seemingly by manually detaching from it.\n\nPenumbra's last API Version was {0}.{1}.\n\nPenumbra is required for Glamourer to work properly.", _penumbra.CurrentMajor, _penumbra.CurrentMinor));
             else
                 DrawProblemWindow(
-                    $"Attaching to Penumbra failed.\n\nPenumbra's API Version was {_penumbra.CurrentMajor}.{_penumbra.CurrentMinor}, but Glamourer requires a version of {PenumbraService.RequiredPenumbraBreakingVersion}.{PenumbraService.RequiredPenumbraFeatureVersion}, where the major version has to match exactly, and the minor version has to be greater or equal.\nYou may need to update Penumbra or enable Testing Builds for it for this version of Glamourer.\n\nPenumbra is required for Glamourer to work properly.");
+                    Loc.F("Attaching to Penumbra failed.\n\nPenumbra's API Version was {0}.{1}, but Glamourer requires a version of {2}.{3}, where the major version has to match exactly, and the minor version has to be greater or equal.\nYou may need to update Penumbra or enable Testing Builds for it for this version of Glamourer.\n\nPenumbra is required for Glamourer to work properly.", _penumbra.CurrentMajor, _penumbra.CurrentMinor, PenumbraService.RequiredPenumbraBreakingVersion, PenumbraService.RequiredPenumbraFeatureVersion));
         }
         else
         {
@@ -210,7 +210,7 @@ public class MainWindow : Window, IDisposable
         CustomGui.DrawGuideButton(Glamourer.Messager, width);
 
         ImGui.SetCursorPos(new Vector2(xPos, 3 * ImGui.GetFrameHeightWithSpacing()));
-        if (ImGui.Button("Show Changelogs", new Vector2(width, 0)))
+        if (ImGui.Button(Loc.T("Show Changelogs"), new Vector2(width, 0)))
             changelog.ForceOpen = true;
     }
 
@@ -224,7 +224,7 @@ public class MainWindow : Window, IDisposable
 
         var text = glamourer.GatherSupportInformation();
         ImGui.SetClipboardText(text);
-        Glamourer.Messager.NotificationMessage("Copied Support Info to Clipboard.", NotificationType.Success, false);
+        Glamourer.Messager.NotificationMessage(Loc.T("Copied Support Info to Clipboard."), NotificationType.Success, false);
     }
 
     private void OnTabSelected(TabType type, Design? _)
@@ -236,10 +236,10 @@ public class MainWindow : Window, IDisposable
     private string GetLabel()
         => (Glamourer.Version.Length == 0, _config.Ephemeral.IncognitoMode) switch
         {
-            (true, true)   => "Glamourer (Incognito Mode)###GlamourerMainWindow",
+            (true, true)   => Loc.T("Glamourer (Incognito Mode)###GlamourerMainWindow"),
             (true, false)  => "Glamourer###GlamourerMainWindow",
             (false, false) => $"Glamourer v{Glamourer.Version}###GlamourerMainWindow",
-            (false, true)  => $"Glamourer v{Glamourer.Version} (Incognito Mode)###GlamourerMainWindow",
+            (false, true)  => Loc.F("Glamourer v{0} (Incognito Mode)###GlamourerMainWindow", Glamourer.Version),
         };
 
     private void DrawProblemWindow(string text)
@@ -251,13 +251,13 @@ public class MainWindow : Window, IDisposable
         color.Pop();
 
         ImGui.NewLine();
-        if (ImUtf8.Button("Try Attaching Again"u8))
+        if (ImUtf8.Button(Loc.T("Try Attaching Again")))
             _penumbra.Reattach();
 
         var ignoreAllowed = _config.DeleteDesignModifier.IsActive();
         ImGui.SameLine();
-        if (ImUtf8.ButtonEx("Ignore Penumbra This Time"u8,
-                $"Some functionality, like automation or retaining state, will not work correctly without Penumbra.\n\nIgnore this at your own risk!{(ignoreAllowed ? string.Empty : $"\n\nHold {_config.DeleteDesignModifier} while clicking to enable this button.")}",
+        if (ImUtf8.ButtonEx(Loc.T("Ignore Penumbra This Time"),
+                Loc.F("Some functionality, like automation or retaining state, will not work correctly without Penumbra.\n\nIgnore this at your own risk!{0}", ignoreAllowed ? string.Empty : Loc.F("\n\nHold {0} while clicking to enable this button.", _config.DeleteDesignModifier)),
                 default, !ignoreAllowed))
             _ignorePenumbra = true;
 

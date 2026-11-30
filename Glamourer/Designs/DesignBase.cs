@@ -393,18 +393,18 @@ public class DesignBase
                 var v = value.ToObject<MaterialValueDesign>();
                 if (!MaterialValueIndex.FromKey(k, out _))
                 {
-                    Glamourer.Messager.NotificationMessage($"Invalid material value key {k} for design {name}, skipped.",
+                    Glamourer.Messager.NotificationMessage(Loc.F("Invalid material value key {0} for design {1}, skipped.", k, name),
                         NotificationType.Warning);
                     continue;
                 }
 
                 if (!design.GetMaterialDataRef().TryAddValue(MaterialValueIndex.FromKey(k), v))
-                    Glamourer.Messager.NotificationMessage($"Duplicate material value key {k} for design {name}, skipped.",
+                    Glamourer.Messager.NotificationMessage(Loc.F("Duplicate material value key {0} for design {1}, skipped.", k, name),
                         NotificationType.Warning);
             }
             catch (Exception ex)
             {
-                Glamourer.Messager.NotificationMessage(ex, $"Error parsing material value for design {name}, skipped",
+                Glamourer.Messager.NotificationMessage(ex, Loc.F("Error parsing material value for design {0}, skipped", name),
                     NotificationType.Warning);
             }
         }
@@ -542,7 +542,7 @@ public class DesignBase
         if (equip == null)
         {
             design._designData.SetDefaultEquipment(items);
-            Glamourer.Messager.NotificationMessage("The loaded design does not contain any equipment data, reset to default.",
+            Glamourer.Messager.NotificationMessage(Loc.T("The loaded design does not contain any equipment data, reset to default."),
                 NotificationType.Warning);
             return;
         }
@@ -637,7 +637,7 @@ public class DesignBase
             design._designData.ModelId = 0;
             design._designData.IsHuman = true;
             design.SetCustomize(customizations, CustomizeArray.Default);
-            Glamourer.Messager.NotificationMessage("The loaded design does not contain any customization data, reset to default.",
+            Glamourer.Messager.NotificationMessage(Loc.T("The loaded design does not contain any customization data, reset to default."),
                 NotificationType.Warning);
             return;
         }
@@ -646,7 +646,7 @@ public class DesignBase
         {
             if (msg.Length > 0)
                 Glamourer.Messager.NotificationMessage(
-                    $"{msg} ({name})\nThis change is not saved automatically. If you want this replacement to stick and the warning to stop appearing, please save the design manually once by changing something in it.",
+                    Loc.F("{0} ({1})\nThis change is not saved automatically. If you want this replacement to stick and the warning to stop appearing, please save the design manually once by changing something in it.", msg, name),
                     NotificationType.Warning);
         }
 
@@ -718,7 +718,7 @@ public class DesignBase
         }
         catch (Exception ex)
         {
-            Glamourer.Messager.NotificationMessage(ex, "Could not parse Base64 design.", NotificationType.Error);
+            Glamourer.Messager.NotificationMessage(ex, Loc.T("Could not parse Base64 design."), NotificationType.Error);
         }
     }
 

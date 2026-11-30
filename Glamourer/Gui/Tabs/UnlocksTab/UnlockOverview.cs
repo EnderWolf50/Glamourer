@@ -56,7 +56,7 @@ public class UnlockOverview(
             }
         }
 
-        if (ImGui.Selectable("Bonus Items", _selected4 == BonusItemFlag.Glasses))
+        if (ImGui.Selectable(Loc.T("Bonus Items"), _selected4 == BonusItemFlag.Glasses))
         {
             _selected1 = FullEquipType.Unknown;
             _selected2 = SubRace.Unknown;
@@ -69,7 +69,7 @@ public class UnlockOverview(
             if (customizations.Manager.GetSet(clan, gender).HairStyles.Count == 0)
                 continue;
 
-            if (ImGui.Selectable($"{(gender is Gender.Male ? '♂' : '♀')} {clan.ToShortName()} Hair & Paint",
+            if (ImGui.Selectable(Loc.F("{0} {1} Hair & Paint", (gender is Gender.Male ? '♂' : '♀'), clan.ToShortName()),
                     _selected2 == clan && _selected3 == gender))
             {
                 _selected1 = FullEquipType.Unknown;
@@ -138,7 +138,7 @@ public class UnlockOverview(
                     ImGui.Image(wrap.Handle, size);
                 ImGui.TextUnformatted(unlockData.Name);
                 ImGui.TextUnformatted($"{customize.Index.ToDefaultName()} {customize.Value.Value}");
-                ImGui.TextUnformatted(unlocked ? $"Unlocked on {time:g}" : "Not unlocked.");
+                ImGui.TextUnformatted(unlocked ? Loc.F("Unlocked on {0:g}", time) : Loc.T("Not unlocked."));
             }
 
             if (counter != iconsPerRow - 1)
@@ -215,7 +215,7 @@ public class UnlockOverview(
                 ImUtf8.Text($"{item.Id.Id}");
                 ImUtf8.Text($"{item.PrimaryId.Id}-{item.Variant.Id}");
                 // TODO
-                ImUtf8.Text("Always Unlocked"u8); // : $"Unlocked on {time:g}" : "Not Unlocked.");
+                ImUtf8.Text(Loc.T("Always Unlocked")); // : $"Unlocked on {time:g}" : "Not Unlocked.");
                 // TODO
                 //tooltip.CreateTooltip(item, string.Empty, false);
                 DrawModTooltip(mods);
@@ -295,29 +295,29 @@ public class UnlockOverview(
                 else
                     ImGui.TextUnformatted(slot is EquipSlot.MainHand ? $"{item.Weapon()}" : $"{item.Armor()}");
                 ImGui.TextUnformatted(
-                    unlocked ? time == DateTimeOffset.MinValue ? "Always Unlocked" : $"Unlocked on {time:g}" : "Not Unlocked.");
+                    unlocked ? time == DateTimeOffset.MinValue ? Loc.T("Always Unlocked") : Loc.F("Unlocked on {0:g}", time) : Loc.T("Not Unlocked."));
 
                 if (item.Level.Value <= 1)
                 {
                     if (item.JobRestrictions.Id <= 1 || item.JobRestrictions.Id >= jobs.AllJobGroups.Count)
-                        ImGui.TextUnformatted("For Everyone");
+                        ImGui.TextUnformatted(Loc.T("For Everyone"));
                     else
-                        ImGui.TextUnformatted($"For all {jobs.AllJobGroups[item.JobRestrictions.Id].Name}");
+                        ImGui.TextUnformatted(Loc.F("For all {0}", jobs.AllJobGroups[item.JobRestrictions.Id].Name));
                 }
                 else
                 {
                     if (item.JobRestrictions.Id <= 1 || item.JobRestrictions.Id >= jobs.AllJobGroups.Count)
-                        ImGui.TextUnformatted($"For Everyone of at least Level {item.Level}");
+                        ImGui.TextUnformatted(Loc.F("For Everyone of at least Level {0}", item.Level));
                     else
-                        ImGui.TextUnformatted($"For all {jobs.AllJobGroups[item.JobRestrictions.Id].Name} of at least Level {item.Level}");
+                        ImGui.TextUnformatted(Loc.F("For all {0} of at least Level {1}", jobs.AllJobGroups[item.JobRestrictions.Id].Name, item.Level));
                 }
 
                 if (item.Flags.HasFlag(ItemFlags.IsDyable1))
-                    ImGui.TextUnformatted(item.Flags.HasFlag(ItemFlags.IsDyable2) ? "Dyable (2 Slots)" : "Dyable");
+                    ImGui.TextUnformatted(item.Flags.HasFlag(ItemFlags.IsDyable2) ? Loc.T("Dyable (2 Slots)") : Loc.T("Dyable"));
                 if (item.Flags.HasFlag(ItemFlags.IsTradable))
-                    ImGui.TextUnformatted("Tradable");
+                    ImGui.TextUnformatted(Loc.T("Tradable"));
                 if (item.Flags.HasFlag(ItemFlags.IsCrestWorthy))
-                    ImGui.TextUnformatted("Can apply Crest");
+                    ImGui.TextUnformatted(Loc.T("Can apply Crest"));
                 DrawModTooltip(mods);
                 tooltip.CreateTooltip(item, string.Empty, false);
             }
@@ -350,12 +350,12 @@ public class UnlockOverview(
         {
             case 0: return;
             case 1:
-                ImUtf8.Text("Modded by: "u8, _moddedColor);
+                ImUtf8.Text(Loc.T("Modded by: "), _moddedColor);
                 ImGui.SameLine(0, 0);
                 ImUtf8.Text(mods[0].ModName);
                 return;
             default:
-                ImUtf8.Text("Modded by:"u8, _moddedColor);
+                ImUtf8.Text(Loc.T("Modded by:"), _moddedColor);
                 foreach (var (_, mod) in mods)
                     ImUtf8.BulletText(mod);
                 return;

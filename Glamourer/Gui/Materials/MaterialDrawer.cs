@@ -33,7 +33,7 @@ public class MaterialDrawer(DesignManager _designManager, Configuration _config)
         var colorWidth = 4 * _buttonSize.X
           + (GlossWidth + SpecularStrengthWidth) * ImGuiHelpers.GlobalScale
           + 6 * _spacing
-          + ImUtf8.CalcTextSize("Revert"u8).X;
+          + ImUtf8.CalcTextSize(Loc.T("Revert")).X;
         DrawMultiButtons(design);
         ImUtf8.Dummy(0);
         ImGui.Separator();
@@ -50,32 +50,32 @@ public class MaterialDrawer(DesignManager _designManager, Configuration _config)
         var any      = design.Materials.Count > 0;
         var disabled = !_config.DeleteDesignModifier.IsActive();
         var size     = new Vector2(200 * ImUtf8.GlobalScale, 0);
-        if (ImUtf8.ButtonEx("Enable All Advanced Dyes"u8,
+        if (ImUtf8.ButtonEx(Loc.T("Enable All Advanced Dyes"),
                 any
-                    ? "Enable the application of all contained advanced dyes without deleting them."u8
-                    : "This design does not contain any advanced dyes."u8, size,
+                    ? Loc.T("Enable the application of all contained advanced dyes without deleting them.")
+                    : Loc.T("This design does not contain any advanced dyes."), size,
                 !any || disabled))
             _designManager.ChangeApplyMulti(design, null, null, null, null, null, null, true, null);
         ;
         if (disabled && any)
-            ImUtf8.HoverTooltip($"Hold {_config.DeleteDesignModifier} while clicking to enable.");
+            ImUtf8.HoverTooltip(Loc.F("Hold {0} while clicking to enable.", _config.DeleteDesignModifier));
         ImGui.SameLine();
-        if (ImUtf8.ButtonEx("Disable All Advanced Dyes"u8,
+        if (ImUtf8.ButtonEx(Loc.T("Disable All Advanced Dyes"),
                 any
-                    ? "Disable the application of all contained advanced dyes without deleting them."u8
-                    : "This design does not contain any advanced dyes."u8, size,
+                    ? Loc.T("Disable the application of all contained advanced dyes without deleting them.")
+                    : Loc.T("This design does not contain any advanced dyes."), size,
                 !any || disabled))
             _designManager.ChangeApplyMulti(design, null, null, null, null, null, null, false, null);
         if (disabled && any)
-            ImUtf8.HoverTooltip($"Hold {_config.DeleteDesignModifier} while clicking to disable.");
+            ImUtf8.HoverTooltip(Loc.F("Hold {0} while clicking to disable.", _config.DeleteDesignModifier));
 
-        if (ImUtf8.ButtonEx("Delete All Advanced Dyes"u8, any ? ""u8 : "This design does not contain any advanced dyes."u8, size,
+        if (ImUtf8.ButtonEx(Loc.T("Delete All Advanced Dyes"), any ? string.Empty : Loc.T("This design does not contain any advanced dyes."), size,
                 !any || disabled))
             while (design.Materials.Count > 0)
                 _designManager.ChangeMaterialValue(design, MaterialValueIndex.FromKey(design.Materials[0].Item1), null);
 
         if (disabled && any)
-            ImUtf8.HoverTooltip($"Hold {_config.DeleteDesignModifier} while clicking to delete.");
+            ImUtf8.HoverTooltip(Loc.F("Hold {0} while clicking to delete.", _config.DeleteDesignModifier));
     }
 
     private void DrawName(MaterialValueIndex index)
@@ -140,7 +140,7 @@ public class MaterialDrawer(DesignManager _designManager, Configuration _config)
     {
         var deleteEnabled = _config.DeleteDesignModifier.IsActive();
         if (!ImUtf8.IconButton(FontAwesomeIcon.Trash,
-                $"Delete this color row.{(deleteEnabled ? string.Empty : $"\nHold {_config.DeleteDesignModifier} to delete.")}", disabled:
+                Loc.F("Delete this color row.{0}", deleteEnabled ? string.Empty : Loc.F("\nHold {0} to delete.", _config.DeleteDesignModifier)), disabled:
                 !deleteEnabled || design.WriteProtected()))
             return;
 
@@ -150,29 +150,29 @@ public class MaterialDrawer(DesignManager _designManager, Configuration _config)
 
     private void CopyButton(in ColorRow row)
     {
-        if (ImUtf8.IconButton(FontAwesomeIcon.Clipboard, "Export this row to your clipboard."u8))
+        if (ImUtf8.IconButton(FontAwesomeIcon.Clipboard, Loc.T("Export this row to your clipboard."), default, false))
             ColorRowClipboard.Row = row;
     }
 
     private void PasteButton(Design design, MaterialValueIndex index)
     {
-        if (ImUtf8.IconButton(FontAwesomeIcon.Paste, "Import an exported row from your clipboard onto this row."u8,
+        if (ImUtf8.IconButton(FontAwesomeIcon.Paste, Loc.T("Import an exported row from your clipboard onto this row."),
                 disabled: !ColorRowClipboard.IsSet || design.WriteProtected()))
             _designManager.ChangeMaterialValue(design, index, ColorRowClipboard.Row);
     }
 
     private void EnabledToggle(Design design, MaterialValueIndex index, bool enabled)
     {
-        if (ImUtf8.Checkbox("Enabled"u8, ref enabled))
+        if (ImUtf8.Checkbox(Loc.T("Enabled"), ref enabled))
             _designManager.ChangeApplyMaterialValue(design, index, enabled);
     }
 
     private void RevertToggle(Design design, MaterialValueIndex index, bool revert)
     {
-        if (ImUtf8.Checkbox("Revert"u8, ref revert))
+        if (ImUtf8.Checkbox(Loc.T("Revert"), ref revert))
             _designManager.ChangeMaterialRevert(design, index, revert);
         ImUtf8.HoverTooltip(
-            "If this is checked, Glamourer will try to revert the advanced dye row to its game state instead of applying a specific row."u8);
+            Loc.T("If this is checked, Glamourer will try to revert the advanced dye row to its game state instead of applying a specific row."));
     }
 
     public sealed class MaterialSlotCombo;
@@ -207,7 +207,7 @@ public class MaterialDrawer(DesignManager _designManager, Configuration _config)
             }
         }
 
-        ImUtf8.HoverTooltip("Choose a slot for an advanced dye row."u8);
+        ImUtf8.HoverTooltip(Loc.T("Choose a slot for an advanced dye row."));
     }
 
     public void DrawNew(Design design)
@@ -219,8 +219,8 @@ public class MaterialDrawer(DesignManager _designManager, Configuration _config)
         DrawRowIdxDrag();
         ImUtf8.SameLineInner();
         var exists = design.GetMaterialDataRef().TryGetValue(_newKey, out _);
-        if (ImUtf8.ButtonEx("Add New Row"u8,
-                exists ? "The selected advanced dye row already exists."u8 : "Add the selected advanced dye row."u8, Vector2.Zero,
+        if (ImUtf8.ButtonEx(Loc.T("Add New Row"),
+                exists ? Loc.T("The selected advanced dye row already exists.") : Loc.T("Add the selected advanced dye row."), Vector2.Zero,
                 exists || design.WriteProtected()))
             _designManager.ChangeMaterialValue(design, _newKey, ColorRow.Empty);
     }
@@ -236,7 +236,7 @@ public class MaterialDrawer(DesignManager _designManager, Configuration _config)
             _newKey         = _newKey with { MaterialIndex = (byte)_newMaterialIdx };
         }
 
-        ImUtf8.HoverTooltip("Drag this to the left or right to change its value."u8);
+        ImUtf8.HoverTooltip(Loc.T("Drag this to the left or right to change its value."));
     }
 
     private void DrawRowIdxDrag()
@@ -249,26 +249,26 @@ public class MaterialDrawer(DesignManager _designManager, Configuration _config)
             _newKey    = _newKey with { RowIndex = (byte)_newRowIdx };
         }
 
-        ImUtf8.HoverTooltip("Drag this to the left or right to change its value."u8);
+        ImUtf8.HoverTooltip(Loc.T("Drag this to the left or right to change its value."));
     }
 
     private void DrawRow(Design design, MaterialValueIndex index, in ColorRow row, bool disabled)
     {
         var tmp = row;
         using var _ = ImRaii.Disabled(disabled);
-        var applied = ImGuiUtil.ColorPicker("##diffuse", "Change the diffuse value for this row.", row.Diffuse, v => tmp.Diffuse = v, "D");
+        var applied = ImGuiUtil.ColorPicker("##diffuse", Loc.T("Change the diffuse value for this row."), row.Diffuse, v => tmp.Diffuse = v, "D");
         ImUtf8.SameLineInner();
-        applied |= ImGuiUtil.ColorPicker("##specular", "Change the specular value for this row.", row.Specular, v => tmp.Specular = v, "S");
+        applied |= ImGuiUtil.ColorPicker("##specular", Loc.T("Change the specular value for this row."), row.Specular, v => tmp.Specular = v, "S");
         ImUtf8.SameLineInner();
-        applied |= ImGuiUtil.ColorPicker("##emissive", "Change the emissive value for this row.", row.Emissive, v => tmp.Emissive = v, "E");
+        applied |= ImGuiUtil.ColorPicker("##emissive", Loc.T("Change the emissive value for this row."), row.Emissive, v => tmp.Emissive = v, "E");
         ImUtf8.SameLineInner();
         ImGui.SetNextItemWidth(GlossWidth * ImGuiHelpers.GlobalScale);
         applied |= AdvancedDyePopup.DragGloss(ref tmp.GlossStrength);
-        ImUtf8.HoverTooltip("Change the gloss strength for this row."u8);
+        ImUtf8.HoverTooltip(Loc.T("Change the gloss strength for this row."));
         ImUtf8.SameLineInner();
         ImGui.SetNextItemWidth(SpecularStrengthWidth * ImGuiHelpers.GlobalScale);
         applied |= AdvancedDyePopup.DragSpecularStrength(ref tmp.SpecularStrength);
-        ImUtf8.HoverTooltip("Change the specular strength for this row."u8);
+        ImUtf8.HoverTooltip(Loc.T("Change the specular strength for this row."));
         if (applied)
             _designManager.ChangeMaterialValue(design, index, tmp);
     }

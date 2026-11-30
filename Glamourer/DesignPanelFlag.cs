@@ -53,7 +53,7 @@ public static class DesignPanelFlagExtensions
     public static void DrawTable(ReadOnlySpan<byte> label, DesignPanelFlag hidden, DesignPanelFlag expanded, Action<DesignPanelFlag> setterHide,
         Action<DesignPanelFlag> setterExpand)
     {
-        var       checkBoxWidth = Math.Max(ImGui.GetFrameHeight(), ImUtf8.CalcTextSize("Expand"u8).X);
+        var       checkBoxWidth = Math.Max(ImGui.GetFrameHeight(), ImUtf8.CalcTextSize(Loc.T("Expand")).X);
         var       textWidth     = ImUtf8.CalcTextSize(DesignPanelFlag.AdvancedCustomizations.ToName()).X;
         var       tableSize     = 2 * (textWidth + 2 * checkBoxWidth) + 10 * ImGui.GetStyle().CellPadding.X + 2 * ImGui.GetStyle().WindowPadding.X + 2 * ImGui.GetStyle().FrameBorderSize;
         using var table         = ImUtf8.Table(label, 6, ImGuiTableFlags.RowBg | ImGuiTableFlags.SizingFixedFit | ImGuiTableFlags.Borders, new Vector2(tableSize, 6 * ImGui.GetFrameHeight()));
@@ -62,12 +62,12 @@ public static class DesignPanelFlagExtensions
 
         var headerColor    = ImGui.GetColorU32(ImGuiCol.TableHeaderBg);
         var checkBoxOffset = (checkBoxWidth - ImGui.GetFrameHeight()) / 2;
-        ImUtf8.TableSetupColumn("Panel##1"u8,  ImGuiTableColumnFlags.WidthFixed, textWidth);
-        ImUtf8.TableSetupColumn("Show##1"u8,   ImGuiTableColumnFlags.WidthFixed, checkBoxWidth);
-        ImUtf8.TableSetupColumn("Expand##1"u8, ImGuiTableColumnFlags.WidthFixed, checkBoxWidth);
-        ImUtf8.TableSetupColumn("Panel##2"u8,  ImGuiTableColumnFlags.WidthFixed, textWidth);                                  
-        ImUtf8.TableSetupColumn("Show##2"u8,   ImGuiTableColumnFlags.WidthFixed, checkBoxWidth);
-        ImUtf8.TableSetupColumn("Expand##2"u8, ImGuiTableColumnFlags.WidthFixed, checkBoxWidth);
+        ImUtf8.TableSetupColumn(Loc.T("Panel##1"),  ImGuiTableColumnFlags.WidthFixed, textWidth);
+        ImUtf8.TableSetupColumn(Loc.T("Show##1"),   ImGuiTableColumnFlags.WidthFixed, checkBoxWidth);
+        ImUtf8.TableSetupColumn(Loc.T("Expand##1"), ImGuiTableColumnFlags.WidthFixed, checkBoxWidth);
+        ImUtf8.TableSetupColumn(Loc.T("Panel##2"),  ImGuiTableColumnFlags.WidthFixed, textWidth);                                  
+        ImUtf8.TableSetupColumn(Loc.T("Show##2"),   ImGuiTableColumnFlags.WidthFixed, checkBoxWidth);
+        ImUtf8.TableSetupColumn(Loc.T("Expand##2"), ImGuiTableColumnFlags.WidthFixed, checkBoxWidth);
 
         ImGui.TableHeadersRow();
         foreach (var panel in Enum.GetValues<DesignPanelFlag>())
@@ -84,13 +84,13 @@ public static class DesignPanelFlagExtensions
             if (ImUtf8.Checkbox("##show"u8, ref isShown))
                 setterHide.Invoke(isShown ? hidden & ~panel : hidden | panel);
             ImUtf8.HoverTooltip(
-                "Show this panel and associated functionality in all relevant tabs.\n\nToggling this off does NOT disable any functionality, just the display of it, so hide panels at your own risk."u8);
+                Loc.T("Show this panel and associated functionality in all relevant tabs.\n\nToggling this off does NOT disable any functionality, just the display of it, so hide panels at your own risk."));
 
             ImGui.TableNextColumn();
             ImGui.SetCursorPosX(ImGui.GetCursorPosX() + checkBoxOffset);
             if (ImUtf8.Checkbox("##expand"u8, ref isExpanded))
                 setterExpand.Invoke(isExpanded ? expanded | panel : expanded & ~panel);
-            ImUtf8.HoverTooltip("Expand this panel by default in all relevant tabs."u8);
+            ImUtf8.HoverTooltip(Loc.T("Expand this panel by default in all relevant tabs."));
         }
     }
 }

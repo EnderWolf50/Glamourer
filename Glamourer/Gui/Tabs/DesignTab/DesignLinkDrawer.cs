@@ -29,9 +29,9 @@ public class DesignLinkDrawer(
             return;
 
         ImGuiUtil.HoverTooltip(
-            "Design links are links to other designs that will be applied to characters or during automation according to the rules set.\n"
-          + "They apply from top to bottom just like automated design sets, so anything set by an earlier design will not not be set again by later designs, and order is important.\n"
-          + "If a linked design links to other designs, they will also be applied, so circular links are prohibited. ");
+            Loc.T("Design links are links to other designs that will be applied to characters or during automation according to the rules set.\n")
+          + Loc.T("They apply from top to bottom just like automated design sets, so anything set by an earlier design will not not be set again by later designs, and order is important.\n")
+          + Loc.T("If a linked design links to other designs, they will also be applied, so circular links are prohibited. "));
         if (!h)
             return;
 
@@ -77,9 +77,9 @@ public class DesignLinkDrawer(
         if (!table)
             return;
 
-        ImGui.TableSetupColumn("Del",  ImGuiTableColumnFlags.WidthFixed, ImGui.GetFrameHeight());
-        ImGui.TableSetupColumn("Name", ImGuiTableColumnFlags.WidthStretch);
-        ImGui.TableSetupColumn("Detail", ImGuiTableColumnFlags.WidthFixed,
+        ImGui.TableSetupColumn(Loc.T("Del"),  ImGuiTableColumnFlags.WidthFixed, ImGui.GetFrameHeight());
+        ImGui.TableSetupColumn(Loc.T("Name"), ImGuiTableColumnFlags.WidthStretch);
+        ImGui.TableSetupColumn(Loc.T("Detail"), ImGuiTableColumnFlags.WidthFixed,
             6 * ImGui.GetFrameHeight() + 5 * ImGui.GetStyle().ItemInnerSpacing.X);
 
         using var style = ImRaii.PushStyle(ImGuiStyleVar.ItemSpacing, ImGui.GetStyle().ItemInnerSpacing);
@@ -109,7 +109,7 @@ public class DesignLinkDrawer(
             ImGui.Selectable(_selector.IncognitoMode ? _selector.Selected!.Incognito : _selector.Selected!.Name.Text);
         }
 
-        ImGuiUtil.HoverTooltip("Current Design");
+        ImGuiUtil.HoverTooltip(Loc.T("Current Design"));
         DrawDragDrop(_selector.Selected!, LinkOrder.Self, 0);
         ImGui.TableNextColumn();
         using (ImRaii.PushFont(UiBuilder.IconFont))
@@ -130,7 +130,7 @@ public class DesignLinkDrawer(
             id.Push(i);
 
             ImGui.TableNextColumn();
-            var delete = ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Trash.ToIconString(), buttonSize, "Delete this link.", false, true);
+            var delete = ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Trash.ToIconString(), buttonSize, Loc.T("Delete this link."), false, true);
             var (design, flags) = list[i];
             ImGui.TableNextColumn();
 
@@ -163,19 +163,19 @@ public class DesignLinkDrawer(
         var    design = _combo.Design as Design;
         if (design == null)
         {
-            ttAfter      = ttBefore    = "Select a design first.";
+            ttAfter      = ttBefore    = Loc.T("Select a design first.");
             canAddBefore = canAddAfter = false;
         }
         else
         {
             canAddBefore = LinkContainer.CanAddLink(_selector.Selected!, design, LinkOrder.Before, out var error);
             ttBefore = canAddBefore
-                ? $"Add a link at the top of the list to {design.Name}."
-                : $"Can not add a link to {design.Name}:\n{error}";
+                ? Loc.F("Add a link at the top of the list to {0}.", design.Name)
+                : Loc.F("Can not add a link to {0}:\n{1}", design.Name, error);
             canAddAfter = LinkContainer.CanAddLink(_selector.Selected!, design, LinkOrder.After, out error);
             ttAfter = canAddAfter
-                ? $"Add a link at the bottom of the list to {design.Name}."
-                : $"Can not add a link to {design.Name}:\n{error}";
+                ? Loc.F("Add a link at the bottom of the list to {0}.", design.Name)
+                : Loc.F("Can not add a link to {0}:\n{1}", design.Name, error);
         }
 
         if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.ArrowCircleUp.ToIconString(), buttonSize, ttBefore, !canAddBefore, true))
@@ -196,7 +196,7 @@ public class DesignLinkDrawer(
             if (source)
             {
                 ImGui.SetDragDropPayload("DraggingLink", null, 0);
-                ImGui.TextUnformatted($"Reordering {design.Name}...");
+                ImGui.TextUnformatted(Loc.F("Reordering {0}...", design.Name));
                 _dragDropIndex = index;
                 _dragDropOrder = order;
             }
@@ -224,7 +224,7 @@ public class DesignLinkDrawer(
                 newType = (ApplicationType)newTypeInt;
         }
 
-        ImGuiUtil.HoverTooltip("Toggle all application modes at once.");
+        ImGuiUtil.HoverTooltip(Loc.T("Toggle all application modes at once."));
 
         ImGui.SameLine();
         Box(0);

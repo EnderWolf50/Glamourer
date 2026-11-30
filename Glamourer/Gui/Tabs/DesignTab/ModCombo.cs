@@ -47,10 +47,10 @@ public sealed class ModCombo : FilterComboCache<(Mod Mod, ModSettings Settings, 
             using (ImUtf8.Group())
             {
                 if (namesDifferent)
-                    ImUtf8.Text("Directory Name"u8);
-                ImUtf8.Text("Enabled"u8);
-                ImUtf8.Text("Priority"u8);
-                ImUtf8.Text("Affected Design Items"u8);
+                    ImUtf8.Text(Loc.T("Directory Name"));
+                ImUtf8.Text(Loc.T("Enabled"));
+                ImUtf8.Text(Loc.T("Priority"));
+                ImUtf8.Text(Loc.T("Affected Design Items"));
                 DrawSettingsLeft(settings);
             }
 
@@ -84,7 +84,7 @@ public sealed class ModCombo : FilterComboCache<(Mod Mod, ModSettings Settings, 
         foreach (var setting in settings.Settings)
         {
             if (setting.Value.Count == 0)
-                ImUtf8.Text("<None Enabled>"u8);
+                ImUtf8.Text(Loc.T("<None Enabled>"));
             else
                 foreach (var option in setting.Value)
                     ImUtf8.Text(option);

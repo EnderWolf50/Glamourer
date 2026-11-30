@@ -98,7 +98,7 @@ public class DesignPanel
         => HeaderDrawer.Draw(SelectionName, 0, ImGui.GetColorU32(ImGuiCol.FrameBg), _leftButtons, _rightButtons);
 
     private string SelectionName
-        => _selector.Selected == null ? "No Selection" : _selector.IncognitoMode ? _selector.Selected.Incognito : _selector.Selected.Name.Text;
+        => _selector.Selected == null ? Loc.T("No Selection") : _selector.IncognitoMode ? _selector.Selected.Incognito : _selector.Selected.Name.Text;
 
     private void DrawEquipment()
     {
@@ -168,8 +168,8 @@ public class DesignPanel
             return;
 
         var header = _selector.Selected!.DesignData.ModelId == 0
-            ? "Customization"
-            : $"Customization (Model Id #{_selector.Selected!.DesignData.ModelId})###Customization";
+            ? Loc.T("Customization")
+            : Loc.F("Customization (Model Id #{0})###Customization", _selector.Selected!.DesignData.ModelId);
         var       expand = _config.AutoExpandDesignPanel.HasFlag(DesignPanelFlag.Customization);
         using var h      = ImUtf8.CollapsingHeaderId(header, expand ? ImGuiTreeNodeFlags.DefaultOpen : ImGuiTreeNodeFlags.None);
         if (!h)
@@ -215,7 +215,7 @@ public class DesignPanel
         var       available = set.SettingAvailable | CustomizeFlag.Clan | CustomizeFlag.Gender | CustomizeFlag.BodyType;
         var flags = _selector.Selected!.ApplyCustomizeExcludingBodyType == 0 ? 0 :
             (_selector.Selected!.ApplyCustomize & available) == available    ? 3 : 1;
-        if (ImGui.CheckboxFlags("Apply All Customizations", ref flags, 3))
+        if (ImGui.CheckboxFlags(Loc.T("Apply All Customizations"), ref flags, 3))
         {
             var newFlags = flags == 3;
             _manager.ChangeApplyCustomize(_selector.Selected!, CustomizeIndex.Clan,   newFlags);
@@ -225,18 +225,18 @@ public class DesignPanel
         }
 
         var applyClan = _selector.Selected!.DoApplyCustomize(CustomizeIndex.Clan);
-        if (ImUtf8.Checkbox($"Apply {CustomizeIndex.Clan.ToDefaultName()}", ref applyClan))
+        if (ImUtf8.Checkbox(Loc.F("Apply {0}", CustomizeIndex.Clan.ToDefaultName()), ref applyClan))
             _manager.ChangeApplyCustomize(_selector.Selected!, CustomizeIndex.Clan, applyClan);
 
         var applyGender = _selector.Selected!.DoApplyCustomize(CustomizeIndex.Gender);
-        if (ImUtf8.Checkbox($"Apply {CustomizeIndex.Gender.ToDefaultName()}", ref applyGender))
+        if (ImUtf8.Checkbox(Loc.F("Apply {0}", CustomizeIndex.Gender.ToDefaultName()), ref applyGender))
             _manager.ChangeApplyCustomize(_selector.Selected!, CustomizeIndex.Gender, applyGender);
 
 
         foreach (var index in CustomizationExtensions.All.Where(set.IsAvailable))
         {
             var apply = _selector.Selected!.DoApplyCustomize(index);
-            if (ImUtf8.Checkbox($"Apply {set.Option(index)}", ref apply))
+            if (ImUtf8.Checkbox(Loc.F("Apply {0}", set.Option(index)), ref apply))
                 _manager.ChangeApplyCustomize(_selector.Selected!, index, apply);
         }
     }
@@ -245,11 +245,11 @@ public class DesignPanel
     {
         using var id        = ImUtf8.PushId("Crests"u8);
         var       flags     = (uint)_selector.Selected!.Application.Crest;
-        var       bigChange = ImGui.CheckboxFlags("Apply All Crests", ref flags, (uint)CrestExtensions.AllRelevant);
+        var       bigChange = ImGui.CheckboxFlags(Loc.T("Apply All Crests"), ref flags, (uint)CrestExtensions.AllRelevant);
         foreach (var flag in CrestExtensions.AllRelevantSet)
         {
             var apply = bigChange ? ((CrestFlag)flags & flag) == flag : _selector.Selected!.DoApplyCrest(flag);
-            if (ImUtf8.Checkbox($"Apply {flag.ToLabel()} Crest", ref apply) || bigChange)
+            if (ImUtf8.Checkbox(Loc.F("Apply {0} Crest", flag.ToLabel()), ref apply) || bigChange)
                 _manager.ChangeApplyCrest(_selector.Selected!, flag, apply);
         }
     }
@@ -280,19 +280,19 @@ public class DesignPanel
             {
                 var       flags     = (uint)(allFlags & _selector.Selected!.Application.Equip);
                 using var id        = ImUtf8.PushId(label);
-                var       bigChange = ImGui.CheckboxFlags($"Apply All {label}", ref flags, (uint)allFlags);
+                var       bigChange = ImGui.CheckboxFlags(Loc.F("Apply All {0}", Loc.T(label)), ref flags, (uint)allFlags);
                 if (stain)
                     foreach (var slot in slots)
                     {
                         var apply = bigChange ? ((EquipFlag)flags).HasFlag(slot.ToStainFlag()) : _selector.Selected!.DoApplyStain(slot);
-                        if (ImUtf8.Checkbox($"Apply {slot.ToName()} Dye", ref apply) || bigChange)
+                        if (ImUtf8.Checkbox(Loc.F("Apply {0} Dye", slot.ToName()), ref apply) || bigChange)
                             _manager.ChangeApplyStains(_selector.Selected!, slot, apply);
                     }
                 else
                     foreach (var slot in slots)
                     {
                         var apply = bigChange ? ((EquipFlag)flags).HasFlag(slot.ToFlag()) : _selector.Selected!.DoApplyEquip(slot);
-                        if (ImUtf8.Checkbox($"Apply {slot.ToName()}", ref apply) || bigChange)
+                        if (ImUtf8.Checkbox(Loc.F("Apply {0}", slot.ToName()), ref apply) || bigChange)
                             _manager.ChangeApplyItem(_selector.Selected!, slot, apply);
                     }
             }
@@ -327,8 +327,8 @@ public class DesignPanel
         bool? equip     = null;
         bool? customize = null;
         var   size      = new Vector2(210 * ImUtf8.GlobalScale, 0);
-        if (ImUtf8.ButtonEx("Disable Everything"u8,
-                "Disable application of everything, including any existing advanced dyes, advanced customizations, crests and wetness."u8, size,
+        if (ImUtf8.ButtonEx(Loc.T("Disable Everything"),
+                Loc.T("Disable application of everything, including any existing advanced dyes, advanced customizations, crests and wetness."), size,
                 !enabled))
         {
             equip     = false;
@@ -336,11 +336,11 @@ public class DesignPanel
         }
 
         if (!enabled)
-            ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, $"Hold {_config.DeleteDesignModifier} while clicking.");
+            ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, Loc.F("Hold {0} while clicking.", _config.DeleteDesignModifier));
 
         ImGui.SameLine();
-        if (ImUtf8.ButtonEx("Enable Everything"u8,
-                "Enable application of everything, including any existing advanced dyes, advanced customizations, crests and wetness."u8, size,
+        if (ImUtf8.ButtonEx(Loc.T("Enable Everything"),
+                Loc.T("Enable application of everything, including any existing advanced dyes, advanced customizations, crests and wetness."), size,
                 !enabled))
         {
             equip     = true;
@@ -348,10 +348,10 @@ public class DesignPanel
         }
 
         if (!enabled)
-            ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, $"Hold {_config.DeleteDesignModifier} while clicking.");
+            ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, Loc.F("Hold {0} while clicking.", _config.DeleteDesignModifier));
 
-        if (ImUtf8.ButtonEx("Equipment Only"u8,
-                "Enable application of anything related to gear, disable anything that is not related to gear."u8, size,
+        if (ImUtf8.ButtonEx(Loc.T("Equipment Only"),
+                Loc.T("Enable application of anything related to gear, disable anything that is not related to gear."), size,
                 !enabled))
         {
             equip     = true;
@@ -359,11 +359,11 @@ public class DesignPanel
         }
 
         if (!enabled)
-            ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, $"Hold {_config.DeleteDesignModifier} while clicking.");
+            ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, Loc.F("Hold {0} while clicking.", _config.DeleteDesignModifier));
 
         ImGui.SameLine();
-        if (ImUtf8.ButtonEx("Customization Only"u8,
-                "Enable application of anything related to customization, disable anything that is not related to customization."u8, size,
+        if (ImUtf8.ButtonEx(Loc.T("Customization Only"),
+                Loc.T("Enable application of anything related to customization, disable anything that is not related to customization."), size,
                 !enabled))
         {
             equip     = false;
@@ -371,10 +371,10 @@ public class DesignPanel
         }
 
         if (!enabled)
-            ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, $"Hold {_config.DeleteDesignModifier} while clicking.");
+            ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, Loc.F("Hold {0} while clicking.", _config.DeleteDesignModifier));
 
-        if (ImUtf8.ButtonEx("Default Application"u8,
-                "Set the application rules to the default values as if the design was newly created, without any advanced features or wetness."u8,
+        if (ImUtf8.ButtonEx(Loc.T("Default Application"),
+                Loc.T("Set the application rules to the default values as if the design was newly created, without any advanced features or wetness."),
                 size,
                 !enabled))
         {
@@ -383,16 +383,16 @@ public class DesignPanel
         }
 
         if (!enabled)
-            ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, $"Hold {_config.DeleteDesignModifier} while clicking.");
+            ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, Loc.F("Hold {0} while clicking.", _config.DeleteDesignModifier));
 
         ImGui.SameLine();
-        if (ImUtf8.ButtonEx("Disable Advanced"u8, "Disable all advanced dyes and customizations but keep everything else as is."u8,
+        if (ImUtf8.ButtonEx(Loc.T("Disable Advanced"), Loc.T("Disable all advanced dyes and customizations but keep everything else as is."),
                 size,
                 !enabled))
             _manager.ChangeApplyMulti(_selector.Selected!, null, null, null, false, null, null, false, null);
 
         if (!enabled)
-            ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, $"Hold {_config.DeleteDesignModifier} while clicking.");
+            ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, Loc.F("Hold {0} while clicking.", _config.DeleteDesignModifier));
 
         if (equip is null && customize is null)
             return;
@@ -425,12 +425,12 @@ public class DesignPanel
         using var  id        = ImUtf8.PushId("Meta");
         const uint all       = (uint)MetaExtensions.All;
         var        flags     = (uint)_selector.Selected!.Application.Meta;
-        var        bigChange = ImGui.CheckboxFlags("Apply All Meta Changes", ref flags, all);
+        var        bigChange = ImGui.CheckboxFlags(Loc.T("Apply All Meta Changes"), ref flags, all);
 
         foreach (var (index, label) in MetaExtensions.AllRelevant.Zip(MetaLabels))
         {
             var apply = bigChange ? ((MetaFlag)flags).HasFlag(index.ToFlag()) : _selector.Selected!.DoApplyMeta(index);
-            if (ImUtf8.Checkbox(label, ref apply) || bigChange)
+            if (ImUtf8.Checkbox(Loc.T(label), ref apply) || bigChange)
                 _manager.ChangeApplyMeta(_selector.Selected!, index, apply);
         }
     }
@@ -444,11 +444,11 @@ public class DesignPanel
     {
         using var id        = ImUtf8.PushId("Bonus"u8);
         var       flags     = _selector.Selected!.Application.BonusItem;
-        var       bigChange = BonusExtensions.AllFlags.Count > 1 && ImUtf8.Checkbox("Apply All Bonus Slots"u8, ref flags, BonusExtensions.All);
+        var       bigChange = BonusExtensions.AllFlags.Count > 1 && ImUtf8.Checkbox(Loc.T("Apply All Bonus Slots"), ref flags, BonusExtensions.All);
         foreach (var (index, label) in BonusExtensions.AllFlags.Zip(BonusSlotLabels))
         {
             var apply = bigChange ? flags.HasFlag(index) : _selector.Selected!.DoApplyBonusItem(index);
-            if (ImUtf8.Checkbox(label, ref apply) || bigChange)
+            if (ImUtf8.Checkbox(Loc.T(label), ref apply) || bigChange)
                 _manager.ChangeApplyBonusItem(_selector.Selected!, index, apply);
         }
     }
@@ -458,11 +458,11 @@ public class DesignPanel
     {
         using var id        = ImUtf8.PushId("Parameter");
         var       flags     = (uint)_selector.Selected!.Application.Parameters;
-        var       bigChange = ImGui.CheckboxFlags("Apply All Customize Parameters", ref flags, (uint)CustomizeParameterExtensions.All);
+        var       bigChange = ImGui.CheckboxFlags(Loc.T("Apply All Customize Parameters"), ref flags, (uint)CustomizeParameterExtensions.All);
         foreach (var flag in CustomizeParameterExtensions.AllFlags)
         {
             var apply = bigChange ? ((CustomizeParameterFlag)flags).HasFlag(flag) : _selector.Selected!.DoApplyParameter(flag);
-            if (ImUtf8.Checkbox($"Apply {flag.ToName()}", ref apply) || bigChange)
+            if (ImUtf8.Checkbox(Loc.F("Apply {0}", flag.ToName()), ref apply) || bigChange)
                 _manager.ChangeApplyParameter(_selector.Selected!, flag, apply);
         }
     }
@@ -489,12 +489,12 @@ public class DesignPanel
                 foreach (var idx in CustomizationExtensions.AllBasic)
                     _manager.ChangeCustomize(_selector.Selected!, idx, dat.Customize[idx]);
                 Glamourer.Messager.NotificationMessage(
-                    $"Applied games .dat file {dat.Description} customizations to {_selector.Selected.Name}.", NotificationType.Success, false);
+                    Loc.F("Applied games .dat file {0} customizations to {1}.", dat.Description, _selector.Selected.Name), NotificationType.Success, false);
             }
             else if (_importService.CreateCharaTarget(out var designBase, out var name))
             {
                 _manager.ApplyDesign(_selector.Selected!, designBase);
-                Glamourer.Messager.NotificationMessage($"Applied Anamnesis .chara file {name} to {_selector.Selected.Name}.",
+                Glamourer.Messager.NotificationMessage(Loc.F("Applied Anamnesis .chara file {0} to {1}.", name, _selector.Selected.Name),
                     NotificationType.Success, false);
             }
         }
@@ -542,8 +542,8 @@ public class DesignPanel
     private void DrawApplyToSelf()
     {
         var (id, data) = _objects.PlayerData;
-        if (!ImGuiUtil.DrawDisabledButton("Apply to Yourself", Vector2.Zero,
-                "Apply the current design with its settings to your character.\nHold Control to only apply gear.\nHold Shift to only apply customizations.",
+        if (!ImGuiUtil.DrawDisabledButton(Loc.T("Apply to Yourself"), Vector2.Zero,
+                Loc.T("Apply the current design with its settings to your character.\nHold Control to only apply gear.\nHold Shift to only apply customizations."),
                 !data.Valid))
             return;
 
@@ -559,10 +559,10 @@ public class DesignPanel
         var (id, data) = _objects.TargetData;
         var tt = id.IsValid
             ? data.Valid
-                ? "Apply the current design with its settings to your current target.\nHold Control to only apply gear.\nHold Shift to only apply customizations."
-                : "The current target can not be manipulated."
-            : "No valid target selected.";
-        if (!ImGuiUtil.DrawDisabledButton("Apply to Target", Vector2.Zero, tt, !data.Valid))
+                ? Loc.T("Apply the current design with its settings to your current target.\nHold Control to only apply gear.\nHold Shift to only apply customizations.")
+                : Loc.T("The current target can not be manipulated.")
+            : Loc.T("No valid target selected.");
+        if (!ImGuiUtil.DrawDisabledButton(Loc.T("Apply to Target"), Vector2.Zero, tt, !data.Valid))
             return;
 
         if (_state.GetOrCreate(id, data.Objects[0], out var state))
@@ -576,13 +576,13 @@ public class DesignPanel
     {
         var verified = _importService.Verify(_selector.Selected!.DesignData.Customize, out _);
         var tt = verified
-            ? "Export the currently configured customizations of this design to a character creation data file."
-            : "The current design contains customizations that can not be applied during character creation.";
+            ? Loc.T("Export the currently configured customizations of this design to a character creation data file.")
+            : Loc.T("The current design contains customizations that can not be applied during character creation.");
         var startPath = GetUserPath();
         if (startPath.Length == 0)
             startPath = null;
-        if (ImGuiUtil.DrawDisabledButton("Export to Dat", Vector2.Zero, tt, !verified))
-            _fileDialog.SaveFileDialog("Save File...", ".dat", "FFXIV_CHARA_01.dat", ".dat", (v, path) =>
+        if (ImGuiUtil.DrawDisabledButton(Loc.T("Export to Dat"), Vector2.Zero, tt, !verified))
+            _fileDialog.SaveFileDialog(Loc.T("Save File..."), ".dat", "FFXIV_CHARA_01.dat", ".dat", (v, path) =>
             {
                 if (v && _selector.Selected != null)
                     _importService.SaveDesignAsDat(path, _selector.Selected!.DesignData.Customize, _selector.Selected!.Name);
@@ -602,8 +602,8 @@ public class DesignPanel
 
         protected override string Description
             => panel._selector.Selected!.WriteProtected()
-                ? "Make this design editable."
-                : "Write-protect this design.";
+                ? Loc.T("Make this design editable.")
+                : Loc.T("Write-protect this design.");
 
         protected override FontAwesomeIcon Icon
             => panel._selector.Selected!.WriteProtected()
@@ -623,7 +623,7 @@ public class DesignPanel
             => panel._selector.Selected?.WriteProtected() ?? true;
 
         protected override string Description
-            => "Try to apply a design from your clipboard over this design.\nHold Control to only apply gear.\nHold Shift to only apply customizations.";
+            => Loc.T("Try to apply a design from your clipboard over this design.\nHold Control to only apply gear.\nHold Shift to only apply customizations.");
 
         protected override FontAwesomeIcon Icon
             => FontAwesomeIcon.Clipboard;
@@ -640,8 +640,8 @@ public class DesignPanel
             }
             catch (Exception ex)
             {
-                Glamourer.Messager.NotificationMessage(ex, $"Could not apply clipboard to {panel._selector.Selected!.Name}.",
-                    $"Could not apply clipboard to design {panel._selector.Selected!.Identifier}", NotificationType.Error, false);
+                Glamourer.Messager.NotificationMessage(ex, Loc.F("Could not apply clipboard to {0}.", panel._selector.Selected!.Name),
+                    Loc.F("Could not apply clipboard to design {0}", panel._selector.Selected!.Identifier), NotificationType.Error, false);
             }
         }
     }
@@ -655,7 +655,7 @@ public class DesignPanel
             => !panel._manager.CanUndo(panel._selector.Selected) || (panel._selector.Selected?.WriteProtected() ?? true);
 
         protected override string Description
-            => "Undo the last time you applied an entire design onto this design, if you accidentally overwrote your design with a different one.";
+            => Loc.T("Undo the last time you applied an entire design onto this design, if you accidentally overwrote your design with a different one.");
 
         protected override FontAwesomeIcon Icon
             => FontAwesomeIcon.SyncAlt;
@@ -668,7 +668,7 @@ public class DesignPanel
             }
             catch (Exception ex)
             {
-                Glamourer.Messager.NotificationMessage(ex, $"Could not undo last changes to {panel._selector.Selected!.Name}.",
+                Glamourer.Messager.NotificationMessage(ex, Loc.F("Could not undo last changes to {0}.", panel._selector.Selected!.Name),
                     NotificationType.Error,
                     false);
             }
@@ -681,7 +681,7 @@ public class DesignPanel
             => panel._selector.Selected != null;
 
         protected override string Description
-            => "Copy the current design to your clipboard.";
+            => Loc.T("Copy the current design to your clipboard.");
 
         protected override FontAwesomeIcon Icon
             => FontAwesomeIcon.Copy;
@@ -695,8 +695,8 @@ public class DesignPanel
             }
             catch (Exception ex)
             {
-                Glamourer.Messager.NotificationMessage(ex, $"Could not copy {panel._selector.Selected!.Name} data to clipboard.",
-                    $"Could not copy data from design {panel._selector.Selected!.Identifier} to clipboard", NotificationType.Error, false);
+                Glamourer.Messager.NotificationMessage(ex, Loc.F("Could not copy {0} data to clipboard.", panel._selector.Selected!.Name),
+                    Loc.F("Could not copy data from design {0} to clipboard", panel._selector.Selected!.Identifier), NotificationType.Error, false);
             }
         }
     }
@@ -707,7 +707,7 @@ public class DesignPanel
             => panel._selector.Selected != null && panel._objects.Player.Valid;
 
         protected override string Description
-            => "Overwrite this design with your character's current state.";
+            => Loc.T("Overwrite this design with your character's current state.");
 
         protected override bool Disabled
             => panel._selector.Selected?.WriteProtected() ?? true;
@@ -730,8 +730,8 @@ public class DesignPanel
             }
             catch (Exception ex)
             {
-                Glamourer.Messager.NotificationMessage(ex, $"Could not apply player state to {panel._selector.Selected!.Name}.",
-                    $"Could not apply player state to design {panel._selector.Selected!.Identifier}", NotificationType.Error, false);
+                Glamourer.Messager.NotificationMessage(ex, Loc.F("Could not apply player state to {0}.", panel._selector.Selected!.Name),
+                    Loc.F("Could not apply player state to design {0}", panel._selector.Selected!.Identifier), NotificationType.Error, false);
             }
         }
     }
@@ -739,7 +739,7 @@ public class DesignPanel
     private sealed class UndoButton(DesignPanel panel) : Button
     {
         protected override string Description
-            => "Undo the last change.";
+            => Loc.T("Undo the last change.");
 
         protected override FontAwesomeIcon Icon
             => FontAwesomeIcon.Undo;

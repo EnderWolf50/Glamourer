@@ -37,7 +37,7 @@ public class FixedDesignMigrator(JobService jobs)
                 id         = actors.CreatePlayer(byteString, actors.Data.Worlds.First().Key);
                 if (!id.IsValid)
                 {
-                    Glamourer.Messager.NotificationMessage($"Could not migrate fixed design {name}.", NotificationType.Error);
+                    Glamourer.Messager.NotificationMessage(Loc.F("Could not migrate fixed design {0}.", name), NotificationType.Error);
                     continue;
                 }
             }
@@ -49,7 +49,7 @@ public class FixedDesignMigrator(JobService jobs)
             {
                 if (!designFileSystem.Find(design.Item1, out var child) || child is not DesignFileSystem.Leaf leaf)
                 {
-                    Glamourer.Messager.NotificationMessage($"Could not find design with path {design.Item1}, skipped fixed design.",
+                    Glamourer.Messager.NotificationMessage(Loc.F("Could not find design with path {0}, skipped fixed design.", design.Item1),
                         NotificationType.Warning);
                     continue;
                 }
@@ -72,7 +72,7 @@ public class FixedDesignMigrator(JobService jobs)
             var name = obj["Name"]?.ToObject<string>() ?? string.Empty;
             if (name.Length == 0)
             {
-                Glamourer.Messager.NotificationMessage("Could not semi-migrate fixed design: No character name available.",
+                Glamourer.Messager.NotificationMessage(Loc.T("Could not semi-migrate fixed design: No character name available."),
                     NotificationType.Warning);
                 continue;
             }
@@ -80,7 +80,7 @@ public class FixedDesignMigrator(JobService jobs)
             var path = obj["Path"]?.ToObject<string>() ?? string.Empty;
             if (path.Length == 0)
             {
-                Glamourer.Messager.NotificationMessage("Could not semi-migrate fixed design: No design path available.",
+                Glamourer.Messager.NotificationMessage(Loc.T("Could not semi-migrate fixed design: No design path available."),
                     NotificationType.Warning);
                 continue;
             }
@@ -88,7 +88,7 @@ public class FixedDesignMigrator(JobService jobs)
             var job = obj["JobGroups"]?.ToObject<int>() ?? -1;
             if (job < 0 || !jobs.JobGroups.TryGetValue((JobGroupId)job, out var group))
             {
-                Glamourer.Messager.NotificationMessage("Could not semi-migrate fixed design: Invalid job group specified.",
+                Glamourer.Messager.NotificationMessage(Loc.T("Could not semi-migrate fixed design: Invalid job group specified."),
                     NotificationType.Warning);
                 continue;
             }

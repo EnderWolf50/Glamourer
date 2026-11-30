@@ -45,7 +45,7 @@ public static class UnlockDictionaryHelpers
                     revertEndian = true;
                     break;
                 default:
-                    Glamourer.Messager.NotificationMessage($"Loading unlocked {type}s failed: Invalid magic number.", NotificationType.Warning);
+                    Glamourer.Messager.NotificationMessage(Loc.F("Loading unlocked {0}s failed: Invalid magic number.", type), NotificationType.Warning);
                     return -1;
             }
 
@@ -77,12 +77,12 @@ public static class UnlockDictionaryHelpers
                     }
 
                     if (skips > 0)
-                        Glamourer.Messager.NotificationMessage($"Skipped {skips} unlocked {type}s while loading unlocked {type}s.",
+                        Glamourer.Messager.NotificationMessage(Loc.F("Skipped {0} unlocked {1}s while loading unlocked {2}s.", skips, type, type),
                             NotificationType.Warning);
 
                     break;
                 default:
-                    Glamourer.Messager.NotificationMessage($"Loading unlocked {type}s failed: Version {version} is unknown.",
+                    Glamourer.Messager.NotificationMessage(Loc.F("Loading unlocked {0}s failed: Version {1} is unknown.", type, version),
                         NotificationType.Warning);
                     return version;
             }
@@ -92,8 +92,8 @@ public static class UnlockDictionaryHelpers
         }
         catch (Exception ex)
         {
-            Glamourer.Messager.NotificationMessage(ex, $"Loading unlocked {type}s failed: Unknown Error.",
-                $"Loading unlocked {type}s failed:\n", NotificationType.Error);
+            Glamourer.Messager.NotificationMessage(ex, Loc.F("Loading unlocked {0}s failed: Unknown Error.", type),
+                Loc.F("Loading unlocked {0}s failed:\n", type), NotificationType.Error);
 
             return -1;
         }

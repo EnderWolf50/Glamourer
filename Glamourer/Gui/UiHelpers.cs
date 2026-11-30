@@ -110,7 +110,7 @@ public static class UiHelpers
             }
         }
 
-        ImGuiUtil.HoverTooltip($"This attribute will be {(currentApply ? currentValue ? "enabled." : "disabled." : "kept as is.")}");
+        ImGuiUtil.HoverTooltip(Loc.F("This attribute will be {0}", currentApply ? currentValue ? Loc.T("enabled.") : Loc.T("disabled.") : Loc.T("kept as is.")));
 
         ImGui.SameLine(0, ImGui.GetStyle().ItemInnerSpacing.X);
         ImGui.AlignTextToFramePadding();

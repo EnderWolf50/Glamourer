@@ -156,16 +156,16 @@ public sealed class DesignQuickBar : Window, IDisposable
 
         if (design == null)
         {
-            _tooltipBuilder.Append("No design selected.");
+            _tooltipBuilder.Append(Loc.T("No design selected."));
         }
         else
         {
             if (_playerIdentifier.IsValid && _playerData.Valid)
             {
                 available |= 1;
-                _tooltipBuilder.Append("Left-Click: Apply ")
+                _tooltipBuilder.Append(Loc.T("Left-Click: Apply "))
                     .Append(design.ResolveName(_config.Ephemeral.IncognitoMode))
-                    .Append(" to yourself.");
+                    .Append(Loc.T(" to yourself."));
             }
 
             if (_targetIdentifier.IsValid && _targetData.Valid)
@@ -173,13 +173,13 @@ public sealed class DesignQuickBar : Window, IDisposable
                 if (available != 0)
                     _tooltipBuilder.Append('\n');
                 available |= 2;
-                _tooltipBuilder.Append("Right-Click: Apply ")
+                _tooltipBuilder.Append(Loc.T("Right-Click: Apply "))
                     .Append(design.ResolveName(_config.Ephemeral.IncognitoMode))
-                    .Append(" to ").Append(_config.Ephemeral.IncognitoMode ? _targetIdentifier.Incognito(null) : _targetIdentifier.ToName());
+                    .Append(Loc.T(" to ")).Append(_config.Ephemeral.IncognitoMode ? _targetIdentifier.Incognito(null) : _targetIdentifier.ToName());
             }
 
             if (available == 0)
-                _tooltipBuilder.Append("Neither player character nor target available.");
+                _tooltipBuilder.Append(Loc.T("Neither player character nor target available."));
         }
 
 
@@ -191,7 +191,7 @@ public sealed class DesignQuickBar : Window, IDisposable
         if (state == null && !_stateManager.GetOrCreate(id, data.Objects[0], out state))
         {
             Glamourer.Messager.NotificationMessage(
-                $"Could not apply {design!.ResolveName(true)} to {id.Incognito(null)}: Failed to create state.");
+                Loc.F("Could not apply {0} to {1}: Failed to create state.", design!.ResolveName(true), id.Incognito(null)));
             return;
         }
 
@@ -210,7 +210,7 @@ public sealed class DesignQuickBar : Window, IDisposable
         if (_playerIdentifier.IsValid && _playerState is { IsLocked: false })
         {
             available |= 1;
-            _tooltipBuilder.Append("Left-Click: Revert the player character to their game state.");
+            _tooltipBuilder.Append(Loc.T("Left-Click: Revert the player character to their game state."));
         }
 
         if (_targetIdentifier.IsValid && _targetState is { IsLocked: false })
@@ -218,14 +218,14 @@ public sealed class DesignQuickBar : Window, IDisposable
             if (available != 0)
                 _tooltipBuilder.Append('\n');
             available |= 2;
-            _tooltipBuilder.Append("Right-Click: Revert ")
+            _tooltipBuilder.Append(Loc.T("Right-Click: Revert "))
                 .Append(_targetIdentifier)
-                .Append(" to their game state.");
+                .Append(Loc.T(" to their game state."));
         }
 
         if (available == 0)
             _tooltipBuilder.Append(
-                "Neither player character nor target are available, have state modified by Glamourer, or their state is locked.");
+                Loc.T("Neither player character nor target are available, have state modified by Glamourer, or their state is locked."));
 
         var (clicked, _, _, state) = ResolveTarget(FontAwesomeIcon.UndoAlt, buttonSize, available);
         ImGui.SameLine();
@@ -247,7 +247,7 @@ public sealed class DesignQuickBar : Window, IDisposable
         if (_playerIdentifier.IsValid && _playerState is { IsLocked: false } && _playerData.Valid)
         {
             available |= 1;
-            _tooltipBuilder.Append("Left-Click: Revert the player character to their automation state.");
+            _tooltipBuilder.Append(Loc.T("Left-Click: Revert the player character to their automation state."));
         }
 
         if (_targetIdentifier.IsValid && _targetState is { IsLocked: false } && _targetData.Valid)
@@ -255,14 +255,14 @@ public sealed class DesignQuickBar : Window, IDisposable
             if (available != 0)
                 _tooltipBuilder.Append('\n');
             available |= 2;
-            _tooltipBuilder.Append("Right-Click: Revert ")
+            _tooltipBuilder.Append(Loc.T("Right-Click: Revert "))
                 .Append(_targetIdentifier)
-                .Append(" to their automation state.");
+                .Append(Loc.T(" to their automation state."));
         }
 
         if (available == 0)
             _tooltipBuilder.Append(
-                "Neither player character nor target are available, have state modified by Glamourer, or their state is locked.");
+                Loc.T("Neither player character nor target are available, have state modified by Glamourer, or their state is locked."));
 
         var (clicked, id, data, state) = ResolveTarget(FontAwesomeIcon.SyncAlt, buttonSize, available);
         ImGui.SameLine();
@@ -290,7 +290,7 @@ public sealed class DesignQuickBar : Window, IDisposable
         if (_playerIdentifier.IsValid && _playerState is { IsLocked: false } && _playerData.Valid)
         {
             available |= 1;
-            _tooltipBuilder.Append("Left-Click: Reapply the player character's current automation on top of their current state.");
+            _tooltipBuilder.Append(Loc.T("Left-Click: Reapply the player character's current automation on top of their current state."));
         }
 
         if (_targetIdentifier.IsValid && _targetState is { IsLocked: false } && _targetData.Valid)
@@ -298,14 +298,14 @@ public sealed class DesignQuickBar : Window, IDisposable
             if (available != 0)
                 _tooltipBuilder.Append('\n');
             available |= 2;
-            _tooltipBuilder.Append("Right-Click: Reapply ")
+            _tooltipBuilder.Append(Loc.T("Right-Click: Reapply "))
                 .Append(_targetIdentifier)
-                .Append("'s current automation on top of their current state.");
+                .Append(Loc.T("'s current automation on top of their current state."));
         }
 
         if (available == 0)
             _tooltipBuilder.Append(
-                "Neither player character nor target are available, have state modified by Glamourer, or their state is locked.");
+                Loc.T("Neither player character nor target are available, have state modified by Glamourer, or their state is locked."));
 
         var (clicked, id, data, state) = ResolveTarget(FontAwesomeIcon.Repeat, buttonSize, available);
         ImGui.SameLine();
@@ -330,7 +330,7 @@ public sealed class DesignQuickBar : Window, IDisposable
         if (_playerIdentifier.IsValid && _playerState is { IsLocked: false } && _playerData.Valid)
         {
             available |= 1;
-            _tooltipBuilder.Append("Left-Click: Revert the advanced customizations of the player character to their game state.");
+            _tooltipBuilder.Append(Loc.T("Left-Click: Revert the advanced customizations of the player character to their game state."));
         }
 
         if (_targetIdentifier.IsValid && _targetState is { IsLocked: false } && _targetData.Valid)
@@ -338,13 +338,13 @@ public sealed class DesignQuickBar : Window, IDisposable
             if (available != 0)
                 _tooltipBuilder.Append('\n');
             available |= 2;
-            _tooltipBuilder.Append("Right-Click: Revert the advanced customizations of ")
+            _tooltipBuilder.Append(Loc.T("Right-Click: Revert the advanced customizations of "))
                 .Append(_targetIdentifier)
-                .Append(" to their game state.");
+                .Append(Loc.T(" to their game state."));
         }
 
         if (available == 0)
-            _tooltipBuilder.Append("Neither player character nor target are available or their state is locked.");
+            _tooltipBuilder.Append(Loc.T("Neither player character nor target are available or their state is locked."));
 
         var (clicked, _, _, state) = ResolveTarget(FontAwesomeIcon.PaintBrush, buttonSize, available);
         ImGui.SameLine();
@@ -363,7 +363,7 @@ public sealed class DesignQuickBar : Window, IDisposable
         if (_playerIdentifier.IsValid && _playerState is { IsLocked: false } && _playerData.Valid)
         {
             available |= 1;
-            _tooltipBuilder.Append("Left-Click: Revert the advanced dyes of the player character to their game state.");
+            _tooltipBuilder.Append(Loc.T("Left-Click: Revert the advanced dyes of the player character to their game state."));
         }
 
         if (_targetIdentifier.IsValid && _targetState is { IsLocked: false } && _targetData.Valid)
@@ -371,13 +371,13 @@ public sealed class DesignQuickBar : Window, IDisposable
             if (available != 0)
                 _tooltipBuilder.Append('\n');
             available |= 2;
-            _tooltipBuilder.Append("Right-Click: Revert the advanced dyes of ")
+            _tooltipBuilder.Append(Loc.T("Right-Click: Revert the advanced dyes of "))
                 .Append(_targetIdentifier)
-                .Append(" to their game state.");
+                .Append(Loc.T(" to their game state."));
         }
 
         if (available == 0)
-            _tooltipBuilder.Append("Neither player character nor target are available or their state is locked.");
+            _tooltipBuilder.Append(Loc.T("Neither player character nor target are available or their state is locked."));
 
         var (clicked, _, _, state) = ResolveTarget(FontAwesomeIcon.Palette, buttonSize, available);
         ImGui.SameLine();
@@ -396,7 +396,7 @@ public sealed class DesignQuickBar : Window, IDisposable
         if (_playerIdentifier.IsValid && _playerState is { IsLocked: false } && _playerData.Valid)
         {
             available |= 1;
-            _tooltipBuilder.Append("Left-Click: Revert the customizations of the player character to their game state.");
+            _tooltipBuilder.Append(Loc.T("Left-Click: Revert the customizations of the player character to their game state."));
         }
 
         if (_targetIdentifier.IsValid && _targetState is { IsLocked: false } && _targetData.Valid)
@@ -404,13 +404,13 @@ public sealed class DesignQuickBar : Window, IDisposable
             if (available != 0)
                 _tooltipBuilder.Append('\n');
             available |= 2;
-            _tooltipBuilder.Append("Right-Click: Revert the customizations of ")
+            _tooltipBuilder.Append(Loc.T("Right-Click: Revert the customizations of "))
                 .Append(_targetIdentifier)
-                .Append(" to their game state.");
+                .Append(Loc.T(" to their game state."));
         }
 
         if (available == 0)
-            _tooltipBuilder.Append("Neither player character nor target are available or their state is locked.");
+            _tooltipBuilder.Append(Loc.T("Neither player character nor target are available or their state is locked."));
 
         var (clicked, _, _, state) = ResolveTarget(FontAwesomeIcon.User, buttonSize, available);
         ImGui.SameLine();
@@ -429,7 +429,7 @@ public sealed class DesignQuickBar : Window, IDisposable
         if (_playerIdentifier.IsValid && _playerState is { IsLocked: false } && _playerData.Valid)
         {
             available |= 1;
-            _tooltipBuilder.Append("Left-Click: Revert the equipment of the player character to its game state.");
+            _tooltipBuilder.Append(Loc.T("Left-Click: Revert the equipment of the player character to its game state."));
         }
 
         if (_targetIdentifier.IsValid && _targetState is { IsLocked: false } && _targetData.Valid)
@@ -437,13 +437,13 @@ public sealed class DesignQuickBar : Window, IDisposable
             if (available != 0)
                 _tooltipBuilder.Append('\n');
             available |= 2;
-            _tooltipBuilder.Append("Right-Click: Revert the equipment of ")
+            _tooltipBuilder.Append(Loc.T("Right-Click: Revert the equipment of "))
                 .Append(_targetIdentifier)
-                .Append(" to its game state.");
+                .Append(Loc.T(" to its game state."));
         }
 
         if (available == 0)
-            _tooltipBuilder.Append("Neither player character nor target are available or their state is locked.");
+            _tooltipBuilder.Append(Loc.T("Neither player character nor target are available or their state is locked."));
 
         var (clicked, _, _, state) = ResolveTarget(FontAwesomeIcon.Vest, buttonSize, available);
         ImGui.SameLine();
@@ -464,7 +464,7 @@ public sealed class DesignQuickBar : Window, IDisposable
             available |= 1;
             _tooltipBuilder
                 .Append(
-                    "Left-Click: Reset all temporary settings applied by Glamourer (manually or through automation) to the collection affecting ")
+                    Loc.T("Left-Click: Reset all temporary settings applied by Glamourer (manually or through automation) to the collection affecting "))
                 .Append(_playerIdentifier)
                 .Append('.');
         }
@@ -476,13 +476,13 @@ public sealed class DesignQuickBar : Window, IDisposable
             available |= 2;
             _tooltipBuilder
                 .Append(
-                    "Right-Click: Reset all temporary settings applied by Glamourer (manually or through automation) to the collection affecting ")
+                    Loc.T("Right-Click: Reset all temporary settings applied by Glamourer (manually or through automation) to the collection affecting "))
                 .Append(_targetIdentifier)
                 .Append('.');
         }
 
         if (available == 0)
-            _tooltipBuilder.Append("Neither player character nor target are available to identify their collections.");
+            _tooltipBuilder.Append(Loc.T("Neither player character nor target are available to identify their collections."));
 
         var (clicked, _, data, _) = ResolveTarget(FontAwesomeIcon.Cog, buttonSize, available);
         ImGui.SameLine();

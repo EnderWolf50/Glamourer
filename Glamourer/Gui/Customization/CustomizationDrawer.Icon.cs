@@ -25,7 +25,7 @@ public partial class CustomizationDrawer
         var npc             = false;
         if (current < 0)
         {
-            label   = $"{_currentOption} (NPC)";
+            label   = Loc.F("{0} (NPC)", _currentOption);
             current = 0;
             custom  = _set.Data(index, 0);
             npc     = true;
@@ -55,7 +55,7 @@ public partial class CustomizationDrawer
             DataInputInt(current, npc);
             if (_lockedRedraw && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
                 ImGui.SetTooltip(
-                    "The face can not be changed as this requires a redraw of the character, which is not supported for this actor.");
+                    Loc.T("The face can not be changed as this requires a redraw of the character, which is not supported for this actor."));
 
             if (_withApply)
             {
@@ -103,7 +103,7 @@ public partial class CustomizationDrawer
 
                 if (hasIcon)
                     ImGuiUtil.HoverIconTooltip(wrap!, _iconSize,
-                        FavoriteManager.TypeAllowed(_currentIndex) ? "Right-Click to toggle favorite." : string.Empty);
+                        FavoriteManager.TypeAllowed(_currentIndex) ? Loc.T("Right-Click to toggle favorite.") : string.Empty);
 
                 var text      = custom.Value.ToString();
                 var textWidth = ImGui.CalcTextSize(text).X;
@@ -169,14 +169,14 @@ public partial class CustomizationDrawer
             ImGui.SameLine();
             ImGui.AlignTextToFramePadding();
             using var _ = ImRaii.Enabled();
-            ImGui.TextUnformatted("(Using Face 1)");
+            ImGui.TextUnformatted(Loc.T("(Using Face 1)"));
         }
 
         ImGui.SetCursorPosY(ImGui.GetCursorPosY() + _spacing.Y);
         ImGui.AlignTextToFramePadding();
         using (var _ = ImRaii.Enabled())
         {
-            ImGui.TextUnformatted("Facial Features & Tattoos");
+            ImGui.TextUnformatted(Loc.T("Facial Features & Tattoos"));
         }
 
         if (_withApply)

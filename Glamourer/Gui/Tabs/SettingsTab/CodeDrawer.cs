@@ -26,7 +26,7 @@ public class CodeDrawer(Configuration config, CodeService codeService, FunModule
 
     public void Draw()
     {
-        var show = ImGui.CollapsingHeader("Cheat Codes");
+        var show = ImGui.CollapsingHeader(Loc.T("Cheat Codes"));
         DrawTooltip();
 
         if (!show)
@@ -43,7 +43,7 @@ public class CodeDrawer(Configuration config, CodeService codeService, FunModule
         var       color  = codeService.CheckCode(_currentCode).Item2 is not 0 ? ColorId.ActorAvailable : ColorId.ActorUnavailable;
         using var border = ImRaii.PushFrameBorder(ImUtf8.GlobalScale, color.Value(), _currentCode.Length > 0);
         ImGui.SetNextItemWidth(500 * ImUtf8.GlobalScale + ImUtf8.ItemSpacing.X);
-        if (ImUtf8.InputText("##Code"u8, ref _currentCode, "Enter Cheat Code..."u8, ImGuiInputTextFlags.EnterReturnsTrue))
+        if (ImUtf8.InputText("##Code"u8, ref _currentCode, Loc.T("Enter Cheat Code..."), ImGuiInputTextFlags.EnterReturnsTrue))
         {
             codeService.AddCode(_currentCode);
             _currentCode = string.Empty;
@@ -57,17 +57,17 @@ public class CodeDrawer(Configuration config, CodeService codeService, FunModule
     private void DrawCopyButtons()
     {
         var buttonSize = new Vector2(250 * ImUtf8.GlobalScale, 0);
-        if (ImUtf8.Button("Who am I?!?"u8, buttonSize))
+        if (ImUtf8.Button(Loc.T("Who am I?!?"), buttonSize))
             funModule.WhoAmI();
         ImUtf8.HoverTooltip(
-            "Copy your characters actual current appearance including cheat codes or holiday events to the clipboard as a design."u8);
+            Loc.T("Copy your characters actual current appearance including cheat codes or holiday events to the clipboard as a design."));
 
         ImGui.SameLine();
 
-        if (ImUtf8.Button("Who is that!?!"u8, buttonSize))
+        if (ImUtf8.Button(Loc.T("Who is that!?!"), buttonSize))
             funModule.WhoIsThat();
         ImUtf8.HoverTooltip(
-            "Copy your targets actual current appearance including cheat codes or holiday events to the clipboard as a design."u8);
+            Loc.T("Copy your targets actual current appearance including cheat codes or holiday events to the clipboard as a design."));
     }
 
     private CodeService.CodeFlag DrawCodes()
@@ -85,7 +85,7 @@ public class CodeDrawer(Configuration config, CodeService codeService, FunModule
             var data = CodeService.GetData(flag);
 
             if (ImUtf8.IconButton(FontAwesomeIcon.Trash,
-                    $"Delete this cheat code.{(canDelete ? string.Empty : $"\nHold {config.DeleteDesignModifier} while clicking to delete.")}",
+                    Loc.F("Delete this cheat code.{0}", canDelete ? string.Empty : Loc.F("\nHold {0} while clicking to delete.", config.DeleteDesignModifier)),
                     disabled: !canDelete))
             {
                 action!(false);
@@ -125,7 +125,7 @@ public class CodeDrawer(Configuration config, CodeService codeService, FunModule
 
         if (!DragDropSource.SetPayload(DragDropLabel))
             _dragCodeIdx = idx;
-        ImUtf8.Text($"Dragging {code}...");
+        ImUtf8.Text(Loc.F("Dragging {0}...", code));
     }
 
     private void DrawTarget(int idx)
@@ -144,7 +144,7 @@ public class CodeDrawer(Configuration config, CodeService codeService, FunModule
         if (knownFlags.HasFlag(CodeService.AllHintCodes))
             return;
 
-        if (ImUtf8.Button(_showCodeHints ? "Hide Hints"u8 : "Show Hints"u8))
+        if (ImUtf8.Button(_showCodeHints ? Loc.T("Hide Hints") : Loc.T("Show Hints")))
             _showCodeHints = !_showCodeHints;
 
         if (!_showCodeHints)
@@ -166,8 +166,8 @@ public class CodeDrawer(Configuration config, CodeService codeService, FunModule
             using var indent = ImRaii.PushIndent(2);
             using (ImUtf8.Group())
             {
-                ImUtf8.Text("Capitalized letters: "u8);
-                ImUtf8.Text("Punctuation: "u8);
+                ImUtf8.Text(Loc.T("Capitalized letters: "));
+                ImUtf8.Text(Loc.T("Punctuation: "));
             }
 
             ImUtf8.SameLineInner();
