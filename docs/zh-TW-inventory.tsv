@@ -2260,10 +2260,10 @@ ac4d8a9062	Glamourer/Gui/Tabs/DesignTab/DesignPanel.cs	239	translate	P1	Apply {0
 f449daf8db	Glamourer/Gui/Tabs/DesignTab/DesignPanel.cs	283	translate	P1	Apply All {0}	!Apply All=全部應用#Addon:8273:0	套用全部{0}	
 389110d5bc	Glamourer/Gui/Tabs/DesignTab/DesignPanel.cs	288	translate	P1	Apply {0} Dye	!Apply Dye=反映到裝備上#Addon:11451:0;Dye=染色#Addon:4695:0	套用{0}染色	
 0661ec1b62	Glamourer/Gui/Tabs/DesignTab/DesignPanel.cs	295	translate	P1	Apply {0}		套用{0}	
-c62fc5c43f	Glamourer/Gui/Tabs/DesignTab/DesignPanel.cs	300	translate	P1	Weapons	!Weapons=武具#Addon:4751:0;!Weapons=武器#Addon:4920:0;Weapons=武器#Addon:4920:0	武器	
-65a8430752	Glamourer/Gui/Tabs/DesignTab/DesignPanel.cs	307	translate	P1	Armor	Armor=裝備/飾品#Addon:1965:0;Armor=防具#Addon:4752:0	防具	
-ebd34e15a4	Glamourer/Gui/Tabs/DesignTab/DesignPanel.cs	310	translate	P1	Accessories	Accessories=飾品#Addon:4922:0;Accessories=箱內裝飾#Addon:6800:0	飾品	
-95b4b11d0d	Glamourer/Gui/Tabs/DesignTab/DesignPanel.cs	313	translate	P1	Dyes	!Dyes=染劑#Addon:4703:0;Dye=染色#Addon:4695:0	染色	
+c62fc5c43f	Glamourer/Gui/Tabs/DesignTab/DesignPanel.cs	300	translate	P1	Weapons	!Weapons=武具#Addon:4751:0;!Weapons=武器#Addon:4920:0;Weapons=武器#Addon:4920:0	武器	wrapped at use: Glamourer/Gui/Tabs/DesignTab/DesignPanel.cs:283
+65a8430752	Glamourer/Gui/Tabs/DesignTab/DesignPanel.cs	307	translate	P1	Armor	Armor=裝備/飾品#Addon:1965:0;Armor=防具#Addon:4752:0	防具	wrapped at use: Glamourer/Gui/Tabs/DesignTab/DesignPanel.cs:283
+ebd34e15a4	Glamourer/Gui/Tabs/DesignTab/DesignPanel.cs	310	translate	P1	Accessories	Accessories=飾品#Addon:4922:0;Accessories=箱內裝飾#Addon:6800:0	飾品	wrapped at use: Glamourer/Gui/Tabs/DesignTab/DesignPanel.cs:283
+95b4b11d0d	Glamourer/Gui/Tabs/DesignTab/DesignPanel.cs	313	translate	P1	Dyes	!Dyes=染劑#Addon:4703:0;Dye=染色#Addon:4695:0	染色	wrapped at use: Glamourer/Gui/Tabs/DesignTab/DesignPanel.cs:283
 c3eb7bbac5	Glamourer/Gui/Tabs/DesignTab/DesignPanel.cs	330	translate	P1	Disable Everything		全部停用	
 fb8a7e1986	Glamourer/Gui/Tabs/DesignTab/DesignPanel.cs	331	translate	P1	Disable application of everything, including any existing advanced dyes, advanced customizations, crests and wetness.	Dye=染色#Addon:4695:0	停用所有項目的套用，包括任何現有的進階染色、進階外貌、徽章與濕衣效果。	
 e40cb054b7	Glamourer/Gui/Tabs/DesignTab/DesignPanel.cs	339	translate	P1	Hold {0} while clicking.	Hold=按住#Addon:7793:0;Hold=保留#Addon:8136:0	點擊時按住 {0}。	
@@ -2282,14 +2282,14 @@ ccdff1e70d	Glamourer/Gui/Tabs/DesignTab/DesignPanel.cs	376	translate	P1	Default 
 e75d7b01cb	Glamourer/Gui/Tabs/DesignTab/DesignPanel.cs	389	translate	P1	Disable Advanced		停用進階	
 dcc67227f8	Glamourer/Gui/Tabs/DesignTab/DesignPanel.cs	389	translate	P1	Disable all advanced dyes and customizations but keep everything else as is.	Dye=染色#Addon:4695:0	停用所有進階染色與進階外貌，其他項目維持不變。	
 27d831158f	Glamourer/Gui/Tabs/DesignTab/DesignPanel.cs	395	translate	P1	Hold {0} while clicking.	Hold=按住#Addon:7793:0;Hold=保留#Addon:8136:0	點擊時按住 {0}。	
-7784d8a733	Glamourer/Gui/Tabs/DesignTab/DesignPanel.cs	416	translate	P1	Apply Wetness		套用濕衣效果	glossary: wetness=濕衣效果 (from Addon:8200:0 開啟濕衣效果)
-f2e2de3501	Glamourer/Gui/Tabs/DesignTab/DesignPanel.cs	417	translate	P1	Apply Hat Visibility		套用頭部裝備顯示	
-9670b8539b	Glamourer/Gui/Tabs/DesignTab/DesignPanel.cs	418	translate	P1	Apply Visor State		套用面罩狀態	glossary: visor=面罩 (from item names such as Item:2949 亞拉戈精準面罩)
-d490a0638c	Glamourer/Gui/Tabs/DesignTab/DesignPanel.cs	419	translate	P1	Apply Weapon Visibility		套用武器顯示	
-dc9d74284a	Glamourer/Gui/Tabs/DesignTab/DesignPanel.cs	420	translate	P1	Apply Viera Ear Visibility	Viera=維艾拉族#Race:8:0	套用維艾拉族耳朵顯示	
+7784d8a733	Glamourer/Gui/Tabs/DesignTab/DesignPanel.cs	416	translate	P1	Apply Wetness		套用濕衣效果	wrapped at use: Glamourer/Gui/Tabs/DesignTab/DesignPanel.cs:433; glossary: wetness=濕衣效果 (from Addon:8200:0 開啟濕衣效果)
+f2e2de3501	Glamourer/Gui/Tabs/DesignTab/DesignPanel.cs	417	translate	P1	Apply Hat Visibility		套用頭部裝備顯示	wrapped at use: Glamourer/Gui/Tabs/DesignTab/DesignPanel.cs:433
+9670b8539b	Glamourer/Gui/Tabs/DesignTab/DesignPanel.cs	418	translate	P1	Apply Visor State		套用面罩狀態	wrapped at use: Glamourer/Gui/Tabs/DesignTab/DesignPanel.cs:433; glossary: visor=面罩 (from item names such as Item:2949 亞拉戈精準面罩)
+d490a0638c	Glamourer/Gui/Tabs/DesignTab/DesignPanel.cs	419	translate	P1	Apply Weapon Visibility		套用武器顯示	wrapped at use: Glamourer/Gui/Tabs/DesignTab/DesignPanel.cs:433
+dc9d74284a	Glamourer/Gui/Tabs/DesignTab/DesignPanel.cs	420	translate	P1	Apply Viera Ear Visibility	Viera=維艾拉族#Race:8:0	套用維艾拉族耳朵顯示	wrapped at use: Glamourer/Gui/Tabs/DesignTab/DesignPanel.cs:433
 64191b4a80	Glamourer/Gui/Tabs/DesignTab/DesignPanel.cs	425	internal-id	-	Meta			
 1f906f2fa2	Glamourer/Gui/Tabs/DesignTab/DesignPanel.cs	428	translate	P1	Apply All Meta Changes	!Apply All=全部應用#Addon:8273:0	套用全部顯示狀態變更	
-59cfe387f6	Glamourer/Gui/Tabs/DesignTab/DesignPanel.cs	440	translate	P1	Apply Facewear	Facewear=臉部配件#Addon:16050:0	套用臉部配件	
+59cfe387f6	Glamourer/Gui/Tabs/DesignTab/DesignPanel.cs	440	translate	P1	Apply Facewear	Facewear=臉部配件#Addon:16050:0	套用臉部配件	wrapped at use: Glamourer/Gui/Tabs/DesignTab/DesignPanel.cs:451
 460bf57a6b	Glamourer/Gui/Tabs/DesignTab/DesignPanel.cs	445	internal-id	-	Bonus			
 e07fd9446f	Glamourer/Gui/Tabs/DesignTab/DesignPanel.cs	447	translate	P1	Apply All Bonus Slots	!Apply All=全部應用#Addon:8273:0;Bonus=額外#Addon:1031:0;Bonus=成功率#Addon:1461:0;Bonus=成長#Addon:3266:0;Bonus=額外獎勵#Addon:3920:0;Bonus=附加酬勞#Addon:5444:0;Bonus=報酬增加#Addon:5726:0;Bonus=獎勵效果#Addon:9298:0;Bonus=加分項#Addon:12496:0;Bonus=獎勵分#Addon:13915:0	套用全部額外欄位	
 704cbc713e	Glamourer/Gui/Tabs/DesignTab/DesignPanel.cs	459	internal-id	-	Parameter			
@@ -2701,15 +2701,15 @@ f90a275bf4	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	281	translate	P1	Debug 
 e6101a833f	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	281	translate	P1	Show the debug tab. Only useful for debugging or advanced use. Not recommended in general.		顯示偵錯分頁。僅對偵錯或進階使用有幫助，一般不建議啟用。	
 6a0a2edea3	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	292	translate	P1	Show the Following Buttons in the Quick Design Bar:	!Following=已放養#Addon:15327:0;!Design=肖像設計#Addon:14684:0;!Design=樣式編輯#Addon:15018:0	在 Quick Design Bar 中顯示下列按鈕：	
 b922d4eecf	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	294	internal-id	-				
-8cd747d336	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	301	translate	P1	Apply Design	!Design=肖像設計#Addon:14684:0;!Design=樣式編輯#Addon:15018:0	套用設計	
-6ae0059586	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	302	translate	P1	Revert All	Revert=復原#Addon:6285:0	全部復原	
-83c1b61411	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	303	translate	P1	Revert to Auto	Revert=復原#Addon:6285:0	復原為自動	
-cf7bb9663b	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	304	translate	P1	Reapply Auto		重新套用自動	
-c6bafcd5da	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	305	translate	P1	Revert Equip	Revert=復原#Addon:6285:0;Equip=裝備#Addon:96:0;Equip=變更裝備#Addon:757:0;Equip=僱員裝備#Addon:778:0;Equip=應用#Addon:3193:0	復原裝備	
-40f5bb93ef	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	306	translate	P1	Revert Customize	Revert=復原#Addon:6285:0	復原外貌	
-cd16fba1f7	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	307	translate	P1	Revert Advanced Customization	Revert=復原#Addon:6285:0	復原進階外貌	
-57398ed4fc	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	308	translate	P1	Revert Advanced Dyes	Revert=復原#Addon:6285:0;!Dyes=染劑#Addon:4703:0;Dye=染色#Addon:4695:0	復原進階染色	
-dd953bdfeb	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	309	translate	P1	Reset Settings		重設設定	
+8cd747d336	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	301	translate	P1	Apply Design	!Design=肖像設計#Addon:14684:0;!Design=樣式編輯#Addon:15018:0	套用設計	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs:318
+6ae0059586	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	302	translate	P1	Revert All	Revert=復原#Addon:6285:0	全部復原	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs:318
+83c1b61411	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	303	translate	P1	Revert to Auto	Revert=復原#Addon:6285:0	復原為自動	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs:318
+cf7bb9663b	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	304	translate	P1	Reapply Auto		重新套用自動	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs:318
+c6bafcd5da	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	305	translate	P1	Revert Equip	Revert=復原#Addon:6285:0;Equip=裝備#Addon:96:0;Equip=變更裝備#Addon:757:0;Equip=僱員裝備#Addon:778:0;Equip=應用#Addon:3193:0	復原裝備	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs:318
+40f5bb93ef	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	306	translate	P1	Revert Customize	Revert=復原#Addon:6285:0	復原外貌	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs:318
+cd16fba1f7	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	307	translate	P1	Revert Advanced Customization	Revert=復原#Addon:6285:0	復原進階外貌	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs:318
+57398ed4fc	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	308	translate	P1	Revert Advanced Dyes	Revert=復原#Addon:6285:0;!Dyes=染劑#Addon:4703:0;Dye=染色#Addon:4695:0	復原進階染色	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs:318
+dd953bdfeb	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	309	translate	P1	Reset Settings		重設設定	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs:318
 9ad4dc5e38	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	332	preserve	-				
 90136de55d	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	350	translate	P1	Import Palette+ to Designs		將 Palette+ 匯入為設計	
 7ce917a78d	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	353	translate	P1	Import all existing Palettes from your Palette+ Config into Designs at PalettePlus/[Name] if these do not exist. Existing Palettes are:\n\n\t - {0}		若不存在，將 Palette+ 設定中所有現有的調色盤匯入為 PalettePlus/[名稱] 的設計。現有的調色盤：\n\n\t - {0}	
