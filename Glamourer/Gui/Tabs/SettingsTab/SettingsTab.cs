@@ -36,7 +36,7 @@ public class SettingsTab(
     private readonly VirtualKey[] _validKeys = keys.GetValidVirtualKeys().Prepend(VirtualKey.NO_KEY).ToArray();
 
     public ReadOnlySpan<byte> Label
-        => Loc.U8("Settings###Settings");
+        => Loc.U8Label("Settings");
 
     public void DrawContent()
     {

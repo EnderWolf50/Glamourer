@@ -23,24 +23,28 @@ public class UnlockTable : Table<EquipItem>, IDisposable
 
     private Guid _lastCurrentCollection = Guid.Empty;
 
+    // The column labels as upstream has them; PreDraw translates them every frame, so they follow a language change.
+    private readonly string[] _englishLabels;
+
     public UnlockTable(ItemManager items, TextureService textures, ItemUnlockManager itemUnlocks,
         PenumbraChangedItemTooltip tooltip, ObjectUnlocked @event, JobService jobs, FavoriteManager favorites, PenumbraService penumbra)
         : base("ItemUnlockTable", new ItemList(items),
             new FavoriteColumn(favorites, @event) { Label = "F" },
             new ModdedColumn(penumbra) { Label            = "M" },
-            new NameColumn(textures, tooltip) { Label     = Loc.T("Item Name...") },
-            new SlotColumn { Label                        = Loc.T("Equip Slot") },
-            new TypeColumn { Label                        = Loc.T("Item Type...") },
-            new UnlockDateColumn(itemUnlocks) { Label     = Loc.T("Unlocked") },
-            new ItemIdColumn { Label                      = Loc.T("Item Id...") },
-            new ModelDataColumn(items) { Label            = Loc.T("Model Data...") },
-            new JobColumn(jobs) { Label                   = Loc.T("Jobs") },
-            new RequiredLevelColumn { Label               = Loc.T("Level...") },
-            new DyableColumn { Label                      = Loc.T("Dye") },
-            new CrestColumn { Label                       = Loc.T("Crest") },
-            new TradableColumn { Label                    = Loc.T("Trade") }
+            new NameColumn(textures, tooltip) { Label     = "Item Name..." },
+            new SlotColumn { Label                        = "Equip Slot" },
+            new TypeColumn { Label                        = "Item Type..." },
+            new UnlockDateColumn(itemUnlocks) { Label     = "Unlocked" },
+            new ItemIdColumn { Label                      = "Item Id..." },
+            new ModelDataColumn(items) { Label            = "Model Data..." },
+            new JobColumn(jobs) { Label                   = "Jobs" },
+            new RequiredLevelColumn { Label               = "Level..." },
+            new DyableColumn { Label                      = "Dye" },
+            new CrestColumn { Label                       = "Crest" },
+            new TradableColumn { Label                    = "Trade" }
         )
     {
+        _englishLabels = Headers.Select(h => h.Label).ToArray();
         _event    =  @event;
         _penumbra =  penumbra;
         Sortable  =  true;
@@ -61,6 +65,9 @@ public class UnlockTable : Table<EquipItem>, IDisposable
 
     protected override void PreDraw()
     {
+        for (var i = 0; i < Headers.Length; ++i)
+            Headers[i].Label = Loc.T(_englishLabels[i]);
+
         var lastCurrentCollection = _penumbra.CurrentCollection.Id;
         if (_lastCurrentCollection != lastCurrentCollection)
         {

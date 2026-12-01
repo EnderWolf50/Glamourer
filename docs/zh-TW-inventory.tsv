@@ -165,29 +165,27 @@ e7a31cd85b	Glamourer/Configuration.cs	72	review	-	PCP
 9385cc8f56	Glamourer/Configuration.cs	137	translate	P0	Error reading Configuration, reverting to default.\nYou may be able to restore your configuration using the rolling backups in the XIVLauncher/backups/Glamourer directory.		讀取設定時發生錯誤，已還原為預設值。\n你或許能使用 XIVLauncher/backups/Glamourer 目錄中的輪替備份來還原設定。	
 b440426d73	Glamourer/Configuration.cs	138	translate	P0	Error reading Configuration		讀取設定時發生錯誤	
 61c6b19ec3	Glamourer/Configuration.cs	147	log	-	Error parsing Configuration at {0}, using default or migrating:\n{1}			
-b784563b79	Glamourer/DesignPanelFlag.cs	28	translate	P1	Customization	customization=外貌#glossary	外貌	
-d99b9425f5	Glamourer/DesignPanelFlag.cs	29	translate	P1	Equipment	Equipment=裝備#Addon:11333:0	裝備	
-a3142ef884	Glamourer/DesignPanelFlag.cs	30	translate	P1	Advanced Customization	customization=外貌#glossary	進階外貌	
-31c7040ddf	Glamourer/DesignPanelFlag.cs	31	translate	P1	Advanced Dyes	Dyes=染劑#Addon:4703:0	進階染劑	
-634e281f9a	Glamourer/DesignPanelFlag.cs	32	translate	P1	Design Details	design=設計#glossary	設計詳細資訊	
-cfea8e39ed	Glamourer/DesignPanelFlag.cs	33	translate	P1	Application Rules	!Application=入會申請#Addon:102654:0	套用規則	
-fe5be3c563	Glamourer/DesignPanelFlag.cs	34	translate	P1	Mod Associations	mod=模組#glossary	模組關聯	
-47cd347941	Glamourer/DesignPanelFlag.cs	35	translate	P1	Design Links	design=設計#glossary	設計連結	
-11dc5dcc0f	Glamourer/DesignPanelFlag.cs	36	translate	P1	Debug Data		除錯資料	
-88b2fc0e6a	Glamourer/DesignPanelFlag.cs	37	translate	P1	Appearance Details	Appearance=投影物品#Addon:3704:0;Appearance=外觀#Addon:4996:0;Appearance=道具名#Addon:5735:0	外觀詳細資訊	
-e3bdb7a54a	Glamourer/DesignPanelFlag.cs	38	preserve	-				
-c7e6647e3b	Glamourer/DesignPanelFlag.cs	50	internal-id	-	###			
-5e88ff63e5	Glamourer/DesignPanelFlag.cs	57	translate	P1	Expand		展開	
-6fb94e4cef	Glamourer/DesignPanelFlag.cs	66	translate	P1	Panel		面板	
-88ec6559ea	Glamourer/DesignPanelFlag.cs	67	translate	P1	Show		顯示	
-c0af401b5a	Glamourer/DesignPanelFlag.cs	68	translate	P1	Expand		展開	
-834b374f93	Glamourer/DesignPanelFlag.cs	69	translate	P1	Panel		面板	
-a42e7cdad2	Glamourer/DesignPanelFlag.cs	70	translate	P1	Show		顯示	
-d22caf2332	Glamourer/DesignPanelFlag.cs	71	translate	P1	Expand		展開	
-a91a897444	Glamourer/DesignPanelFlag.cs	85	internal-id	-				
-e1475f7611	Glamourer/DesignPanelFlag.cs	88	translate	P1	Show this panel and associated functionality in all relevant tabs.\n\nToggling this off does NOT disable any functionality, just the display of it, so hide panels at your own risk.		在所有相關分頁中顯示此面板及其相關功能。\n\n關閉此項不會停用任何功能，只會隱藏其顯示，隱藏面板的風險請自行承擔。	
-230ff5968f	Glamourer/DesignPanelFlag.cs	92	internal-id	-				
-26a3fdb9e4	Glamourer/DesignPanelFlag.cs	94	translate	P1	Expand this panel by default in all relevant tabs.		在所有相關分頁中預設展開此面板。	
+f97ee218ea	Glamourer/DesignPanelFlag.cs	31	translate	P1	Customization	customization=外貌#glossary	外貌	wrapped at use: Glamourer/DesignPanelFlag.cs:26 and Glamourer/DesignPanelFlag.cs:53
+3f8e209e02	Glamourer/DesignPanelFlag.cs	32	translate	P1	Equipment	Equipment=裝備#Addon:11333:0	裝備	wrapped at use: Glamourer/DesignPanelFlag.cs:26 and Glamourer/DesignPanelFlag.cs:53
+c57decabc7	Glamourer/DesignPanelFlag.cs	33	translate	P1	Advanced Customization	customization=外貌#glossary	進階外貌	wrapped at use: Glamourer/DesignPanelFlag.cs:26 and Glamourer/DesignPanelFlag.cs:53
+d53ef7de19	Glamourer/DesignPanelFlag.cs	34	translate	P1	Advanced Dyes	!Dyes=染劑#Addon:4703:0	進階染色	wrapped at use: Glamourer/DesignPanelFlag.cs:26 and Glamourer/DesignPanelFlag.cs:53
+9010254c06	Glamourer/DesignPanelFlag.cs	35	translate	P1	Design Details	design=設計#glossary	設計詳細資訊	wrapped at use: Glamourer/DesignPanelFlag.cs:26 and Glamourer/DesignPanelFlag.cs:53
+22c330f3f0	Glamourer/DesignPanelFlag.cs	36	translate	P1	Application Rules	!Application=入會申請#Addon:102654:0	套用規則	wrapped at use: Glamourer/DesignPanelFlag.cs:26 and Glamourer/DesignPanelFlag.cs:53
+70a76b2bc6	Glamourer/DesignPanelFlag.cs	37	translate	P1	Mod Associations	mod=模組#glossary	模組關聯	wrapped at use: Glamourer/DesignPanelFlag.cs:26 and Glamourer/DesignPanelFlag.cs:53
+4440f497f1	Glamourer/DesignPanelFlag.cs	38	translate	P1	Design Links	design=設計#glossary	設計連結	wrapped at use: Glamourer/DesignPanelFlag.cs:26 and Glamourer/DesignPanelFlag.cs:53
+e45114c562	Glamourer/DesignPanelFlag.cs	39	translate	P1	Debug Data		除錯資料	wrapped at use: Glamourer/DesignPanelFlag.cs:26 and Glamourer/DesignPanelFlag.cs:53
+9304cead18	Glamourer/DesignPanelFlag.cs	40	translate	P1	Appearance Details	Appearance=投影物品#Addon:3704:0;Appearance=外觀#Addon:4996:0;Appearance=道具名#Addon:5735:0	外觀詳細資訊	wrapped at use: Glamourer/DesignPanelFlag.cs:26 and Glamourer/DesignPanelFlag.cs:53
+5e88ff63e5	Glamourer/DesignPanelFlag.cs	59	translate	P1	Expand		展開	
+6fb94e4cef	Glamourer/DesignPanelFlag.cs	68	translate	P1	Panel		面板	
+88ec6559ea	Glamourer/DesignPanelFlag.cs	69	translate	P1	Show		顯示	
+c0af401b5a	Glamourer/DesignPanelFlag.cs	70	translate	P1	Expand		展開	
+834b374f93	Glamourer/DesignPanelFlag.cs	71	translate	P1	Panel		面板	
+a42e7cdad2	Glamourer/DesignPanelFlag.cs	72	translate	P1	Show		顯示	
+d22caf2332	Glamourer/DesignPanelFlag.cs	73	translate	P1	Expand		展開	
+a91a897444	Glamourer/DesignPanelFlag.cs	87	internal-id	-				
+e1475f7611	Glamourer/DesignPanelFlag.cs	90	translate	P1	Show this panel and associated functionality in all relevant tabs.\n\nToggling this off does NOT disable any functionality, just the display of it, so hide panels at your own risk.		在所有相關分頁中顯示此面板及其相關功能。\n\n關閉此項不會停用任何功能，只會隱藏其顯示，隱藏面板的風險請自行承擔。	
+230ff5968f	Glamourer/DesignPanelFlag.cs	94	internal-id	-				
+26a3fdb9e4	Glamourer/DesignPanelFlag.cs	96	translate	P1	Expand this panel by default in all relevant tabs.		在所有相關分頁中預設展開此面板。	
 3b98f2b4f6	Glamourer/Designs/Design.cs	105	preserve	-	FileVersion			
 7c32f8414e	Glamourer/Designs/Design.cs	106	review	-	Identifier			
 d6f47a3738	Glamourer/Designs/Design.cs	107	preserve	-	CreationDate			
@@ -2773,40 +2771,40 @@ f3a75e1a29	Glamourer/Gui/Tabs/UnlocksTab/UnlockOverview.cs	316	translate	P1	Dyab
 029f7ea864	Glamourer/Gui/Tabs/UnlocksTab/UnlockOverview.cs	320	translate	P1	Can apply Crest	Add Crest=裝飾徽章#Addon:3452:0;crest=徽章#glossary	可裝飾徽章	
 cc240e7e7d	Glamourer/Gui/Tabs/UnlocksTab/UnlockOverview.cs	353	translate	P1	Modded by: 		模組來源：	
 b5169b4a4d	Glamourer/Gui/Tabs/UnlocksTab/UnlockOverview.cs	358	translate	P1	Modded by:		模組來源：	
-e9711c9c0a	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	28	preserve	-	ItemUnlockTable			
-945f976a1e	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	29	preserve	-	F			
-2faba10a76	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	30	preserve	-	M			
-2276c3c926	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	31	translate	P1	Item Name...	item name=道具名#Addon:3635:0	道具名...	
-7cc103ebcd	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	32	translate	P1	Equip Slot	Equip=裝備#Addon:96:0;Equip=變更裝備#Addon:757:0;Equip=僱員裝備#Addon:778:0;Equip=應用#Addon:3193:0	裝備部位	
-9093356d33	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	33	translate	P1	Item Type...	!Item Type=按道具種類排序#Addon:4647:0	物品類型...	
-3065207957	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	34	translate	P1	Unlocked		已解鎖	
-5fe547b188	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	35	translate	P1	Item Id...	Item=道具#Addon:355:0;Item=裝備#Addon:856:0;Item=道具名#Addon:2163:0;Item=物品#Addon:2167:0;Item=物品名#Addon:3403:0;Item=所需道具#Addon:4376:0;Item=籌備委託品#Addon:4576:0;Item=接受道具#Addon:4930:0;Item=搜尋範圍#Addon:12206:0	道具 ID...	
-4cdfbe4e54	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	36	translate	P1	Model Data...	model=模型#glossary	模型資料...	
-a07c6e412f	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	37	translate	P1	Jobs	Job=特職#Addon:804:0	特職	
-c6283579f3	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	38	translate	P1	Level...		等級...	
-8792fd6f62	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	39	translate	P1	Dye	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0	染色	
-57d00fdbe1	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	40	translate	P1	Crest	crest=徽章#glossary	徽章	
-3436a86386	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	41	translate	P1	Trade	Trade=申請交易#Addon:53:0;Trade=交易#Addon:95:0;Trade=提出條件#Addon:203:0;Trade=交換#Addon:3411:0;Trade=遞交道具#Addon:8890:0;Trade=交換貨幣#Addon:11423:0	交易	
-a29c4e2773	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	229	preserve	-	Equip Slotmm	Equip=裝備#Addon:96:0;Equip=變更裝備#Addon:757:0;Equip=僱員裝備#Addon:778:0;Equip=應用#Addon:3193:0		width measurement only
-5f8d83dd7e	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	293	translate	P1	Mainhand	Main Hand=主手#Addon:738:0	主手	
-d3671ae53d	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	294	translate	P1	Offhand	Off Hand=副手#Addon:739:0	副手	
-51e505d6dd	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	295	translate	P1	Head	Head=頭部#Addon:740:0;Head=頭部裝備#Addon:4950:0;Head=・頭部#Addon:11983:0	頭部	
-5d659aae6c	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	296	translate	P1	Body	Body=信件內容#Addon:445:0;Body=身體#Addon:741:0;Body=身體裝備#Addon:4952:0;Body=・身體#Addon:11984:0	身體	
-ad19547299	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	297	translate	P1	Hands	Hands=手臂#Addon:742:0;Hands=・手臂#Addon:11985:0	手臂	
-c5e80f6f6b	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	298	translate	P1	Legs	Legs=腿部#Addon:744:0;Legs=腿部裝備#Addon:4954:0;Legs=・腿部#Addon:11986:0	腿部	
-49b457a157	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	299	translate	P1	Feet	Feet=腳部#Addon:745:0;Feet=・腳部#Addon:11987:0	腳部	
-29b9f92f50	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	300	translate	P1	Ears	Ears=耳部#Addon:746:0	耳部	
-619d08695d	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	301	translate	P1	Neck	Neck=頸部#Addon:747:0	頸部	
-7f66f2fa18	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	302	translate	P1	Wrists	Wrists=腕部#Addon:748:0	腕部	
-36d992e9b9	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	303	translate	P1	Finger	Ring=戒指#Addon:14640:0	戒指	
-1fb3a8d001	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	327	translate	P1	Always		一律	
-4af945f7ff	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	327	preserve	-	g			
-f60a22b4de	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	371	translate	P1	Offhand: 	Off Hand=副手#Addon:739:0	副手：	
-1781c782f6	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	463	translate	P1	Right-Click to disable all other jobs.	Job=特職#Addon:804:0	右鍵點擊以停用其他所有特職。	
-c4dc5dc427	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	496	translate	P1	Unknown {0}		未知的 {0}	
-8dbd8c4d9d	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	555	translate	P1	Whether the item is dyable, and how many slots it has.		此物品是否可染色，以及有幾個染色欄位。	
-94aa45fd40	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	574	translate	P1	Whether the item is tradable.		此物品是否可交易。	
-cea1dd3709	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	583	translate	P1	Whether a crest can be applied to the item..	Add Crest=裝飾徽章#Addon:3452:0;crest=徽章#glossary	此物品是否可裝飾徽章。	
+e9711c9c0a	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	31	preserve	-	ItemUnlockTable			
+945f976a1e	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	32	preserve	-	F			
+2faba10a76	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	33	preserve	-	M			
+2276c3c926	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	34	translate	P1	Item Name...	item name=道具名#Addon:3635:0	道具名...	wrapped at use: Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs:69
+7cc103ebcd	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	35	translate	P1	Equip Slot	Equip=裝備#Addon:96:0;Equip=變更裝備#Addon:757:0;Equip=僱員裝備#Addon:778:0;Equip=應用#Addon:3193:0	裝備部位	wrapped at use: Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs:69
+9093356d33	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	36	translate	P1	Item Type...	!Item Type=按道具種類排序#Addon:4647:0	物品類型...	wrapped at use: Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs:69
+3065207957	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	37	translate	P1	Unlocked		已解鎖	wrapped at use: Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs:69
+5fe547b188	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	38	translate	P1	Item Id...	Item=道具#Addon:355:0;Item=裝備#Addon:856:0;Item=道具名#Addon:2163:0;Item=物品#Addon:2167:0;Item=物品名#Addon:3403:0;Item=所需道具#Addon:4376:0;Item=籌備委託品#Addon:4576:0;Item=接受道具#Addon:4930:0;Item=搜尋範圍#Addon:12206:0	道具 ID...	wrapped at use: Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs:69
+4cdfbe4e54	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	39	translate	P1	Model Data...	model=模型#glossary	模型資料...	wrapped at use: Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs:69
+a07c6e412f	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	40	translate	P1	Jobs	Job=特職#Addon:804:0	特職	wrapped at use: Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs:69
+c6283579f3	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	41	translate	P1	Level...		等級...	wrapped at use: Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs:69
+8792fd6f62	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	42	translate	P1	Dye	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0	染色	wrapped at use: Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs:69
+57d00fdbe1	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	43	translate	P1	Crest	crest=徽章#glossary	徽章	wrapped at use: Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs:69
+3436a86386	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	44	translate	P1	Trade	Trade=申請交易#Addon:53:0;Trade=交易#Addon:95:0;Trade=提出條件#Addon:203:0;Trade=交換#Addon:3411:0;Trade=遞交道具#Addon:8890:0;Trade=交換貨幣#Addon:11423:0	交易	wrapped at use: Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs:69
+a29c4e2773	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	236	preserve	-	Equip Slotmm	Equip=裝備#Addon:96:0;Equip=變更裝備#Addon:757:0;Equip=僱員裝備#Addon:778:0;Equip=應用#Addon:3193:0		width measurement only
+5f8d83dd7e	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	300	translate	P1	Mainhand	Main Hand=主手#Addon:738:0	主手	
+d3671ae53d	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	301	translate	P1	Offhand	Off Hand=副手#Addon:739:0	副手	
+51e505d6dd	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	302	translate	P1	Head	Head=頭部#Addon:740:0;Head=頭部裝備#Addon:4950:0;Head=・頭部#Addon:11983:0	頭部	
+5d659aae6c	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	303	translate	P1	Body	Body=信件內容#Addon:445:0;Body=身體#Addon:741:0;Body=身體裝備#Addon:4952:0;Body=・身體#Addon:11984:0	身體	
+ad19547299	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	304	translate	P1	Hands	Hands=手臂#Addon:742:0;Hands=・手臂#Addon:11985:0	手臂	
+c5e80f6f6b	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	305	translate	P1	Legs	Legs=腿部#Addon:744:0;Legs=腿部裝備#Addon:4954:0;Legs=・腿部#Addon:11986:0	腿部	
+49b457a157	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	306	translate	P1	Feet	Feet=腳部#Addon:745:0;Feet=・腳部#Addon:11987:0	腳部	
+29b9f92f50	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	307	translate	P1	Ears	Ears=耳部#Addon:746:0	耳部	
+619d08695d	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	308	translate	P1	Neck	Neck=頸部#Addon:747:0	頸部	
+7f66f2fa18	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	309	translate	P1	Wrists	Wrists=腕部#Addon:748:0	腕部	
+36d992e9b9	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	310	translate	P1	Finger	Ring=戒指#Addon:14640:0	戒指	
+1fb3a8d001	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	334	translate	P1	Always		一律	
+4af945f7ff	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	334	preserve	-	g			
+f60a22b4de	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	378	translate	P1	Offhand: 	Off Hand=副手#Addon:739:0	副手：	
+1781c782f6	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	470	translate	P1	Right-Click to disable all other jobs.	Job=特職#Addon:804:0	右鍵點擊以停用其他所有特職。	
+c4dc5dc427	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	503	translate	P1	Unknown {0}		未知的 {0}	
+8dbd8c4d9d	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	562	translate	P1	Whether the item is dyable, and how many slots it has.		此物品是否可染色，以及有幾個染色欄位。	
+94aa45fd40	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	581	translate	P1	Whether the item is tradable.		此物品是否可交易。	
+cea1dd3709	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	590	translate	P1	Whether a crest can be applied to the item..	Add Crest=裝飾徽章#Addon:3452:0;crest=徽章#glossary	此物品是否可裝飾徽章。	
 a129863016	Glamourer/Gui/Tabs/UnlocksTab/UnlocksTab.cs	17	translate	P1	Unlocked Equipment	Equipment=裝備#Addon:11333:0	已解鎖的裝備	
 4edda29a21	Glamourer/Gui/Tabs/UnlocksTab/UnlocksTab.cs	43	translate	P0	Unlocks		解鎖	
 8d782b268c	Glamourer/Gui/Tabs/UnlocksTab/UnlocksTab.cs	70	translate	P1	Overview Mode	Overview=概要#Addon:15942:0	概要模式	
@@ -3150,11 +3148,11 @@ ee506fc899	Glamourer/Services/CodeService.cs	241	translate	P1	A panicked exclama
 56393352ac	Glamourer/Services/CodeService.cs	244	translate	P1	A quote about being more important than other people.		一句關於比別人更重要的名言。	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs:181
 0c51e9e1c8	Glamourer/Services/CodeService.cs	244	translate	P1	Sets every player except the player character themselves to job-appropriate gear.		將除玩家角色自身外的每位玩家設為符合其職業的裝備。	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs:113
 2cdd705200	Glamourer/Services/CodeService.cs	245	preserve	-	!			
-e65c42516a	Glamourer/Services/CodeService.cs	245	translate	P1	Appropriate lyrics that can also be found in Glamourer's changelogs.		在 Glamourer 的更新記錄中也能找到的應景歌詞。	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs:181
+e65c42516a	Glamourer/Services/CodeService.cs	245	translate	P1	Appropriate lyrics that can also be found in Glamourer's changelogs.		在 Glamourer 的更新紀錄中也能找到的應景歌詞。	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs:181
 0f0ec90e9d	Glamourer/Services/CodeService.cs	245	translate	P1	Sets every player to the elephant costume in varying shades of pink.		將每位玩家設為各種粉紅色調的大象布偶裝。	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs:113
 d3a229e1d7	Glamourer/Services/CodeService.cs	246	preserve	-	.			
 dc98b7174a	Glamourer/Services/CodeService.cs	246	translate	P1	A famous Shakespearean line.		一句著名的莎士比亞台詞。	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs:181
-3617c4a544	Glamourer/Services/CodeService.cs	246	translate	P1	Sets every player with a mentor symbol enabled to the clown's hat.	clown's hat=小丑帽#Item:35863:0	將每位開啟導師標記的玩家設為小丑帽。	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs:113
+3617c4a544	Glamourer/Services/CodeService.cs	246	translate	P1	Sets every player with a mentor symbol enabled to the clown's hat.	clown's hat=小丑帽#Item:35863:0	將每位開啟指導者標記的玩家設為小丑帽。	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs:113
 4c0152c42e	Glamourer/Services/CodeService.cs	247	preserve	-	,			
 c9437d934d	Glamourer/Services/CodeService.cs	247	translate	P1	The farewell of the second smartest species on Earth.	!Earth=土#Addon:247:0	地球上第二聰明物種的道別語。	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs:181
 c9168fe382	Glamourer/Services/CodeService.cs	247	translate	P1	Sets every player to a Namazu hat with different costume bodies.		將每位玩家設為鯰魚精頭套搭配不同的布偶身體。	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs:113

@@ -11,7 +11,7 @@ public class MessagesTab : ITab
         => _messages = messages;
 
     public ReadOnlySpan<byte> Label
-        => Loc.U8("Messages###Messages");
+        => Loc.U8Label("Messages");
 
     public bool IsVisible
         => _messages.Count > 0;

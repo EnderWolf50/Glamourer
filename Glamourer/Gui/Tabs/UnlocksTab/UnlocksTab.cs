@@ -40,7 +40,7 @@ public class UnlocksTab : Window, ITab
     }
 
     public ReadOnlySpan<byte> Label
-        => Loc.U8("Unlocks###Unlocks");
+        => Loc.U8Label("Unlocks");
 
     public void DrawContent()
     {

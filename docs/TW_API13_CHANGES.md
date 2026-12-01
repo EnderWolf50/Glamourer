@@ -44,6 +44,7 @@ The seven behavior-related commits:
 - `d31cadd`: add dye-reset diagnostics and change temporary glasses lookup. Upstream `c3469a1687285f5278182600877201b76b9b3d97`, already in the selected base, uses `HumanSlot.ToSlotIndex` and typed `ChangedEquipData` for glasses. Skip redundant lookup changes and diagnostic logging.
 
 No reference-authored changes to fixed memory offsets or signatures were found in the compared GameData fork range (`17f2f496664b0d69ebd7fcdabe7bc8e3e20b6463..fb135bc4fdd99fbcea9017054e22c5ca600c1c45`). Preserve the selected upstream layouts and ABI; their runtime behavior remains an in-game check.
+- Traditional Chinese review fixes on the gap pass: added `Loc.Label` and `Loc.U8Label` to `Glamourer/Loc.cs`, so the seven main tabs and the ten design panel headers (`DesignPanelFlag`) keep upstream's exact English labels and ImGui IDs, and under `tw` show `translation###English`; the gap pass had appended `###English` (or `###<flag>`) unconditionally, which changed the English IDs. The Unlocks table column labels are translated every frame in `PreDraw`, so they follow a language change. Translation review: `Advanced Dyes` 進階染色, mentor 指導者 (OnlineStatus:27), changelog 更新紀錄 throughout.
 
 ## Build and package
 
@@ -89,6 +90,7 @@ Pending in the Taiwan client:
 6. Traditional Chinese interface: with Dalamud language `tw`, open `/glamourer` and check the main tab bar (`Settings`, `Actors`, `Designs`, `Automation`, `Unlocks`, `NPCs`, `Messages`), design panel collapsing headers and their Settings table, custom sort modes, height unit dropdown, cheat-code tooltip/hints, incognito button tooltip, NPC filter/details, automation application tooltips, `Filter...`/`Level...` hints, item right-click `Try On` menu item, `/glamour help` output, and design-resolver/Penumbra error messages in Chinese; switch Dalamud to English and confirm the same places return to English with stable tab and panel state.
 
 No user decision is required for this branch. Any desired follow-up changes to general Brio/cache/dye behavior are separate work.
+- Review fixes: with English, the main tabs, design panel headers and Unlocks table columns read and behave as upstream (open/closed state of the design panels kept); with `tw`, they read in Chinese, keep their state, and the Unlocks columns switch language without a restart.
 
 ## Rebase policy
 

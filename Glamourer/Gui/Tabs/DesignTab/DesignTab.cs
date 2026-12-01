@@ -12,7 +12,7 @@ public class DesignTab(DesignFileSystemSelector _selector, DesignPanel _panel, I
     : ITab
 {
     public ReadOnlySpan<byte> Label
-        => Loc.U8("Designs###Designs");
+        => Loc.U8Label("Designs");
 
     public void DrawContent()
     {

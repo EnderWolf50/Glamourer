@@ -23,19 +23,22 @@ public enum DesignPanelFlag : uint
 public static class DesignPanelFlagExtensions
 {
     public static ReadOnlySpan<byte> ToName(this DesignPanelFlag flag)
+        => Loc.U8(flag.ToEnglishName());
+
+    private static string ToEnglishName(this DesignPanelFlag flag)
         => flag switch
         {
-            DesignPanelFlag.Customization          => Loc.U8("Customization"),
-            DesignPanelFlag.Equipment              => Loc.U8("Equipment"),
-            DesignPanelFlag.AdvancedCustomizations => Loc.U8("Advanced Customization"),
-            DesignPanelFlag.AdvancedDyes           => Loc.U8("Advanced Dyes"),
-            DesignPanelFlag.DesignDetails          => Loc.U8("Design Details"),
-            DesignPanelFlag.ApplicationRules       => Loc.U8("Application Rules"),
-            DesignPanelFlag.ModAssociations        => Loc.U8("Mod Associations"),
-            DesignPanelFlag.DesignLinks            => Loc.U8("Design Links"),
-            DesignPanelFlag.DebugData              => Loc.U8("Debug Data"),
-            DesignPanelFlag.AppearanceDetails      => Loc.U8("Appearance Details"),
-            _                                      => ""u8,
+            DesignPanelFlag.Customization          => "Customization",
+            DesignPanelFlag.Equipment              => "Equipment",
+            DesignPanelFlag.AdvancedCustomizations => "Advanced Customization",
+            DesignPanelFlag.AdvancedDyes           => "Advanced Dyes",
+            DesignPanelFlag.DesignDetails          => "Design Details",
+            DesignPanelFlag.ApplicationRules       => "Application Rules",
+            DesignPanelFlag.ModAssociations        => "Mod Associations",
+            DesignPanelFlag.DesignLinks            => "Design Links",
+            DesignPanelFlag.DebugData              => "Debug Data",
+            DesignPanelFlag.AppearanceDetails      => "Appearance Details",
+            _                                      => string.Empty,
         };
 
     public static CollapsingHeader Header(this DesignPanelFlag flag, Configuration config)
@@ -47,8 +50,7 @@ public static class DesignPanelFlagExtensions
             };
 
         var expand = config.AutoExpandDesignPanel.HasFlag(flag);
-        var label  = string.Concat(System.Text.Encoding.UTF8.GetString(flag.ToName()), "###", flag.ToString());
-        return ImUtf8.CollapsingHeaderId(label, expand ? ImGuiTreeNodeFlags.DefaultOpen : ImGuiTreeNodeFlags.None);
+        return ImUtf8.CollapsingHeaderId(Loc.U8Label(flag.ToEnglishName()), expand ? ImGuiTreeNodeFlags.DefaultOpen : ImGuiTreeNodeFlags.None);
     }
 
     public static void DrawTable(ReadOnlySpan<byte> label, DesignPanelFlag hidden, DesignPanelFlag expanded, Action<DesignPanelFlag> setterHide,

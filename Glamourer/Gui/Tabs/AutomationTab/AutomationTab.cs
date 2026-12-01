@@ -7,7 +7,7 @@ namespace Glamourer.Gui.Tabs.AutomationTab;
 public class AutomationTab(SetSelector selector, SetPanel panel, Configuration config) : ITab
 {
     public ReadOnlySpan<byte> Label
-        => Loc.U8("Automation###Automation");
+        => Loc.U8Label("Automation");
 
     public bool IsVisible
         => config.EnableAutoDesigns;
