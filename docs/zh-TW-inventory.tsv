@@ -1532,6 +1532,8 @@ a1f02e09de	Glamourer/Gui/Tabs/AutomationTab/IdentifierDrawer.cs	30	internal-id	-
 2f765bb869	Glamourer/Gui/Tabs/AutomationTab/IdentifierDrawer.cs	36	translate	P1	Character Name...	Character Name=角色名#Addon:14055:0;Character Name=姓名#Lobby:2038:3	角色名...	
 c416982883	Glamourer/Gui/Tabs/AutomationTab/RandomRestrictionDrawer.cs	68	translate	P1	Edit restrictions for this random design.	design=設計#glossary	編輯此隨機設計的限制條件。	
 e6f49788d8	Glamourer/Gui/Tabs/AutomationTab/RandomRestrictionDrawer.cs	131	preserve	-	{0} #{1:D2}			
+c2531836d8	Glamourer/Gui/Tabs/AutomationTab/RandomRestrictionDrawer.cs	131	parser	-	New Automation Set			compared with the saved set name to detect the default
+0acb6c4f46	Glamourer/Gui/Tabs/AutomationTab/RandomRestrictionDrawer.cs	131	translate	P1	New Automation Set	automation=自動化#glossary	新自動化設定組	random design window title: shown translated only while the set keeps the default name
 0051a616a3	Glamourer/Gui/Tabs/AutomationTab/RandomRestrictionDrawer.cs	148	internal-id	-				
 4a7a87421e	Glamourer/Gui/Tabs/AutomationTab/RandomRestrictionDrawer.cs	154	translate	P1	or that are set to the color		或設為此顏色的	
 c6e872d646	Glamourer/Gui/Tabs/AutomationTab/RandomRestrictionDrawer.cs	155	internal-id	-	desc			table column id, no header row

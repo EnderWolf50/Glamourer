@@ -128,7 +128,7 @@ public sealed class RandomRestrictionDrawer : IService, IDisposable
         ImGui.SetNextWindowSize(size);
 
         var open   = true;
-        var window = ImGui.Begin($"{_set!.Name} #{_designIndex + 1:D2}###Glamourer Random Design", ref open, flags);
+        var window = ImGui.Begin($"{(_set!.Name == "New Automation Set" ? Loc.T("New Automation Set") : _set.Name)} #{_designIndex + 1:D2}###Glamourer Random Design", ref open, flags);
         try
         {
             if (window)
