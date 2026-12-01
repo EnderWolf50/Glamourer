@@ -25,16 +25,16 @@ public static class DesignPanelFlagExtensions
     public static ReadOnlySpan<byte> ToName(this DesignPanelFlag flag)
         => flag switch
         {
-            DesignPanelFlag.Customization          => "Customization"u8,
-            DesignPanelFlag.Equipment              => "Equipment"u8,
-            DesignPanelFlag.AdvancedCustomizations => "Advanced Customization"u8,
-            DesignPanelFlag.AdvancedDyes           => "Advanced Dyes"u8,
-            DesignPanelFlag.DesignDetails          => "Design Details"u8,
-            DesignPanelFlag.ApplicationRules       => "Application Rules"u8,
-            DesignPanelFlag.ModAssociations        => "Mod Associations"u8,
-            DesignPanelFlag.DesignLinks            => "Design Links"u8,
-            DesignPanelFlag.DebugData              => "Debug Data"u8,
-            DesignPanelFlag.AppearanceDetails      => "Appearance Details"u8,
+            DesignPanelFlag.Customization          => Loc.U8("Customization"),
+            DesignPanelFlag.Equipment              => Loc.U8("Equipment"),
+            DesignPanelFlag.AdvancedCustomizations => Loc.U8("Advanced Customization"),
+            DesignPanelFlag.AdvancedDyes           => Loc.U8("Advanced Dyes"),
+            DesignPanelFlag.DesignDetails          => Loc.U8("Design Details"),
+            DesignPanelFlag.ApplicationRules       => Loc.U8("Application Rules"),
+            DesignPanelFlag.ModAssociations        => Loc.U8("Mod Associations"),
+            DesignPanelFlag.DesignLinks            => Loc.U8("Design Links"),
+            DesignPanelFlag.DebugData              => Loc.U8("Debug Data"),
+            DesignPanelFlag.AppearanceDetails      => Loc.U8("Appearance Details"),
             _                                      => ""u8,
         };
 
@@ -47,14 +47,15 @@ public static class DesignPanelFlagExtensions
             };
 
         var expand = config.AutoExpandDesignPanel.HasFlag(flag);
-        return ImUtf8.CollapsingHeaderId(flag.ToName(), expand ? ImGuiTreeNodeFlags.DefaultOpen : ImGuiTreeNodeFlags.None);
+        var label  = string.Concat(System.Text.Encoding.UTF8.GetString(flag.ToName()), "###", flag.ToString());
+        return ImUtf8.CollapsingHeaderId(label, expand ? ImGuiTreeNodeFlags.DefaultOpen : ImGuiTreeNodeFlags.None);
     }
 
     public static void DrawTable(ReadOnlySpan<byte> label, DesignPanelFlag hidden, DesignPanelFlag expanded, Action<DesignPanelFlag> setterHide,
         Action<DesignPanelFlag> setterExpand)
     {
-        var       checkBoxWidth = Math.Max(ImGui.GetFrameHeight(), ImUtf8.CalcTextSize(Loc.T("Expand")).X);
-        var       textWidth     = ImUtf8.CalcTextSize(DesignPanelFlag.AdvancedCustomizations.ToName()).X;
+        var checkBoxWidth = Math.Max(ImGui.GetFrameHeight(), ImUtf8.CalcTextSize(Loc.T("Expand")).X);
+        var textWidth     = Enum.GetValues<DesignPanelFlag>().Max(p => ImUtf8.CalcTextSize(p.ToName()).X);
         var       tableSize     = 2 * (textWidth + 2 * checkBoxWidth) + 10 * ImGui.GetStyle().CellPadding.X + 2 * ImGui.GetStyle().WindowPadding.X + 2 * ImGui.GetStyle().FrameBorderSize;
         using var table         = ImUtf8.Table(label, 6, ImGuiTableFlags.RowBg | ImGuiTableFlags.SizingFixedFit | ImGuiTableFlags.Borders, new Vector2(tableSize, 6 * ImGui.GetFrameHeight()));
         if (!table)

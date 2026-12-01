@@ -183,8 +183,8 @@ public class ModAssociationsTab(PenumbraService penumbra, DesignFileSystemSelect
                 if (namesDifferent)
                     ImUtf8.Text(mod.DirectoryName);
 
-                ImUtf8.Text(newSettings.ForceInherit.ToString());
-                ImUtf8.Text(newSettings.Enabled.ToString());
+                ImUtf8.Text(newSettings.ForceInherit ? Loc.T("True") : Loc.T("False"));
+                ImUtf8.Text(newSettings.Enabled ? Loc.T("True") : Loc.T("False"));
                 ImUtf8.Text(newSettings.Priority.ToString());
                 ModCombo.DrawSettingsRight(newSettings);
             }

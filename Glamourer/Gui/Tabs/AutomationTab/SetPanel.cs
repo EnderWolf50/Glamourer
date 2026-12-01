@@ -463,7 +463,7 @@ public class SetPanel(
                 var value = design.Type.HasFlag(type);
                 if (ImUtf8.Checkbox($"##{(byte)type}", ref value))
                     newType = value ? newType | type : newType & ~type;
-                ImUtf8.HoverTooltip(description);
+                ImUtf8.HoverTooltip(Loc.T(description));
             }
 
             ImGui.SameLine();

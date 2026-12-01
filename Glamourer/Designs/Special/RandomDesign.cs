@@ -16,7 +16,7 @@ public class RandomDesign(RandomDesignGenerator rng) : IDesignStandIn
     public bool                            ResetOnRedraw { get; set; }         = false;
 
     public string ResolveName(bool _)
-        => ResolvedName;
+        => Loc.T(ResolvedName);
 
     public ref readonly DesignData GetDesignData(in DesignData baseRef)
     {

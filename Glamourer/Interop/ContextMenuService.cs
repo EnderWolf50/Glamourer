@@ -47,6 +47,7 @@ public class ContextMenuService : IDisposable
 
     private unsafe void OnMenuOpened(IMenuOpenedArgs args)
     {
+        _inventoryItem.Name = Loc.T("Try On");
         if (args.MenuType is ContextMenuType.Inventory)
         {
             var arg = (MenuTargetInventory)args.Target;

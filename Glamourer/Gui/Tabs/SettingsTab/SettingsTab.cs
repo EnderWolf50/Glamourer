@@ -36,7 +36,7 @@ public class SettingsTab(
     private readonly VirtualKey[] _validKeys = keys.GetValidVirtualKeys().Prepend(VirtualKey.NO_KEY).ToArray();
 
     public ReadOnlySpan<byte> Label
-        => "Settings"u8;
+        => Loc.U8("Settings###Settings");
 
     public void DrawContent()
     {
@@ -490,13 +490,13 @@ public class SettingsTab(
     private static ReadOnlySpan<byte> HeightDisplayTypeName(HeightDisplayType type)
         => type switch
         {
-            HeightDisplayType.None        => "Do Not Display"u8,
-            HeightDisplayType.Centimetre  => "Centimetres (000.0 cm)"u8,
-            HeightDisplayType.Metre       => "Metres (0.00 m)"u8,
-            HeightDisplayType.Wrong       => "Inches (00.0 in)"u8,
-            HeightDisplayType.WrongFoot   => "Feet (0'00'')"u8,
-            HeightDisplayType.Corgi       => "Corgis (0.0 Corgis)"u8,
-            HeightDisplayType.OlympicPool => "Olympic-size swimming Pools (0.000 Pools)"u8,
+            HeightDisplayType.None        => Loc.U8("Do Not Display"),
+            HeightDisplayType.Centimetre  => Loc.U8("Centimetres (000.0 cm)"),
+            HeightDisplayType.Metre       => Loc.U8("Metres (0.00 m)"),
+            HeightDisplayType.Wrong       => Loc.U8("Inches (00.0 in)"),
+            HeightDisplayType.WrongFoot   => Loc.U8("Feet (0'00'')"),
+            HeightDisplayType.Corgi       => Loc.U8("Corgis (0.0 Corgis)"),
+            HeightDisplayType.OlympicPool => Loc.U8("Olympic-size swimming Pools (0.000 Pools)"),
             _                             => ""u8,
         };
 }

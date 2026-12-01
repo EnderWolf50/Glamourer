@@ -244,8 +244,8 @@ public class NpcPanel
         ImUtf8.TableSetupColumn(Loc.T("Data"), ImGuiTableColumnFlags.WidthStretch);
 
         var selection = _selector.Selection;
-        CopyButton("NPC Name"u8, selection.Name);
-        CopyButton("NPC ID"u8,   selection.Id.Id.ToString());
+        CopyButton(Loc.U8("NPC Name"), selection.Name);
+        CopyButton(Loc.U8("NPC ID"),   selection.Id.Id.ToString());
         ImGuiUtil.DrawFrameColumn(Loc.T("NPC Type"));
         ImGui.TableNextColumn();
         var width = ImGui.GetContentRegionAvail().X;

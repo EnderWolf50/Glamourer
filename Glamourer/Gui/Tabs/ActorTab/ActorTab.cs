@@ -7,7 +7,7 @@ namespace Glamourer.Gui.Tabs.ActorTab;
 public class ActorTab(ActorSelector selector, ActorPanel panel) : ITab
 {
     public ReadOnlySpan<byte> Label
-        => "Actors"u8;
+        => Loc.U8("Actors###Actors");
 
     public void DrawContent()
     {

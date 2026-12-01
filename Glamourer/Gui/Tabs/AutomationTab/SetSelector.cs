@@ -139,7 +139,7 @@ public class SetSelector : IDisposable
         using var style = ImRaii.PushStyle(ImGuiStyleVar.ItemSpacing, Vector2.Zero)
             .Push(ImGuiStyleVar.FrameRounding, 0);
         ImGui.SetNextItemWidth(_width - ImGui.GetFrameHeight());
-        if (LowerString.InputWithHint("##filter", "Filter...", ref _filter, 64))
+        if (LowerString.InputWithHint("##filter", Loc.T("Filter..."), ref _filter, 64))
             _dirty = true;
         ImGui.SameLine();
         var f = _enabledFilter;

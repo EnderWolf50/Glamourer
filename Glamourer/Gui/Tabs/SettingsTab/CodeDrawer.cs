@@ -12,9 +12,8 @@ namespace Glamourer.Gui.Tabs.SettingsTab;
 
 public class CodeDrawer(Configuration config, CodeService codeService, FunModule funModule) : IUiService
 {
-    private static ReadOnlySpan<byte> Tooltip
-        => "Cheat Codes are not actually for cheating in the game, but for 'cheating' in Glamourer. "u8
-          + "They allow for some fun easter-egg modes that usually manipulate the appearance of all players you see (including yourself) in some way."u8;
+    private static string Tooltip
+        => Loc.T("Cheat Codes are not actually for cheating in the game, but for 'cheating' in Glamourer. They allow for some fun easter-egg modes that usually manipulate the appearance of all players you see (including yourself) in some way.");
 
     private static ReadOnlySpan<byte> DragDropLabel
         => "##CheatDrag"u8;
@@ -110,7 +109,7 @@ public class CodeDrawer(Configuration config, CodeService codeService, FunModule
             if (hovered)
             {
                 using var tt = ImUtf8.Tooltip();
-                ImUtf8.Text(data.Effect);
+                ImUtf8.Text(Loc.T(data.Effect));
             }
         }
 
@@ -162,7 +161,7 @@ public class CodeDrawer(Configuration config, CodeService codeService, FunModule
             ImGui.Dummy(Vector2.Zero);
             ImGui.Separator();
             ImGui.Dummy(Vector2.Zero);
-            ImUtf8.Text(data.Effect);
+            ImUtf8.Text(Loc.T(data.Effect));
             using var indent = ImRaii.PushIndent(2);
             using (ImUtf8.Group())
             {
@@ -178,7 +177,7 @@ public class CodeDrawer(Configuration config, CodeService codeService, FunModule
                 ImUtf8.Text($"{data.Punctuation}");
             }
 
-            ImUtf8.TextWrapped(data.Hint);
+            ImUtf8.TextWrapped(Loc.T(data.Hint));
         }
     }
 

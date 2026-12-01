@@ -44,7 +44,7 @@ public class ActorSelector(ActorObjectManager objects, ActorManager actors, Ephe
         using var style = ImRaii.PushStyle(ImGuiStyleVar.ItemSpacing, Vector2.Zero)
             .Push(ImGuiStyleVar.FrameRounding, 0);
         ImGui.SetNextItemWidth(_width);
-        LowerString.InputWithHint("##actorFilter", "Filter...", ref _actorFilter, 64);
+        LowerString.InputWithHint("##actorFilter", Loc.T("Filter..."), ref _actorFilter, 64);
         if (ImGui.IsItemHovered())
         {
             using var tt = ImUtf8.Tooltip();

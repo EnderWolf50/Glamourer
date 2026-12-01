@@ -82,11 +82,11 @@ b335899236	Glamourer/Api/StateApi.cs	352	log	-	[OnStateChanged] State Changed wi
 5cdbc51852	Glamourer/Api/StateApi.cs	352	review	-	nothing			
 0d10774521	Glamourer/Api/StateApi.cs	364	log	-	[OnStateUpdated] State Updated with Type {0}. [Affecting {1}.]			
 8eaf0a522b	Glamourer/Api/StateApi.cs	364	review	-	nothing			
-7d65e47481	Glamourer/Automation/ApplicationType.cs	25	review	-	Apply all customization changes that are enabled in this design and that are valid in a fixed design and for the given race and gender.	Apply All=全部應用#Addon:8273:0;customization=外貌#glossary;design=設計#glossary		
-784fd608d5	Glamourer/Automation/ApplicationType.cs	26	review	-	Apply all armor piece changes that are enabled in this design and that are valid in a fixed design.	Apply All=全部應用#Addon:8273:0;design=設計#glossary		
-3ba2d41bc3	Glamourer/Automation/ApplicationType.cs	27	review	-	Apply all accessory changes that are enabled in this design and that are valid in a fixed design.	Apply All=全部應用#Addon:8273:0;design=設計#glossary		
-c669e616ff	Glamourer/Automation/ApplicationType.cs	28	review	-	Apply all dye and crest changes that are enabled in this design.	Apply All=全部應用#Addon:8273:0;crest=徽章#glossary;design=設計#glossary		
-389252ea54	Glamourer/Automation/ApplicationType.cs	29	review	-	Apply all weapon changes that are enabled in this design and that are valid with the current weapon worn.	Apply All=全部應用#Addon:8273:0;design=設計#glossary		
+7d65e47481	Glamourer/Automation/ApplicationType.cs	25	translate	P1	Apply all customization changes that are enabled in this design and that are valid in a fixed design and for the given race and gender.	!Apply All=全部應用#Addon:8273:0;customization=外貌#glossary;design=設計#glossary	套用此設計中已啟用、且在固定設計與指定種族和性別下有效的所有外貌變更。	wrapped at use: Glamourer/Gui/Tabs/AutomationTab/SetPanel.cs:466
+784fd608d5	Glamourer/Automation/ApplicationType.cs	26	translate	P1	Apply all armor piece changes that are enabled in this design and that are valid in a fixed design.	!Apply All=全部應用#Addon:8273:0;design=設計#glossary	套用此設計中已啟用、且在固定設計下有效的所有防具變更。	wrapped at use: Glamourer/Gui/Tabs/AutomationTab/SetPanel.cs:466
+3ba2d41bc3	Glamourer/Automation/ApplicationType.cs	27	translate	P1	Apply all accessory changes that are enabled in this design and that are valid in a fixed design.	!Apply All=全部應用#Addon:8273:0;design=設計#glossary	套用此設計中已啟用、且在固定設計下有效的所有飾品變更。	wrapped at use: Glamourer/Gui/Tabs/AutomationTab/SetPanel.cs:466
+c669e616ff	Glamourer/Automation/ApplicationType.cs	28	translate	P1	Apply all dye and crest changes that are enabled in this design.	!Apply All=全部應用#Addon:8273:0;crest=徽章#glossary;design=設計#glossary	套用此設計中已啟用的所有染色與徽章變更。	wrapped at use: Glamourer/Gui/Tabs/AutomationTab/SetPanel.cs:466
+389252ea54	Glamourer/Automation/ApplicationType.cs	29	translate	P1	Apply all weapon changes that are enabled in this design and that are valid with the current weapon worn.	!Apply All=全部應用#Addon:8273:0;design=設計#glossary	套用此設計中已啟用、且與目前裝備的武器相容的所有武器變更。	wrapped at use: Glamourer/Gui/Tabs/AutomationTab/SetPanel.cs:466
 c58119279c	Glamourer/Automation/AutoDesign.cs	45	review	-	Design	design=設計#glossary		
 b7f5242dec	Glamourer/Automation/AutoDesign.cs	46	review	-	Type			
 61fb58a8e0	Glamourer/Automation/AutoDesign.cs	47	review	-	Conditions	Conditions=條件#Addon:6692:0;Conditions=招募條件#Addon:10932:0		
@@ -165,28 +165,29 @@ e7a31cd85b	Glamourer/Configuration.cs	72	review	-	PCP
 9385cc8f56	Glamourer/Configuration.cs	137	translate	P0	Error reading Configuration, reverting to default.\nYou may be able to restore your configuration using the rolling backups in the XIVLauncher/backups/Glamourer directory.		讀取設定時發生錯誤，已還原為預設值。\n你或許能使用 XIVLauncher/backups/Glamourer 目錄中的輪替備份來還原設定。	
 b440426d73	Glamourer/Configuration.cs	138	translate	P0	Error reading Configuration		讀取設定時發生錯誤	
 61c6b19ec3	Glamourer/Configuration.cs	147	log	-	Error parsing Configuration at {0}, using default or migrating:\n{1}			
-b784563b79	Glamourer/DesignPanelFlag.cs	28	review	-	Customization	customization=外貌#glossary		u8 literal returned as ReadOnlySpan<byte>; consumer takes bytes only, stays English
-d99b9425f5	Glamourer/DesignPanelFlag.cs	29	review	-	Equipment	Equipment=裝備#Addon:11333:0		u8 literal returned as ReadOnlySpan<byte>; consumer takes bytes only, stays English
-a3142ef884	Glamourer/DesignPanelFlag.cs	30	review	-	Advanced Customization	customization=外貌#glossary		u8 literal returned as ReadOnlySpan<byte>; consumer takes bytes only, stays English
-31c7040ddf	Glamourer/DesignPanelFlag.cs	31	review	-	Advanced Dyes	Dyes=染劑#Addon:4703:0		u8 literal returned as ReadOnlySpan<byte>; consumer takes bytes only, stays English
-634e281f9a	Glamourer/DesignPanelFlag.cs	32	review	-	Design Details	design=設計#glossary		u8 literal returned as ReadOnlySpan<byte>; consumer takes bytes only, stays English
-cfea8e39ed	Glamourer/DesignPanelFlag.cs	33	review	-	Application Rules	Application=入會申請#Addon:102654:0		u8 literal returned as ReadOnlySpan<byte>; consumer takes bytes only, stays English
-fe5be3c563	Glamourer/DesignPanelFlag.cs	34	review	-	Mod Associations	mod=模組#glossary		u8 literal returned as ReadOnlySpan<byte>; consumer takes bytes only, stays English
-47cd347941	Glamourer/DesignPanelFlag.cs	35	review	-	Design Links	design=設計#glossary		u8 literal returned as ReadOnlySpan<byte>; consumer takes bytes only, stays English
-11dc5dcc0f	Glamourer/DesignPanelFlag.cs	36	review	-	Debug Data			u8 literal returned as ReadOnlySpan<byte>; consumer takes bytes only, stays English
-88b2fc0e6a	Glamourer/DesignPanelFlag.cs	37	review	-	Appearance Details	Appearance=投影物品#Addon:3704:0;Appearance=外觀#Addon:4996:0;Appearance=道具名#Addon:5735:0		u8 literal returned as ReadOnlySpan<byte>; consumer takes bytes only, stays English
+b784563b79	Glamourer/DesignPanelFlag.cs	28	translate	P1	Customization	customization=外貌#glossary	外貌	
+d99b9425f5	Glamourer/DesignPanelFlag.cs	29	translate	P1	Equipment	Equipment=裝備#Addon:11333:0	裝備	
+a3142ef884	Glamourer/DesignPanelFlag.cs	30	translate	P1	Advanced Customization	customization=外貌#glossary	進階外貌	
+31c7040ddf	Glamourer/DesignPanelFlag.cs	31	translate	P1	Advanced Dyes	Dyes=染劑#Addon:4703:0	進階染劑	
+634e281f9a	Glamourer/DesignPanelFlag.cs	32	translate	P1	Design Details	design=設計#glossary	設計詳細資訊	
+cfea8e39ed	Glamourer/DesignPanelFlag.cs	33	translate	P1	Application Rules	!Application=入會申請#Addon:102654:0	套用規則	
+fe5be3c563	Glamourer/DesignPanelFlag.cs	34	translate	P1	Mod Associations	mod=模組#glossary	模組關聯	
+47cd347941	Glamourer/DesignPanelFlag.cs	35	translate	P1	Design Links	design=設計#glossary	設計連結	
+11dc5dcc0f	Glamourer/DesignPanelFlag.cs	36	translate	P1	Debug Data		除錯資料	
+88b2fc0e6a	Glamourer/DesignPanelFlag.cs	37	translate	P1	Appearance Details	Appearance=投影物品#Addon:3704:0;Appearance=外觀#Addon:4996:0;Appearance=道具名#Addon:5735:0	外觀詳細資訊	
 e3bdb7a54a	Glamourer/DesignPanelFlag.cs	38	preserve	-				
-5e88ff63e5	Glamourer/DesignPanelFlag.cs	56	translate	P1	Expand		展開	
-6fb94e4cef	Glamourer/DesignPanelFlag.cs	65	translate	P1	Panel		面板	
-88ec6559ea	Glamourer/DesignPanelFlag.cs	66	translate	P1	Show		顯示	
-c0af401b5a	Glamourer/DesignPanelFlag.cs	67	translate	P1	Expand		展開	
-834b374f93	Glamourer/DesignPanelFlag.cs	68	translate	P1	Panel		面板	
-a42e7cdad2	Glamourer/DesignPanelFlag.cs	69	translate	P1	Show		顯示	
-d22caf2332	Glamourer/DesignPanelFlag.cs	70	translate	P1	Expand		展開	
-a91a897444	Glamourer/DesignPanelFlag.cs	84	internal-id	-				
-e1475f7611	Glamourer/DesignPanelFlag.cs	87	translate	P1	Show this panel and associated functionality in all relevant tabs.\n\nToggling this off does NOT disable any functionality, just the display of it, so hide panels at your own risk.		在所有相關分頁中顯示此面板及其相關功能。\n\n關閉此項不會停用任何功能，只會隱藏其顯示，隱藏面板的風險請自行承擔。	
-230ff5968f	Glamourer/DesignPanelFlag.cs	91	internal-id	-				
-26a3fdb9e4	Glamourer/DesignPanelFlag.cs	93	translate	P1	Expand this panel by default in all relevant tabs.		在所有相關分頁中預設展開此面板。	
+c7e6647e3b	Glamourer/DesignPanelFlag.cs	50	internal-id	-	###			
+5e88ff63e5	Glamourer/DesignPanelFlag.cs	57	translate	P1	Expand		展開	
+6fb94e4cef	Glamourer/DesignPanelFlag.cs	66	translate	P1	Panel		面板	
+88ec6559ea	Glamourer/DesignPanelFlag.cs	67	translate	P1	Show		顯示	
+c0af401b5a	Glamourer/DesignPanelFlag.cs	68	translate	P1	Expand		展開	
+834b374f93	Glamourer/DesignPanelFlag.cs	69	translate	P1	Panel		面板	
+a42e7cdad2	Glamourer/DesignPanelFlag.cs	70	translate	P1	Show		顯示	
+d22caf2332	Glamourer/DesignPanelFlag.cs	71	translate	P1	Expand		展開	
+a91a897444	Glamourer/DesignPanelFlag.cs	85	internal-id	-				
+e1475f7611	Glamourer/DesignPanelFlag.cs	88	translate	P1	Show this panel and associated functionality in all relevant tabs.\n\nToggling this off does NOT disable any functionality, just the display of it, so hide panels at your own risk.		在所有相關分頁中顯示此面板及其相關功能。\n\n關閉此項不會停用任何功能，只會隱藏其顯示，隱藏面板的風險請自行承擔。	
+230ff5968f	Glamourer/DesignPanelFlag.cs	92	internal-id	-				
+26a3fdb9e4	Glamourer/DesignPanelFlag.cs	94	translate	P1	Expand this panel by default in all relevant tabs.		在所有相關分頁中預設展開此面板。	
 3b98f2b4f6	Glamourer/Designs/Design.cs	105	preserve	-	FileVersion			
 7c32f8414e	Glamourer/Designs/Design.cs	106	review	-	Identifier			
 d6f47a3738	Glamourer/Designs/Design.cs	107	preserve	-	CreationDate			
@@ -432,14 +433,14 @@ c0932b56ba	Glamourer/Designs/DesignEditor.cs	270	log	-	Updated advanced dye valu
 1a7c6efbe2	Glamourer/Designs/DesignEditor.cs	284	log	-	Added new advanced dye value for {0}.			
 7b3812b0cd	Glamourer/Designs/DesignEditor.cs	299	log	-	Changed application of advanced dye for {0} to {1}.			
 c0c8e90467	Glamourer/Designs/DesignFileSystem.cs	34	log	-	Reloaded design filesystem.			
-0736998c65	Glamourer/Designs/DesignFileSystem.cs	45	review	-	Creation Date (Older First)	Creation Date=創建時間#Addon:11815:0		
-894d474b49	Glamourer/Designs/DesignFileSystem.cs	48	review	-	In each folder, sort all subfolders lexicographically, then sort all leaves using their creation date.	folder=資料夾#glossary;Creation Date=創建時間#Addon:11815:0		
-8cd47efe81	Glamourer/Designs/DesignFileSystem.cs	57	review	-	Update Date (Older First)			
-2df7ea3338	Glamourer/Designs/DesignFileSystem.cs	60	review	-	In each folder, sort all subfolders lexicographically, then sort all leaves using their last update date.	folder=資料夾#glossary		
-89fb0860f2	Glamourer/Designs/DesignFileSystem.cs	69	review	-	Creation Date (Newer First)	Creation Date=創建時間#Addon:11815:0		
-bdd3ac4df8	Glamourer/Designs/DesignFileSystem.cs	72	review	-	In each folder, sort all subfolders lexicographically, then sort all leaves using their inverse creation date.	folder=資料夾#glossary;Creation Date=創建時間#Addon:11815:0		
-4755067457	Glamourer/Designs/DesignFileSystem.cs	81	review	-	Update Date (Newer First)			
-d51506140a	Glamourer/Designs/DesignFileSystem.cs	84	review	-	In each folder, sort all subfolders lexicographically, then sort all leaves using their inverse last update date.	folder=資料夾#glossary		
+0736998c65	Glamourer/Designs/DesignFileSystem.cs	45	translate	P1	Creation Date (Older First)	Creation Date=創建時間#Addon:11815:0	創建時間（舊的優先）	
+894d474b49	Glamourer/Designs/DesignFileSystem.cs	48	translate	P1	In each folder, sort all subfolders lexicographically, then sort all leaves using their creation date.	folder=資料夾#glossary;Creation Date=創建時間#Addon:11815:0	在每個資料夾中，先依字典順序排列所有子資料夾，再依創建時間排列所有項目。	
+8cd47efe81	Glamourer/Designs/DesignFileSystem.cs	57	translate	P1	Update Date (Older First)		更新時間（舊的優先）	
+2df7ea3338	Glamourer/Designs/DesignFileSystem.cs	60	translate	P1	In each folder, sort all subfolders lexicographically, then sort all leaves using their last update date.	folder=資料夾#glossary	在每個資料夾中，先依字典順序排列所有子資料夾，再依最後更新時間排列所有項目。	
+89fb0860f2	Glamourer/Designs/DesignFileSystem.cs	69	translate	P1	Creation Date (Newer First)	Creation Date=創建時間#Addon:11815:0	創建時間（新的優先）	
+bdd3ac4df8	Glamourer/Designs/DesignFileSystem.cs	72	translate	P1	In each folder, sort all subfolders lexicographically, then sort all leaves using their inverse creation date.	folder=資料夾#glossary;Creation Date=創建時間#Addon:11815:0	在每個資料夾中，先依字典順序排列所有子資料夾，再依反序創建時間排列所有項目。	
+4755067457	Glamourer/Designs/DesignFileSystem.cs	81	translate	P1	Update Date (Newer First)		更新時間（新的優先）	
+d51506140a	Glamourer/Designs/DesignFileSystem.cs	84	translate	P1	In each folder, sort all subfolders lexicographically, then sort all leaves using their inverse last update date.	folder=資料夾#glossary	在每個資料夾中，先依字典順序排列所有子資料夾，再依反序最後更新時間排列所有項目。	
 a14c5dc543	Glamourer/Designs/DesignFileSystem.cs	109	translate	P0	Could not move design to {0} because the folder could not be created.	folder=資料夾#glossary;design=設計#glossary	無法將設計移動到 {0}，因為無法建立資料夾。	
 08faad3e2a	Glamourer/Designs/DesignFileSystem.cs	143	parser	-	^{0}( \\(\\d+\\))?$			
 19ad72831d	Glamourer/Designs/DesignFileSystem.cs	166	review	-	Data			
@@ -527,9 +528,9 @@ f93d844c76	Glamourer/Designs/MetaIndex.cs	66	translate	P1	Ears Visible	Ears=耳�
 8f364d3688	Glamourer/Designs/MetaIndex.cs	76	translate	P1	Force the character to be wet or not.		強制角色呈現或不呈現濕衣效果。	
 41bfa63aa9	Glamourer/Designs/MetaIndex.cs	77	translate	P1	Hide or show the characters ears through the head gear. (Viera only)	Viera=維艾拉族#Race:8:0	隱藏或顯示角色從頭部裝備露出的耳朵。（僅限維艾拉族）	
 95e91dcbfe	Glamourer/Designs/Special/QuickSelectedDesign.cs	13	preserve	-	//QuickSelection			
-d125247e95	Glamourer/Designs/Special/QuickSelectedDesign.cs	14	review	-	Quick Design Bar Selection	design=設計#glossary		
+d125247e95	Glamourer/Designs/Special/QuickSelectedDesign.cs	14	translate	P1	Quick Design Bar Selection	!design=設計#glossary	Quick Design Bar 選擇	wrapped at use: Glamourer/Designs/Special/QuickSelectedDesign.cs:20
 4acf51ca76	Glamourer/Designs/Special/RandomDesign.cs	11	preserve	-	//Random			
-7e3fb6221b	Glamourer/Designs/Special/RandomDesign.cs	12	review	-	Random			
+7e3fb6221b	Glamourer/Designs/Special/RandomDesign.cs	12	translate	P1	Random		隨機	wrapped at use: Glamourer/Designs/Special/RandomDesign.cs:19
 70621cc535	Glamourer/Designs/Special/RandomDesign.cs	66	review	-	Restrictions			
 b1b94f8d2a	Glamourer/Designs/Special/RandomDesign.cs	67	preserve	-	ResetOnRedraw			
 5880a7dcd5	Glamourer/Designs/Special/RandomDesign.cs	72	review	-	Restrictions			
@@ -1320,7 +1321,7 @@ fb2f1522f3	Glamourer/Gui/MainWindow.cs	70	preserve	-	GlamourerMainWindow
 52804599b9	Glamourer/Gui/MainWindow.cs	143	translate	P0	You are currently not attached to Penumbra, seemingly by manually detaching from it.\n\nPenumbra's last API Version was {0}.{1}.\n\nPenumbra is required for Glamourer to work properly.		你目前未連接 Penumbra，似乎是手動中斷了連接。\n\nPenumbra 上次的 API 版本為 {0}.{1}。\n\nGlamourer 需要 Penumbra 才能正常運作。	
 1fa1ed7036	Glamourer/Gui/MainWindow.cs	146	translate	P0	Attaching to Penumbra failed.\n\nPenumbra's API Version was {0}.{1}, but Glamourer requires a version of {2}.{3}, where the major version has to match exactly, and the minor version has to be greater or equal.\nYou may need to update Penumbra or enable Testing Builds for it for this version of Glamourer.\n\nPenumbra is required for Glamourer to work properly.		連接 Penumbra 失敗。\n\nPenumbra 的 API 版本為 {0}.{1}，但 Glamourer 需要 {2}.{3} 版本，主版本必須完全相同，次版本必須大於或等於該值。\n若要使用此版本的 Glamourer，你可能需要更新 Penumbra 或啟用 Penumbra 的測試版本。\n\nGlamourer 需要 Penumbra 才能正常運作。	
 405b27b874	Glamourer/Gui/MainWindow.cs	150	internal-id	-	##tabs			
-6484a60c78	Glamourer/Gui/MainWindow.cs	196	review	-	Copy Support Info to Clipboard	Support=服務#Addon:1133:0		
+6484a60c78	Glamourer/Gui/MainWindow.cs	196	translate	P1	Copy Support Info to Clipboard	!Support=服務#Addon:1133:0	複製支援資訊至剪貼簿	
 60b31d2a5c	Glamourer/Gui/MainWindow.cs	213	translate	P1	Show Changelogs		顯示更新紀錄	
 1d48ab8a86	Glamourer/Gui/MainWindow.cs	227	translate	P0	Copied Support Info to Clipboard.	!Support=服務#Addon:1133:0	已將支援資訊複製到剪貼簿。	
 d854925fbd	Glamourer/Gui/MainWindow.cs	239	translate	P0	Glamourer (Incognito Mode)	incognito=匿名#glossary	Glamourer（匿名模式）	
@@ -1497,7 +1498,7 @@ c72d0d2d71	Glamourer/Gui/Tabs/ActorTab/ActorPanel.cs	507	translate	P0	Could not 
 c28b5d94dd	Glamourer/Gui/Tabs/ActorTab/ActorPanel.cs	535	translate	P1	Undo the last change.		復原上次的變更。	
 a4675cf68f	Glamourer/Gui/Tabs/ActorTab/ActorPanel.cs	553	translate	P1	The current state of this actor is locked by external tools.		此角色目前的狀態已被外部工具鎖定。	
 f8fb516de3	Glamourer/Gui/Tabs/ActorTab/ActorSelector.cs	47	internal-id	-	##actorFilter			
-fefbe16a38	Glamourer/Gui/Tabs/ActorTab/ActorSelector.cs	47	preserve	-	Filter...			
+fefbe16a38	Glamourer/Gui/Tabs/ActorTab/ActorSelector.cs	47	translate	P1	Filter...		篩選...	
 19cb9c2ec9	Glamourer/Gui/Tabs/ActorTab/ActorSelector.cs	51	translate	P1	Filter for names containing the input.		篩選名稱包含輸入內容的項目。	
 b1efe19d8b	Glamourer/Gui/Tabs/ActorTab/ActorSelector.cs	53	translate	P1	Special filters are:		特殊篩選條件：	
 19bbee70fd	Glamourer/Gui/Tabs/ActorTab/ActorSelector.cs	55	preserve	-	<p>			
@@ -1524,8 +1525,8 @@ eb4ad11144	Glamourer/Gui/Tabs/ActorTab/ActorSelector.cs	107	parser	-	<w>
 ae7d2dda34	Glamourer/Gui/Tabs/ActorTab/ActorSelector.cs	129	translate	P1	Select the current target {0} in the list.		在清單中選擇目前的目標 {0}。	
 a0d7b2e9c7	Glamourer/Gui/Tabs/ActorTab/ActorSelector.cs	130	translate	P1	The target {0} is not in the list.		目標 {0} 不在清單中。	
 ecab4a1221	Glamourer/Gui/Tabs/ActorTab/ActorSelector.cs	130	translate	P1	No target selected.		未選擇目標。	
-e02c70c39a	Glamourer/Gui/Tabs/ActorTab/ActorTab.cs	10	review	-	Actors			
-8b78413993	Glamourer/Gui/Tabs/AutomationTab/AutomationTab.cs	10	review	-	Automation	automation=自動化#glossary		u8 literal returned as ReadOnlySpan<byte>; consumer takes bytes only, stays English
+e02c70c39a	Glamourer/Gui/Tabs/ActorTab/ActorTab.cs	10	translate	P0	Actors		角色	
+8b78413993	Glamourer/Gui/Tabs/AutomationTab/AutomationTab.cs	10	translate	P0	Automation	automation=自動化#glossary	自動化	
 356a22bb01	Glamourer/Gui/Tabs/AutomationTab/HumanNpcCombo.cs	29	preserve	-	{0} ({1})			
 5833265754	Glamourer/Gui/Tabs/AutomationTab/HumanNpcCombo.cs	38	translate	P1	Human Non-Player-Characters...	!Player=玩家#Addon:973:0;!Characters=角色#Addon:9874:0	人形 NPC...	
 a1f02e09de	Glamourer/Gui/Tabs/AutomationTab/IdentifierDrawer.cs	30	internal-id	-	##npcs			
@@ -1649,7 +1650,7 @@ ba154e26f6	Glamourer/Gui/Tabs/AutomationTab/SetPanel.cs	517	internal-id	-	##JobG
 a1cff70f57	Glamourer/Gui/Tabs/AutomationTab/SetSelector.cs	60	translate	P1	No Selection		未選擇	
 971e53bfce	Glamourer/Gui/Tabs/AutomationTab/SetSelector.cs	60	translate	P1	Auto Design Set #{0}	!Design=肖像設計#Addon:14684:0;!Design=樣式編輯#Addon:15018:0	自動設計組 #{0}	
 1f5d0947dc	Glamourer/Gui/Tabs/AutomationTab/SetSelector.cs	142	internal-id	-	##filter			
-9091b489da	Glamourer/Gui/Tabs/AutomationTab/SetSelector.cs	142	preserve	-	Filter...			
+9091b489da	Glamourer/Gui/Tabs/AutomationTab/SetSelector.cs	142	translate	P1	Filter...		篩選...	
 882ac5a51d	Glamourer/Gui/Tabs/AutomationTab/SetSelector.cs	147	internal-id	-				
 d3c36a48e1	Glamourer/Gui/Tabs/AutomationTab/SetSelector.cs	163	translate	P1	Filter to show only enabled or disabled sets.		篩選以只顯示已啟用或已停用的設計組。	
 b19d2f5ff3	Glamourer/Gui/Tabs/AutomationTab/SetSelector.cs	171	internal-id	-				
@@ -2328,7 +2329,7 @@ e132434034	Glamourer/Gui/Tabs/DesignTab/DesignPanel.cs	698	translate	P0	Could no
 f630cc3715	Glamourer/Gui/Tabs/DesignTab/DesignPanel.cs	733	translate	P0	Could not apply player state to {0}.		無法將玩家狀態套用到 {0}。	
 3d19cb882a	Glamourer/Gui/Tabs/DesignTab/DesignPanel.cs	734	translate	P0	Could not apply player state to design {0}	design=設計#glossary	無法將玩家狀態套用到設計 {0}	
 54f95d1238	Glamourer/Gui/Tabs/DesignTab/DesignPanel.cs	742	translate	P1	Undo the last change.		復原上次的變更。	
-868f008e85	Glamourer/Gui/Tabs/DesignTab/DesignTab.cs	15	review	-	Designs			
+868f008e85	Glamourer/Gui/Tabs/DesignTab/DesignTab.cs	15	translate	P0	Designs		設計	
 407753f849	Glamourer/Gui/Tabs/DesignTab/DesignTab.cs	23	translate	P0	Imported Anamnesis .chara file {0} as new design {1}	design=設計#glossary	已將 Anamnesis .chara 檔案 {0} 匯入為新設計 {1}	
 3221554d7c	Glamourer/Gui/Tabs/DesignTab/ModAssociationsTab.cs	30	translate	P1	This tab can store information about specific mods associated with this design.\n\n	design=設計#glossary	此分頁可儲存與此設計相關之特定模組的資訊。\n\n	
 502b1fd3ef	Glamourer/Gui/Tabs/DesignTab/ModAssociationsTab.cs	31	translate	P1	It does NOT change any mod settings automatically, though there is functionality to apply desired mod settings manually.\n	mod=模組#glossary	它不會自動變更任何模組設定，但有功能可手動套用想要的模組設定。\n	
@@ -2366,6 +2367,10 @@ f6adb09f94	Glamourer/Gui/Tabs/DesignTab/ModAssociationsTab.cs	147	translate	P1	D
 42ec25b47a	Glamourer/Gui/Tabs/DesignTab/ModAssociationsTab.cs	174	translate	P1	Force Inherit		強制繼承	
 bec0cc5f78	Glamourer/Gui/Tabs/DesignTab/ModAssociationsTab.cs	175	translate	P1	Enabled		已啟用	
 1c2920dcf4	Glamourer/Gui/Tabs/DesignTab/ModAssociationsTab.cs	176	translate	P1	Priority		優先度	
+b8c3fac7b2	Glamourer/Gui/Tabs/DesignTab/ModAssociationsTab.cs	186	translate	P1	True		是	
+df779e90a8	Glamourer/Gui/Tabs/DesignTab/ModAssociationsTab.cs	186	translate	P1	False		否	
+63db0c890d	Glamourer/Gui/Tabs/DesignTab/ModAssociationsTab.cs	187	translate	P1	True		是	
+10ccfd16b6	Glamourer/Gui/Tabs/DesignTab/ModAssociationsTab.cs	187	translate	P1	False		否	
 65792bd91d	Glamourer/Gui/Tabs/DesignTab/ModAssociationsTab.cs	195	preserve	-	{0}			
 84dc21c763	Glamourer/Gui/Tabs/DesignTab/ModAssociationsTab.cs	198	translate	P1	Mod Directory:    {0}\n\nClick to open mod page in Penumbra.	mod=模組#glossary	模組目錄：    {0}\n\n點擊以在 Penumbra 中開啟模組頁面。	
 5711a61bcf	Glamourer/Gui/Tabs/DesignTab/ModAssociationsTab.cs	203	internal-id	-	##Remove			
@@ -2503,11 +2508,15 @@ c2726daafa	Glamourer/Gui/Tabs/DesignTab/RenameField.cs	20	translate	P1	Both (Foc
 decfe61fb0	Glamourer/Gui/Tabs/DesignTab/RenameField.cs	21	translate	P1	Show both rename fields in the context menu for designs, but put the keyboard cursor on the search path field.		在設計的右鍵選單中顯示兩個重新命名欄位，但將鍵盤游標放在搜尋路徑欄位。	
 87a50665b6	Glamourer/Gui/Tabs/DesignTab/RenameField.cs	22	translate	P1	Both (Focus Design Name)	!Focus=主要活動#Addon:102637:0;!Design=肖像設計#Addon:14684:0;!Design=樣式編輯#Addon:15018:0	兩者（聚焦設計名稱）	
 cc05af91e7	Glamourer/Gui/Tabs/DesignTab/RenameField.cs	23	translate	P1	Show both rename fields in the context menu for designs, but put the keyboard cursor on the design name field	design=設計#glossary	在設計的右鍵選單中顯示兩個重新命名欄位，但將鍵盤游標放在設計名稱欄位	
-d5624b9e40	Glamourer/Gui/Tabs/HeaderDrawer.cs	57	review	-	Toggle incognito mode off.	incognito=匿名#glossary		
-20aa78373b	Glamourer/Gui/Tabs/HeaderDrawer.cs	58	review	-	Toggle incognito mode on.	incognito=匿名#glossary		
-91f6b40795	Glamourer/Gui/Tabs/HeaderDrawer.cs	59	review	-	Toggle incognito mode off.\n\nHold {0} while clicking to toggle.	incognito=匿名#glossary;Hold=按住#Addon:7793:0;Hold=保留#Addon:8136:0		
-4ea78f9ec9	Glamourer/Gui/Tabs/HeaderDrawer.cs	60	review	-	Toggle incognito mode on.\n\nHold {0} while clicking to toggle.	incognito=匿名#glossary;Hold=按住#Addon:7793:0;Hold=保留#Addon:8136:0		
-61eca2e260	Glamourer/Gui/Tabs/MessageTab.cs	14	review	-	Messages	Messages=訊息#Addon:2581:0		
+d5624b9e40	Glamourer/Gui/Tabs/HeaderDrawer.cs	57	translate	P1	Toggle incognito mode off.	incognito=匿名#glossary	關閉匿名模式。	
+20aa78373b	Glamourer/Gui/Tabs/HeaderDrawer.cs	58	translate	P1	Toggle incognito mode on.	incognito=匿名#glossary	開啟匿名模式。	
+91f6b40795	Glamourer/Gui/Tabs/HeaderDrawer.cs	59	translate	P1	Toggle incognito mode off.\n\nHold {0} while clicking to toggle.	incognito=匿名#glossary;Hold=按住#Addon:7793:0;Hold=保留#Addon:8136:0	"關閉匿名模式。
+
+按住 {0} 並點擊以切換。"	
+4ea78f9ec9	Glamourer/Gui/Tabs/HeaderDrawer.cs	60	translate	P1	Toggle incognito mode on.\n\nHold {0} while clicking to toggle.	incognito=匿名#glossary;Hold=按住#Addon:7793:0;Hold=保留#Addon:8136:0	"開啟匿名模式。
+
+按住 {0} 並點擊以切換。"	
+61eca2e260	Glamourer/Gui/Tabs/MessageTab.cs	14	translate	P0	Messages	Messages=訊息#Addon:2581:0	訊息	
 9c506ab72f	Glamourer/Gui/Tabs/NpcTab/LocalNpcAppearanceData.cs	15	preserve	-				
 b003ce9ea4	Glamourer/Gui/Tabs/NpcTab/LocalNpcAppearanceData.cs	60	parser	-				
 6d732868da	Glamourer/Gui/Tabs/NpcTab/LocalNpcAppearanceData.cs	103	review	-	Version			
@@ -2516,9 +2525,9 @@ b95f5a3c52	Glamourer/Gui/Tabs/NpcTab/LocalNpcAppearanceData.cs	121	review	-	Vers
 3ff184cfa7	Glamourer/Gui/Tabs/NpcTab/LocalNpcAppearanceData.cs	125	review	-	Data			
 d8d6ea5ed0	Glamourer/Gui/Tabs/NpcTab/LocalNpcAppearanceData.cs	130	log	-	Invalid version {version}.			
 ad2a9a1f2d	Glamourer/Gui/Tabs/NpcTab/LocalNpcAppearanceData.cs	135	log	-	Could not read local NPC appearance data:\n{0}			
-ce06f98f56	Glamourer/Gui/Tabs/NpcTab/NpcFilter.cs	10	review	-	Filter NPC appearances for those where their names contain the given substring.\n	NPC=NPC#glossary		
-6b6f7fd845	Glamourer/Gui/Tabs/NpcTab/NpcFilter.cs	11	review	-	Enter i:[number] to filter for NPCs of certain IDs.\n	NPCs=NPC#glossary		
-845099fc68	Glamourer/Gui/Tabs/NpcTab/NpcFilter.cs	12	review	-	Enter c:[string] to filter for NPC appearances set to specific colors.	NPC=NPC#glossary		
+084779b5f0	Glamourer/Gui/Tabs/NpcTab/NpcFilter.cs	10	translate	P1	Filter NPC appearances for those where their names contain the given substring.\nEnter i:[number] to filter for NPCs of certain IDs.\nEnter c:[string] to filter for NPC appearances set to specific colors.	NPC=NPC#glossary;NPCs=NPC#glossary	"篩選名稱包含指定字串的 NPC 外觀。
+輸入 i:[數字] 可篩選特定編號的 NPC。
+輸入 c:[字串] 可篩選設定為特定顏色的 NPC 外觀。"	
 80c8a74d7f	Glamourer/Gui/Tabs/NpcTab/NpcPanel.cs	81	translate	P1	No Selection		未選擇	
 c18040d7ef	Glamourer/Gui/Tabs/NpcTab/NpcPanel.cs	90	translate	P1	Remove this NPC appearance from your favorites.	NPC=NPC#glossary	將此 NPC 外觀從常用中移除。	
 20bca7b70a	Glamourer/Gui/Tabs/NpcTab/NpcPanel.cs	91	translate	P1	Add this NPC Appearance to your favorites.	NPC=NPC#glossary;Appearance=投影物品#Addon:3704:0;Appearance=外觀#Addon:4996:0;Appearance=道具名#Addon:5735:0;Appearance=外觀#Addon:4996:0	將此 NPC 外觀加入常用。	
@@ -2536,8 +2545,8 @@ d8802a1008	Glamourer/Gui/Tabs/NpcTab/NpcPanel.cs	218	translate	P1	Apply the curr
 1561281fb2	Glamourer/Gui/Tabs/NpcTab/NpcPanel.cs	243	translate	P1	Type		類型	
 313135a171	Glamourer/Gui/Tabs/NpcTab/NpcPanel.cs	243	preserve	-	Last Update Datem			width measurement only
 5d9e9cce76	Glamourer/Gui/Tabs/NpcTab/NpcPanel.cs	244	translate	P1	Data		資料	
-3a4e4b39f5	Glamourer/Gui/Tabs/NpcTab/NpcPanel.cs	247	review	-	NPC Name	NPC=NPC#glossary		u8 literal returned as ReadOnlySpan<byte>; consumer takes bytes only, stays English
-2e5b7227b5	Glamourer/Gui/Tabs/NpcTab/NpcPanel.cs	248	review	-	NPC ID	NPC=NPC#glossary;ID=編號#Addon:1897:0		u8 literal returned as ReadOnlySpan<byte>; consumer takes bytes only, stays English
+3a4e4b39f5	Glamourer/Gui/Tabs/NpcTab/NpcPanel.cs	247	translate	P1	NPC Name	NPC=NPC#glossary	NPC 名稱	
+2e5b7227b5	Glamourer/Gui/Tabs/NpcTab/NpcPanel.cs	248	translate	P1	NPC ID	NPC=NPC#glossary;ID=編號#Addon:1897:0	NPC 編號	
 a528b5a26b	Glamourer/Gui/Tabs/NpcTab/NpcPanel.cs	249	translate	P1	NPC Type	NPC=NPC#glossary	NPC 類型	
 41b670864f	Glamourer/Gui/Tabs/NpcTab/NpcPanel.cs	252	translate	P1	Battle NPC	Battle=戰鬥#Addon:663:0;NPC=NPC#glossary	戰鬥 NPC	
 96fd72ca0d	Glamourer/Gui/Tabs/NpcTab/NpcPanel.cs	252	translate	P1	Event NPC	Event=劇情#Addon:665:0;NPC=NPC#glossary	劇情 NPC	
@@ -2555,27 +2564,26 @@ ca48dc7641	Glamourer/Gui/Tabs/NpcTab/NpcPanel.cs	255	translate	P1	Color		顏色
 7cb6b8d098	Glamourer/Gui/Tabs/NpcTab/NpcPanel.cs	334	translate	P1	Save this NPCs appearance as a design.\nHold Control to disable applying of customizations for the saved design.\nHold Shift to disable applying of gear for the saved design.	NPCs=NPC#glossary;Hold=按住#Addon:7793:0;Hold=保留#Addon:8136:0;!Control=加工精度#Addon:275:0;design=設計#glossary	將此 NPC 的外觀儲存為設計。\n按住 Ctrl 以停用所儲存設計的外貌套用。\n按住 Shift 以停用所儲存設計的裝備套用。	
 576e5a5add	Glamourer/Gui/Tabs/NpcTab/NpcPanel.cs	344	internal-id	-	Save as Design			
 817d203f04	Glamourer/Gui/Tabs/NpcTab/NpcSelector.cs	77	internal-id	-				
-6eba05d3fb	Glamourer/Gui/Tabs/NpcTab/NpcTab.cs	10	review	-	NPCs	NPCs=NPC#glossary		
-5257022fad	Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs	16	review	-	Cheat Codes are not actually for cheating in the game, but for 'cheating' in Glamourer. 			u8 literal returned as ReadOnlySpan<byte>; consumer takes bytes only, stays English
-a0d18e887a	Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs	17	review	-	They allow for some fun easter-egg modes that usually manipulate the appearance of all players you see (including yourself) in some way.			u8 literal returned as ReadOnlySpan<byte>; consumer takes bytes only, stays English
-013f8781d3	Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs	20	internal-id	-	##CheatDrag			
-5b16748d9f	Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs	29	translate	P1	Cheat Codes		密技碼	glossary: cheat code=密技碼
-fad828c059	Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs	46	internal-id	-				
-62f4f9f833	Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs	46	translate	P1	Enter Cheat Code...		輸入密技碼...	
-ceaaba85ad	Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs	60	translate	P1	Who am I?!?		我是誰？！？	
-f10b3f5756	Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs	63	translate	P1	Copy your characters actual current appearance including cheat codes or holiday events to the clipboard as a design.	design=設計#glossary	將你角色實際的目前外觀，包括密技碼或節日活動，以設計形式複製到剪貼簿。	
-a3656063b4	Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs	67	translate	P1	Who is that!?!		那是誰！？！	
-e942e8ae83	Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs	70	translate	P1	Copy your targets actual current appearance including cheat codes or holiday events to the clipboard as a design.	design=設計#glossary	將你目標實際的目前外觀，包括密技碼或節日活動，以設計形式複製到剪貼簿。	
-dff85ad9dd	Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs	88	translate	P1	Delete this cheat code.{0}		刪除此密技碼。{0}	
-07650c375d	Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs	88	translate	P1	\nHold {0} while clicking to delete.	Hold=按住#Addon:7793:0;Hold=保留#Addon:8136:0	\n點擊時按住 {0} 以刪除。	
-51e36a6bf1	Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs	98	preserve	-	\u0000			
-6634e3fbc6	Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs	128	translate	P1	Dragging {0}...		正在拖曳 {0}...	
-ce06e3c75b	Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs	147	translate	P1	Hide Hints	!Hints=顯示提示#Addon:12278:0	隱藏提示	
-4ca60f0c39	Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs	147	translate	P1	Show Hints	Hints=顯示提示#Addon:12278:0	顯示提示	
-193b4c8ee4	Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs	169	translate	P1	Capitalized letters: 		大寫字母：	
-0d780c9691	Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs	170	translate	P1	Punctuation: 		標點符號：	
-eef66d0318	Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs	177	preserve	-	{0}			
-2bec0be51a	Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs	178	preserve	-	{0}			
+6eba05d3fb	Glamourer/Gui/Tabs/NpcTab/NpcTab.cs	10	translate	P0	NPCs	NPCs=NPC#glossary	NPC	
+e5e769b742	Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs	16	translate	P1	Cheat Codes are not actually for cheating in the game, but for 'cheating' in Glamourer. They allow for some fun easter-egg modes that usually manipulate the appearance of all players you see (including yourself) in some way.		作弊碼實際上並不是用來在遊戲中作弊的，而是用來在 Glamourer 中「作弊」。它們會啟用一些有趣的彩蛋模式，通常會以某種方式改變你看到的所有玩家（包含你自己）的外觀。	
+013f8781d3	Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs	19	internal-id	-	##CheatDrag			
+5b16748d9f	Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs	28	translate	P1	Cheat Codes		密技碼	glossary: cheat code=密技碼
+fad828c059	Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs	45	internal-id	-				
+62f4f9f833	Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs	45	translate	P1	Enter Cheat Code...		輸入密技碼...	
+ceaaba85ad	Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs	59	translate	P1	Who am I?!?		我是誰？！？	
+f10b3f5756	Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs	62	translate	P1	Copy your characters actual current appearance including cheat codes or holiday events to the clipboard as a design.	design=設計#glossary	將你角色實際的目前外觀，包括密技碼或節日活動，以設計形式複製到剪貼簿。	
+a3656063b4	Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs	66	translate	P1	Who is that!?!		那是誰！？！	
+e942e8ae83	Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs	69	translate	P1	Copy your targets actual current appearance including cheat codes or holiday events to the clipboard as a design.	design=設計#glossary	將你目標實際的目前外觀，包括密技碼或節日活動，以設計形式複製到剪貼簿。	
+dff85ad9dd	Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs	87	translate	P1	Delete this cheat code.{0}		刪除此密技碼。{0}	
+07650c375d	Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs	87	translate	P1	\nHold {0} while clicking to delete.	Hold=按住#Addon:7793:0;Hold=保留#Addon:8136:0	\n點擊時按住 {0} 以刪除。	
+51e36a6bf1	Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs	97	preserve	-	\u0000			
+6634e3fbc6	Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs	127	translate	P1	Dragging {0}...		正在拖曳 {0}...	
+ce06e3c75b	Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs	146	translate	P1	Hide Hints	!Hints=顯示提示#Addon:12278:0	隱藏提示	
+4ca60f0c39	Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs	146	translate	P1	Show Hints	Hints=顯示提示#Addon:12278:0	顯示提示	
+193b4c8ee4	Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs	168	translate	P1	Capitalized letters: 		大寫字母：	
+0d780c9691	Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs	169	translate	P1	Punctuation: 		標點符號：	
+eef66d0318	Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs	176	preserve	-	{0}			
+2bec0be51a	Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs	177	preserve	-	{0}			
 5fd1d64493	Glamourer/Gui/Tabs/SettingsTab/CollectionCombo.cs	31	preserve	-	({0})			
 ee6fc07bdf	Glamourer/Gui/Tabs/SettingsTab/CollectionOverrideDrawer.cs	28	translate	P1	Collection Overrides	!Collection=重要物品#Addon:12790:0	合集覆寫	
 faa9f06d82	Glamourer/Gui/Tabs/SettingsTab/CollectionOverrideDrawer.cs	30	translate	P1	Here you can set up overrides for Penumbra collections that should have their settings changed when automatically applying mod settings from a design.\n	mod=模組#glossary;design=設計#glossary	你可以在此為 Penumbra 合集設定覆寫，在自動套用設計中的模組設定時改為變更這些合集的設定。\n	
@@ -2604,7 +2612,7 @@ ae4c11e9a7	Glamourer/Gui/Tabs/SettingsTab/CollectionOverrideDrawer.cs	143	intern
 442bdadf7d	Glamourer/Gui/Tabs/SettingsTab/CollectionOverrideDrawer.cs	158	translate	P1	The identifier string {0} does not result in a valid identifier{1}		識別碼字串 {0} 無法產生有效的識別碼{1}	
 992a12f128	Glamourer/Gui/Tabs/SettingsTab/CollectionOverrideDrawer.cs	158	preserve	-	.			
 09c912e56a	Glamourer/Gui/Tabs/SettingsTab/CollectionOverrideDrawer.cs	158	preserve	-	:\n\n{0}			
-36a1977ff2	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	39	review	-	Settings			u8 literal returned as ReadOnlySpan<byte>; consumer takes bytes only, stays English
+36a1977ff2	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	39	translate	P0	Settings		設定	
 c966e35b44	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	43	internal-id	-	MainWindowChild			
 b828171830	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	47	translate	P1	Enable Auto Designs		啟用自動設計	
 d8ac2bf455	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	48	translate	P1	Enable the application of designs associated to characters in the Automation tab to be applied automatically.	automation=自動化#glossary	啟用後，自動化分頁中與角色關聯的設計會自動套用。	
@@ -2728,13 +2736,13 @@ aabdac0570	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	459	translate	P1	Select
 64355e03f6	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	469	internal-id	-				
 5c2602403c	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	483	translate	P1	Select how to display the height of characters in real-world units, if at all.	!World=全 World#Addon:1292:0;!World=world#Addon:1570:0;!World=全世界#Addon:1571:0;!World=界內招募#Addon:10891:0;!World=World內招募#Addon:10917:0;!World=World#Addon:13634:0;!World=World名#Addon:15833:0	選擇是否以及如何以現實世界的單位顯示角色身高。	
 96e6b30318	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	486	translate	P1	Character Height Display Type	Character=角色#Addon:230:0;Character=靠近角色#Addon:4045:0;Character=人物#Addon:14685:0	角色身高顯示類型	
-ab275be328	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	493	review	-	Do Not Display			u8 literal returned as ReadOnlySpan<byte>; consumer takes bytes only, stays English
-28d553890e	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	494	review	-	Centimetres (000.0 cm)			u8 literal returned as ReadOnlySpan<byte>; consumer takes bytes only, stays English
-af6f4320ee	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	495	review	-	Metres (0.00 m)			u8 literal returned as ReadOnlySpan<byte>; consumer takes bytes only, stays English
-af07c91fc7	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	496	review	-	Inches (00.0 in)			u8 literal returned as ReadOnlySpan<byte>; consumer takes bytes only, stays English
-90cad327ec	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	497	review	-	Feet (0'00'')	Feet=腳部#Addon:745:0;Feet=・腳部#Addon:11987:0		u8 literal returned as ReadOnlySpan<byte>; consumer takes bytes only, stays English
-a904c20c06	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	498	review	-	Corgis (0.0 Corgis)			u8 literal returned as ReadOnlySpan<byte>; consumer takes bytes only, stays English
-a0205894fa	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	499	review	-	Olympic-size swimming Pools (0.000 Pools)			u8 literal returned as ReadOnlySpan<byte>; consumer takes bytes only, stays English
+ab275be328	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	493	translate	P1	Do Not Display		不顯示	
+28d553890e	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	494	translate	P1	Centimetres (000.0 cm)		公分 (000.0 cm)	
+af6f4320ee	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	495	translate	P1	Metres (0.00 m)		公尺 (0.00 m)	
+af07c91fc7	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	496	translate	P1	Inches (00.0 in)		英吋 (00.0 in)	
+90cad327ec	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	497	translate	P1	Feet (0'00'')	!Feet=腳部#Addon:745:0;!Feet=・腳部#Addon:11987:0	英尺 (0'00'')	
+a904c20c06	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	498	translate	P1	Corgis (0.0 Corgis)		柯基 (0.0 Corgis)	
+a0205894fa	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	499	translate	P1	Olympic-size swimming Pools (0.000 Pools)		奧運標準泳池 (0.000 Pools)	
 32aef92c88	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	500	preserve	-				
 a6fd59a42a	Glamourer/Gui/Tabs/UnlocksTab/UnlockOverview.cs	41	internal-id	-	Selector			
 aa03490c37	Glamourer/Gui/Tabs/UnlocksTab/UnlockOverview.cs	59	translate	P1	Bonus Items	Bonus=額外#Addon:1031:0;Bonus=成功率#Addon:1461:0;Bonus=成長#Addon:3266:0;Bonus=額外獎勵#Addon:3920:0;Bonus=附加酬勞#Addon:5444:0;Bonus=報酬增加#Addon:5726:0;Bonus=獎勵效果#Addon:9298:0;Bonus=加分項#Addon:12496:0;Bonus=獎勵分#Addon:13915:0;Items=道具訊息#Addon:1926:0;Items=其他#Addon:1966:0;Items=物品#Addon:3650:0;Items=特殊道具#Addon:10409:0;Items=物品#Addon:3650:0	額外物品	
@@ -2775,7 +2783,7 @@ e9711c9c0a	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	28	preserve	-	ItemUnlock
 5fe547b188	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	35	translate	P1	Item Id...	Item=道具#Addon:355:0;Item=裝備#Addon:856:0;Item=道具名#Addon:2163:0;Item=物品#Addon:2167:0;Item=物品名#Addon:3403:0;Item=所需道具#Addon:4376:0;Item=籌備委託品#Addon:4576:0;Item=接受道具#Addon:4930:0;Item=搜尋範圍#Addon:12206:0	道具 ID...	
 4cdfbe4e54	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	36	translate	P1	Model Data...	model=模型#glossary	模型資料...	
 a07c6e412f	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	37	translate	P1	Jobs	Job=特職#Addon:804:0	特職	
-c6283579f3	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	38	preserve	-	Level...			
+c6283579f3	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	38	translate	P1	Level...		等級...	
 8792fd6f62	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	39	translate	P1	Dye	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0	染色	
 57d00fdbe1	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	40	translate	P1	Crest	crest=徽章#glossary	徽章	
 3436a86386	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	41	translate	P1	Trade	Trade=申請交易#Addon:53:0;Trade=交易#Addon:95:0;Trade=提出條件#Addon:203:0;Trade=交換#Addon:3411:0;Trade=遞交道具#Addon:8890:0;Trade=交換貨幣#Addon:11423:0	交易	
@@ -2800,7 +2808,7 @@ c4dc5dc427	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	496	translate	P1	Unknown
 94aa45fd40	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	574	translate	P1	Whether the item is tradable.		此物品是否可交易。	
 cea1dd3709	Glamourer/Gui/Tabs/UnlocksTab/UnlockTable.cs	583	translate	P1	Whether a crest can be applied to the item..	Add Crest=裝飾徽章#Addon:3452:0;crest=徽章#glossary	此物品是否可裝飾徽章。	
 a129863016	Glamourer/Gui/Tabs/UnlocksTab/UnlocksTab.cs	17	translate	P1	Unlocked Equipment	Equipment=裝備#Addon:11333:0	已解鎖的裝備	
-4edda29a21	Glamourer/Gui/Tabs/UnlocksTab/UnlocksTab.cs	43	review	-	Unlocks			u8 literal returned as ReadOnlySpan<byte>; consumer takes bytes only, stays English
+4edda29a21	Glamourer/Gui/Tabs/UnlocksTab/UnlocksTab.cs	43	translate	P0	Unlocks		解鎖	
 8d782b268c	Glamourer/Gui/Tabs/UnlocksTab/UnlocksTab.cs	70	translate	P1	Overview Mode	Overview=概要#Addon:15942:0	概要模式	
 7f81b841b1	Glamourer/Gui/Tabs/UnlocksTab/UnlocksTab.cs	70	translate	P1	Show tinted icons of sets of unlocks.		以著色圖示顯示各組解鎖項目。	
 3a91d1038d	Glamourer/Gui/Tabs/UnlocksTab/UnlocksTab.cs	74	translate	P1	Detailed Mode		詳細模式	
@@ -2934,11 +2942,12 @@ f21abcfe78	Glamourer/Interop/CharaFile/CmaFile.cs	40	parser	-
 6f50c6d985	Glamourer/Interop/CharaFile/CmaFile.cs	103	review	-	Item2			
 80f53dba33	Glamourer/Interop/CharaFile/CmaFile.cs	104	review	-	Item3			
 f47bd66075	Glamourer/Interop/CharaFile/CmaFile.cs	105	review	-	Item4			
-6e639656a7	Glamourer/Interop/ContextMenuService.cs	41	review	-	Try On	Try On=試穿#Addon:2426:0		
-8016e332d1	Glamourer/Interop/ContextMenuService.cs	64	parser	-	ItemSearch			
-91ca6f6f61	Glamourer/Interop/ContextMenuService.cs	71	parser	-	ChatLog			
-82b514ebef	Glamourer/Interop/ContextMenuService.cs	86	parser	-	RecipeNote			
-c5be282b5a	Glamourer/Interop/ContextMenuService.cs	101	parser	-	InclusionShop			
+6e639656a7	Glamourer/Interop/ContextMenuService.cs	41	preserve	-	Try On	Try On=試穿#Addon:2426:0		initial placeholder overwritten in OnMenuOpened
+8ac439fbaa	Glamourer/Interop/ContextMenuService.cs	50	translate	P0	Try On	Try On=試穿#Addon:2426:0	試穿	
+8016e332d1	Glamourer/Interop/ContextMenuService.cs	65	parser	-	ItemSearch			
+91ca6f6f61	Glamourer/Interop/ContextMenuService.cs	72	parser	-	ChatLog			
+82b514ebef	Glamourer/Interop/ContextMenuService.cs	87	parser	-	RecipeNote			
+c5be282b5a	Glamourer/Interop/ContextMenuService.cs	102	parser	-	InclusionShop			
 97d3a9ad8d	Glamourer/Interop/CrestService.cs	84	log	-	Called CrestChange on {0:X} with {1:X} and prior flags {2}.			
 9b8264c0d0	Glamourer/Interop/CrestService.cs	105	log	-	Called inlined CrestChange via CrestChangeCaller on {0:X} with {1:X} and prior flags {2}.			
 894fe4f4b3	Glamourer/Interop/CrestService.cs	162	log	-	[Human.SetFreeCompanyCrestVisibleOnSlot] Called with 0x{0:X} for slot {1} with {2} (original: {3}, in update: {4}).			
@@ -3048,8 +3057,8 @@ faf023585a	Glamourer/Interop/PalettePlus/PaletteImport.cs	135	preserve	-	W
 132cced2f5	Glamourer/Interop/Penumbra/ModSettingApplier.cs	43	log	-	[Mod Applier] Error applying mod settings: {0}			
 da39781961	Glamourer/Interop/Penumbra/ModSettingApplier.cs	46	log	-	[Mod Applier] Set mod settings for {0} in {1}{2}.			
 7b872c317f	Glamourer/Interop/Penumbra/ModSettingApplier.cs	46	log	-	 (overridden by settings)			
-5b58c536fb	Glamourer/Interop/Penumbra/ModSettingApplier.cs	56	review	-	{0} uses no mods.			
-be5f7019f4	Glamourer/Interop/Penumbra/ModSettingApplier.cs	66	review	-	Error applying mod settings: {0}	mod=模組#glossary		
+5b58c536fb	Glamourer/Interop/Penumbra/ModSettingApplier.cs	56	translate	P0	{0} uses no mods.		{0} 未使用任何模組。	
+be5f7019f4	Glamourer/Interop/Penumbra/ModSettingApplier.cs	66	translate	P0	Error applying mod settings: {0}	mod=模組#glossary	套用模組設定時發生錯誤：{0}	
 74cb08d67f	Glamourer/Interop/Penumbra/PenumbraAutoRedraw.cs	95	log	-	Automatically applied mod settings of type {0} to {1}.			
 6fef64cc6f	Glamourer/Interop/Penumbra/PenumbraAutoRedraw.cs	116	log	-	Automatically applied mod settings of type {0} to {1} (Local Player).			
 add851c019	Glamourer/Interop/Penumbra/PenumbraService.cs	42	review	-	Glamourer (Automation)	automation=自動化#glossary		
@@ -3058,20 +3067,20 @@ a76f34d068	Glamourer/Interop/Penumbra/PenumbraService.cs	171	log	-	Error fetchin
 7f71950077	Glamourer/Interop/Penumbra/PenumbraService.cs	275	log	-	Error fetching mods from Penumbra:\n{0}			
 271997040e	Glamourer/Interop/Penumbra/PenumbraService.cs	286	translate	P0	Could not open the mod {0}, no fitting mod was found in your Penumbra install.	mod=模組#glossary	無法開啟模組 {0}，在你的 Penumbra 中找不到相符的模組。	
 289fe4231c	Glamourer/Interop/Penumbra/PenumbraService.cs	291	review	-	<Unavailable>			
-d2c81a9aef	Glamourer/Interop/Penumbra/PenumbraService.cs	301	review	-	Penumbra is not available.			
+d2c81a9aef	Glamourer/Interop/Penumbra/PenumbraService.cs	301	translate	P0	Penumbra is not available.		Penumbra 無法使用。	
 c1a7ab8a95	Glamourer/Interop/Penumbra/PenumbraService.cs	362	log	-	Skipped applying mod settings for [{0}] through automation because manual settings from Glamourer existed.			
-ee087f3489	Glamourer/Interop/Penumbra/PenumbraService.cs	380	review	-	No actor with index {0} could be identified.			
-610f4fbb4f	Glamourer/Interop/Penumbra/PenumbraService.cs	383	review	-	The mod {0} [{1}] could not be found.	mod=模組#glossary		
-456b982dbc	Glamourer/Interop/Penumbra/PenumbraService.cs	386	review	-	The collection {0} could not be found.			
-da685265ed	Glamourer/Interop/Penumbra/PenumbraService.cs	389	review	-	The collection {0} can not have settings.			
-71f5620ee9	Glamourer/Interop/Penumbra/PenumbraService.cs	392	review	-	The mod {0} [{1}] already has temporary settings with a different key in {2}.	mod=模組#glossary		
-32258844ae	Glamourer/Interop/Penumbra/PenumbraService.cs	396	review	-	The provided settings for {0} [{1}] did not correspond to its actual options.			
-3283014fd3	Glamourer/Interop/Penumbra/PenumbraService.cs	409	review	-	The mod {0} [{1}] could not be found.	mod=模組#glossary		
-bee062e4b0	Glamourer/Interop/Penumbra/PenumbraService.cs	412	review	-	The collection {0} could not be found.			
+ee087f3489	Glamourer/Interop/Penumbra/PenumbraService.cs	380	translate	P0	No actor with index {0} could be identified.		無法識別索引為 {0} 的角色。	
+610f4fbb4f	Glamourer/Interop/Penumbra/PenumbraService.cs	383	translate	P0	The mod {0} [{1}] could not be found.	mod=模組#glossary	找不到模組 {0} [{1}]。	
+456b982dbc	Glamourer/Interop/Penumbra/PenumbraService.cs	386	translate	P0	The collection {0} could not be found.		找不到合集 {0}。	
+da685265ed	Glamourer/Interop/Penumbra/PenumbraService.cs	389	translate	P0	The collection {0} can not have settings.		合集 {0} 無法擁有設定。	
+71f5620ee9	Glamourer/Interop/Penumbra/PenumbraService.cs	392	translate	P0	The mod {0} [{1}] already has temporary settings with a different key in {2}.	mod=模組#glossary	模組 {0} [{1}] 在 {2} 中已有不同金鑰的暫時設定。	
+32258844ae	Glamourer/Interop/Penumbra/PenumbraService.cs	396	translate	P0	The provided settings for {0} [{1}] did not correspond to its actual options.		為 {0} [{1}] 提供的設定與其實際選項不相符。	
+3283014fd3	Glamourer/Interop/Penumbra/PenumbraService.cs	409	translate	P0	The mod {0} [{1}] could not be found.	mod=模組#glossary	找不到模組 {0} [{1}]。	
+bee062e4b0	Glamourer/Interop/Penumbra/PenumbraService.cs	412	translate	P0	The collection {0} could not be found.		找不到合集 {0}。	
 1b4802bd4d	Glamourer/Interop/Penumbra/PenumbraService.cs	420	review	-	Setting Priority should not be able to fail.			
-1f543172b2	Glamourer/Interop/Penumbra/PenumbraService.cs	429	review	-	Could not find the option group {0} in mod {1}.	option group=選項群組#glossary;mod=模組#glossary		
-294b13164d	Glamourer/Interop/Penumbra/PenumbraService.cs	431	review	-	Could not find all desired options in the option group {0} in mod {1}.	option group=選項群組#glossary;mod=模組#glossary		
-6cc17f2c94	Glamourer/Interop/Penumbra/PenumbraService.cs	437	review	-	Could not apply options in the option group {0} in mod {1} for unknown reason {2}.	option group=選項群組#glossary;mod=模組#glossary		
+1f543172b2	Glamourer/Interop/Penumbra/PenumbraService.cs	429	translate	P0	Could not find the option group {0} in mod {1}.	option group=選項群組#glossary;mod=模組#glossary	在模組 {1} 中找不到選項群組 {0}。	
+294b13164d	Glamourer/Interop/Penumbra/PenumbraService.cs	431	translate	P0	Could not find all desired options in the option group {0} in mod {1}.	option group=選項群組#glossary;mod=模組#glossary	在模組 {1} 的選項群組 {0} 中找不到所有所需的選項。	
+6cc17f2c94	Glamourer/Interop/Penumbra/PenumbraService.cs	437	translate	P0	Could not apply options in the option group {0} in mod {1} for unknown reason {2}.	option group=選項群組#glossary;mod=模組#glossary	因未知原因 {2}，無法套用模組 {1} 的選項群組 {0} 中的選項。	
 33a26cda06	Glamourer/Interop/Penumbra/PenumbraService.cs	496	log	-	Failure redrawing object:\n{0}			
 f08bf604df	Glamourer/Interop/Penumbra/PenumbraService.cs	528	log	-	Invalid Version {0}.{1:D4}, required major Version {2} with feature greater or equal to {3}.			
 78b89a2977	Glamourer/Interop/Penumbra/PenumbraService.cs	571	log	-	Glamourer attached to Penumbra.			
@@ -3093,68 +3102,68 @@ e353b15e79	Glamourer/Interop/VisorService.cs	45	log	-	[SetVisorState] Invoked ma
 9e8b85776e	Glamourer/Interop/VisorService.cs	68	log	-	[SetVisorState] Invoked from game on 0x{0:X} switching to {1} (original {2} from {3} with {4}).			
 0b98094c65	Glamourer/Interop/WeaponService.cs	78	log	-	Weapon reloaded for 0x{0:X} ({1}) with attributes {2} {3:X14}, {4}, {5}, {6}, {7}, {8}			
 f9930f6abe	Glamourer/Services/CodeService.cs	229	preserve	-	,.			
-3451608b43	Glamourer/Services/CodeService.cs	229	review	-	A punchline uttered by Rorschach.			
-69acb199ac	Glamourer/Services/CodeService.cs	229	review	-	Randomizes dyes for every player.			
+3451608b43	Glamourer/Services/CodeService.cs	229	translate	P1	A punchline uttered by Rorschach.		羅夏說過的一句笑話結尾。	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs:181
+69acb199ac	Glamourer/Services/CodeService.cs	229	translate	P1	Randomizes dyes for every player.		隨機變更每位玩家的染色。	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs:113
 b92117817d	Glamourer/Services/CodeService.cs	230	preserve	-	.			
-027125946a	Glamourer/Services/CodeService.cs	230	review	-	A truth about clothes that only a child will speak.			
-c2254aa564	Glamourer/Services/CodeService.cs	230	review	-	Randomizes clothing for every player.			
+027125946a	Glamourer/Services/CodeService.cs	230	translate	P1	A truth about clothes that only a child will speak.		只有孩子才會說出的關於衣服的真相。	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs:181
+c2254aa564	Glamourer/Services/CodeService.cs	230	translate	P1	Randomizes clothing for every player.		隨機變更每位玩家的服裝。	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs:113
 2767848786	Glamourer/Services/CodeService.cs	231	preserve	-	'!'!			
-a492408ba1	Glamourer/Services/CodeService.cs	231	review	-	Something an unwilling prophet tries to convince his followers of.			
-da4e84e30c	Glamourer/Services/CodeService.cs	231	review	-	Randomizes customizations for every player.			
+a492408ba1	Glamourer/Services/CodeService.cs	231	translate	P1	Something an unwilling prophet tries to convince his followers of.		一位不情願的先知試圖說服追隨者的話。	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs:181
+da4e84e30c	Glamourer/Services/CodeService.cs	231	translate	P1	Randomizes customizations for every player.		隨機變更每位玩家的外貌。	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs:113
 31c4a9165a	Glamourer/Services/CodeService.cs	232	preserve	-	!			
-3851d5086e	Glamourer/Services/CodeService.cs	232	review	-	A centuries old metaphor about humility and the progress of science.			
-dc004307e4	Glamourer/Services/CodeService.cs	232	review	-	Sets the player character to minimum height and all other players to maximum height.	Other Players=其他玩家#Addon:7979:0		
+3851d5086e	Glamourer/Services/CodeService.cs	232	translate	P1	A centuries old metaphor about humility and the progress of science.		一個關於謙遜與科學進步的古老比喻。	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs:181
+dc004307e4	Glamourer/Services/CodeService.cs	232	translate	P1	Sets the player character to minimum height and all other players to maximum height.	Other Players=其他玩家#Addon:7979:0	將玩家角色設為最矮身高，並將所有其他玩家設為最高身高。	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs:113
 103fbb82f3	Glamourer/Services/CodeService.cs	233	preserve	-	!			
-cf03927efe	Glamourer/Services/CodeService.cs	233	review	-	A Swift renaming of one of the most famous literary openings of all time.			
-695205cf06	Glamourer/Services/CodeService.cs	233	review	-	Sets the player character to maximum height and all other players to minimum height.	Other Players=其他玩家#Addon:7979:0		
+cf03927efe	Glamourer/Services/CodeService.cs	233	translate	P1	A Swift renaming of one of the most famous literary openings of all time.		對史上最著名文學開頭之一的斯威夫特式改名。	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs:181
+695205cf06	Glamourer/Services/CodeService.cs	233	translate	P1	Sets the player character to maximum height and all other players to minimum height.	Other Players=其他玩家#Addon:7979:0	將玩家角色設為最高身高，並將所有其他玩家設為最矮身高。	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs:113
 f82c7a57fd	Glamourer/Services/CodeService.cs	234	preserve	-	','.			
-302db8e71e	Glamourer/Services/CodeService.cs	234	review	-	An alkaline quote attributed to Marilyn Monroe.			
-64b36d8772	Glamourer/Services/CodeService.cs	234	review	-	Turns all players to Hyur.	Hyur=人族#Race:1:0		
+302db8e71e	Glamourer/Services/CodeService.cs	234	translate	P1	An alkaline quote attributed to Marilyn Monroe.		一句歸於瑪麗蓮夢露的鹼性名言。	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs:181
+64b36d8772	Glamourer/Services/CodeService.cs	234	translate	P1	Turns all players to Hyur.	Hyur=人族#Race:1:0	將所有玩家變為人族。	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs:113
 5ebd03377b	Glamourer/Services/CodeService.cs	235	preserve	-	.			
-38a68c3fa2	Glamourer/Services/CodeService.cs	235	review	-	A line from a Futurama song about the far future.			
-9a68552e9e	Glamourer/Services/CodeService.cs	235	review	-	Turns all players to Elezen.	Elezen=精靈族#Race:2:0		
+38a68c3fa2	Glamourer/Services/CodeService.cs	235	translate	P1	A line from a Futurama song about the far future.		出自《飛出個未來》一首關於遙遠未來的歌曲歌詞。	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs:181
+9a68552e9e	Glamourer/Services/CodeService.cs	235	translate	P1	Turns all players to Elezen.	Elezen=精靈族#Race:2:0	將所有玩家變為精靈族。	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs:113
 2c6bd05096	Glamourer/Services/CodeService.cs	236	preserve	-	,!			
-2a99552f8b	Glamourer/Services/CodeService.cs	236	review	-	The name of a discontinued plugin.	plugin=插件#glossary		
-48840bae5d	Glamourer/Services/CodeService.cs	236	review	-	Turns all players to Lalafell.	Lalafell=拉拉菲爾族#Race:3:0		
+2a99552f8b	Glamourer/Services/CodeService.cs	236	translate	P1	The name of a discontinued plugin.	plugin=插件#glossary	一個已停止維護的插件名稱。	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs:181
+48840bae5d	Glamourer/Services/CodeService.cs	236	translate	P1	Turns all players to Lalafell.	Lalafell=拉拉菲爾族#Race:3:0	將所有玩家變為拉拉菲爾族。	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs:113
 9ae132eadc	Glamourer/Services/CodeService.cs	237	preserve	-	.			
-c86b1a26a2	Glamourer/Services/CodeService.cs	237	review	-	A Sandman story.			
-c53da458f4	Glamourer/Services/CodeService.cs	237	review	-	Turns all players to Miqo'te.	Miqo'te=貓魅族#Race:4:0		
+c86b1a26a2	Glamourer/Services/CodeService.cs	237	translate	P1	A Sandman story.		一個《睡魔》故事。	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs:181
+c53da458f4	Glamourer/Services/CodeService.cs	237	translate	P1	Turns all players to Miqo'te.	Miqo'te=貓魅族#Race:4:0	將所有玩家變為貓魅族。	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs:113
 1260d22e6f	Glamourer/Services/CodeService.cs	238	preserve	-	!			
-4970e970ea	Glamourer/Services/CodeService.cs	238	review	-	A line from a Steven Universe song about his desires.			
-affe15a809	Glamourer/Services/CodeService.cs	238	review	-	Turns all players to Roegadyn.	Roegadyn=魯加族#Race:5:0		
+4970e970ea	Glamourer/Services/CodeService.cs	238	translate	P1	A line from a Steven Universe song about his desires.		出自《神臍小捲毛》一首關於他願望的歌曲歌詞。	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs:181
+affe15a809	Glamourer/Services/CodeService.cs	238	translate	P1	Turns all players to Roegadyn.	Roegadyn=魯加族#Race:5:0	將所有玩家變為魯加族。	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs:113
 2a83edb24a	Glamourer/Services/CodeService.cs	239	preserve	-	',.			
-80d15eb36e	Glamourer/Services/CodeService.cs	239	review	-	Something a plumber hates to hear, made to something a scaly hates to hear and initial Au Ra designs.	Au Ra=敖龍族#Race:6:0		
-c1ce5dcd45	Glamourer/Services/CodeService.cs	239	review	-	Turns all players to Au Ra.	Au Ra=敖龍族#Race:6:0		
+80d15eb36e	Glamourer/Services/CodeService.cs	239	translate	P1	Something a plumber hates to hear, made to something a scaly hates to hear and initial Au Ra designs.	Au Ra=敖龍族#Race:6:0	水管工最討厭聽到的話，改編成鱗片愛好者討厭聽到的話以及早期敖龍族設計。	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs:181
+c1ce5dcd45	Glamourer/Services/CodeService.cs	239	translate	P1	Turns all players to Au Ra.	Au Ra=敖龍族#Race:6:0	將所有玩家變為敖龍族。	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs:113
 dfb9ac252c	Glamourer/Services/CodeService.cs	240	preserve	-	',...			
-1798ab806d	Glamourer/Services/CodeService.cs	240	review	-	A meme about the attractiveness of anthropomorphic animals.			
-4a3598f866	Glamourer/Services/CodeService.cs	240	review	-	Turns all players to Hrothgar.	Hrothgar=硌獅族#Race:7:0		
+1798ab806d	Glamourer/Services/CodeService.cs	240	translate	P1	A meme about the attractiveness of anthropomorphic animals.		一個關於擬人化動物吸引力的迷因。	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs:181
+4a3598f866	Glamourer/Services/CodeService.cs	240	translate	P1	Turns all players to Hrothgar.	Hrothgar=硌獅族#Race:7:0	將所有玩家變為硌獅族。	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs:113
 be21bb56bd	Glamourer/Services/CodeService.cs	241	preserve	-	!'!			
-ee506fc899	Glamourer/Services/CodeService.cs	241	review	-	A panicked exclamation about bunny arithmetics.			
-778b6133ce	Glamourer/Services/CodeService.cs	241	review	-	Turns all players to Viera.	Viera=維艾拉族#Race:8:0		
+ee506fc899	Glamourer/Services/CodeService.cs	241	translate	P1	A panicked exclamation about bunny arithmetics.		關於兔子算術的驚慌呼喊。	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs:181
+778b6133ce	Glamourer/Services/CodeService.cs	241	translate	P1	Turns all players to Viera.	Viera=維艾拉族#Race:8:0	將所有玩家變為維艾拉族。	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs:113
 310a635577	Glamourer/Services/CodeService.cs	242	preserve	-				
-1cc3ab1901	Glamourer/Services/CodeService.cs	242	review	-	The title of a famous LGBTQ-related french play and movie.			
-01e8f82d5f	Glamourer/Services/CodeService.cs	242	review	-	Inverts the gender of every player.			
+1cc3ab1901	Glamourer/Services/CodeService.cs	242	translate	P1	The title of a famous LGBTQ-related french play and movie.		一部著名的 LGBTQ 相關法國舞台劇與電影的片名。	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs:181
+01e8f82d5f	Glamourer/Services/CodeService.cs	242	translate	P1	Inverts the gender of every player.		反轉每位玩家的性別。	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs:113
 84214eb0a8	Glamourer/Services/CodeService.cs	243	preserve	-	-.			
-35c21cfa1c	Glamourer/Services/CodeService.cs	243	review	-	A pre-internet meme about disappointing rewards for an adventure, adapted to this specific cheat code.			
-64e50049ef	Glamourer/Services/CodeService.cs	243	review	-	Highlights all items in the Unlocks tab as if they were unlocked.			
+35c21cfa1c	Glamourer/Services/CodeService.cs	243	translate	P1	A pre-internet meme about disappointing rewards for an adventure, adapted to this specific cheat code.		一個網路時代前關於冒險獎勵令人失望的迷因，改編用於此作弊碼。	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs:181
+64e50049ef	Glamourer/Services/CodeService.cs	243	translate	P1	Highlights all items in the Unlocks tab as if they were unlocked.		將解鎖分頁中的所有道具標示為如同已解鎖。	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs:113
 39703415b8	Glamourer/Services/CodeService.cs	244	preserve	-	,.			
-56393352ac	Glamourer/Services/CodeService.cs	244	review	-	A quote about being more important than other people.			
-0c51e9e1c8	Glamourer/Services/CodeService.cs	244	review	-	Sets every player except the player character themselves to job-appropriate gear.			
+56393352ac	Glamourer/Services/CodeService.cs	244	translate	P1	A quote about being more important than other people.		一句關於比別人更重要的名言。	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs:181
+0c51e9e1c8	Glamourer/Services/CodeService.cs	244	translate	P1	Sets every player except the player character themselves to job-appropriate gear.		將除玩家角色自身外的每位玩家設為符合其職業的裝備。	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs:113
 2cdd705200	Glamourer/Services/CodeService.cs	245	preserve	-	!			
-e65c42516a	Glamourer/Services/CodeService.cs	245	review	-	Appropriate lyrics that can also be found in Glamourer's changelogs.			
-0f0ec90e9d	Glamourer/Services/CodeService.cs	245	review	-	Sets every player to the elephant costume in varying shades of pink.			
+e65c42516a	Glamourer/Services/CodeService.cs	245	translate	P1	Appropriate lyrics that can also be found in Glamourer's changelogs.		在 Glamourer 的更新記錄中也能找到的應景歌詞。	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs:181
+0f0ec90e9d	Glamourer/Services/CodeService.cs	245	translate	P1	Sets every player to the elephant costume in varying shades of pink.		將每位玩家設為各種粉紅色調的大象布偶裝。	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs:113
 d3a229e1d7	Glamourer/Services/CodeService.cs	246	preserve	-	.			
-dc98b7174a	Glamourer/Services/CodeService.cs	246	review	-	A famous Shakespearean line.			
-3617c4a544	Glamourer/Services/CodeService.cs	246	review	-	Sets every player with a mentor symbol enabled to the clown's hat.	clown's hat=小丑帽#Item:35863:0		
+dc98b7174a	Glamourer/Services/CodeService.cs	246	translate	P1	A famous Shakespearean line.		一句著名的莎士比亞台詞。	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs:181
+3617c4a544	Glamourer/Services/CodeService.cs	246	translate	P1	Sets every player with a mentor symbol enabled to the clown's hat.	clown's hat=小丑帽#Item:35863:0	將每位開啟導師標記的玩家設為小丑帽。	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs:113
 4c0152c42e	Glamourer/Services/CodeService.cs	247	preserve	-	,			
-c9437d934d	Glamourer/Services/CodeService.cs	247	review	-	The farewell of the second smartest species on Earth.	Earth=土#Addon:247:0		
-c9168fe382	Glamourer/Services/CodeService.cs	247	review	-	Sets every player to a Namazu hat with different costume bodies.			
+c9437d934d	Glamourer/Services/CodeService.cs	247	translate	P1	The farewell of the second smartest species on Earth.	!Earth=土#Addon:247:0	地球上第二聰明物種的道別語。	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs:181
+c9168fe382	Glamourer/Services/CodeService.cs	247	translate	P1	Sets every player to a Namazu hat with different costume bodies.		將每位玩家設為鯰魚精頭套搭配不同的布偶身體。	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs:113
 a83ccf4323	Glamourer/Services/CodeService.cs	248	preserve	-	,,!			
-26519d86e0	Glamourer/Services/CodeService.cs	248	review	-	Enable a debugging mode for the UI. Not really useful.			
+26519d86e0	Glamourer/Services/CodeService.cs	248	translate	P1	Enable a debugging mode for the UI. Not really useful.		啟用介面除錯模式。沒什麼用處。	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs:113
 711ffc7ebe	Glamourer/Services/CodeService.cs	249	preserve	-	,,!			
-f03e3bdc2f	Glamourer/Services/CodeService.cs	249	review	-	Enable a debugging mode for the UI. Not really useful.			
+f03e3bdc2f	Glamourer/Services/CodeService.cs	249	translate	P1	Enable a debugging mode for the UI. Not really useful.		啟用介面除錯模式。沒什麼用處。	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs:113
 63314efe6a	Glamourer/Services/CodeService.cs	250	preserve	-	,,!			
-16ddbf111a	Glamourer/Services/CodeService.cs	250	review	-	Enable a debugging mode for the UI. Not really useful.			
+16ddbf111a	Glamourer/Services/CodeService.cs	250	translate	P1	Enable a debugging mode for the UI. Not really useful.		啟用介面除錯模式。沒什麼用處。	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/CodeDrawer.cs:113
 2a940762a9	Glamourer/Services/CollectionOverrideService.cs	56	log	-	Added collection override {0} -> {1}.			
 a13b42fa7f	Glamourer/Services/CollectionOverrideService.cs	72	log	-	Updated display name of collection override {0} ({1}).			
 765bf3d494	Glamourer/Services/CollectionOverrideService.cs	94	log	-	Changed collection override {0} from {1} to {2}.			
@@ -3502,14 +3511,14 @@ f904bc280c	Glamourer/Services/DesignResolver.cs	22	review	-	random
 7a89c44afe	Glamourer/Services/DesignResolver.cs	50	parser	-	selection			
 c52f8c15d5	Glamourer/Services/DesignResolver.cs	53	parser	-	quick			
 5f9b05b161	Glamourer/Services/DesignResolver.cs	56	parser	-	clipboard			
-6bab1aaf2e	Glamourer/Services/DesignResolver.cs	74	review	-	You do not have selected any design in the Designs Tab.	design=設計#glossary		
-76c9a499a1	Glamourer/Services/DesignResolver.cs	86	review	-	You do not have selected any design in the Quick Design Bar.	design=設計#glossary		
-6f6c6d35e9	Glamourer/Services/DesignResolver.cs	107	review	-	Your current clipboard did not contain a valid design string.	design=設計#glossary		
-9b73b9a98b	Glamourer/Services/DesignResolver.cs	122	review	-	No design matched your restrictions.	design=設計#glossary		
-aa6892e282	Glamourer/Services/DesignResolver.cs	126	review	-	Chose random design {0}.	design=設計#glossary		
-db618f549d	Glamourer/Services/DesignResolver.cs	130	review	-	Error in the restriction string: {0}			
-8ce0992f1c	Glamourer/Services/DesignResolver.cs	158	review	-	The token 			
-c19f974ece	Glamourer/Services/DesignResolver.cs	158	review	-	 did not resolve to an existing design.	design=設計#glossary		
+6bab1aaf2e	Glamourer/Services/DesignResolver.cs	74	translate	P0	You do not have selected any design in the Designs Tab.	design=設計#glossary	你在設計分頁中尚未選擇任何設計。	
+76c9a499a1	Glamourer/Services/DesignResolver.cs	86	translate	P0	You do not have selected any design in the Quick Design Bar.	!design=設計#glossary	你在 Quick Design Bar 中尚未選擇任何設計。	
+6f6c6d35e9	Glamourer/Services/DesignResolver.cs	107	translate	P0	Your current clipboard did not contain a valid design string.	design=設計#glossary	你目前的剪貼簿未包含有效的設計字串。	
+9b73b9a98b	Glamourer/Services/DesignResolver.cs	122	translate	P0	No design matched your restrictions.	design=設計#glossary	沒有符合限制條件的設計。	
+aa6892e282	Glamourer/Services/DesignResolver.cs	126	translate	P0	Chose random design {0}.	design=設計#glossary	已選擇隨機設計 {0}。	
+db618f549d	Glamourer/Services/DesignResolver.cs	130	translate	P0	Error in the restriction string: {0}		限制字串錯誤：{0}	
+8ce0992f1c	Glamourer/Services/DesignResolver.cs	158	translate	P0	The token 		代碼 	
+c19f974ece	Glamourer/Services/DesignResolver.cs	158	translate	P0	 did not resolve to an existing design.	design=設計#glossary	 無法解析為現有的設計。	
 7d8e195312	Glamourer/Services/FilenameService.cs	26	preserve	-	automation.json			
 813fb00780	Glamourer/Services/FilenameService.cs	27	preserve	-	sort_order.json			
 57592dbf0e	Glamourer/Services/FilenameService.cs	28	preserve	-	Designs.json			
@@ -3633,9 +3642,9 @@ dca6ca0d70	Glamourer/Unlocks/UnlockDictionaryHelpers.cs	85	translate	P0	Loading 
 b898ef63b3	Glamourer/Unlocks/UnlockDictionaryHelpers.cs	90	log	-	[UnlockManager] Loaded {0} unlocked {1}s.			
 ca0648d5e1	Glamourer/Unlocks/UnlockDictionaryHelpers.cs	95	translate	P0	Loading unlocked {0}s failed: Unknown Error.		載入已解鎖的 {0} 失敗：未知的錯誤。	
 11d9d1793c	Glamourer/Unlocks/UnlockDictionaryHelpers.cs	96	translate	P0	Loading unlocked {0}s failed:\n		載入已解鎖的 {0} 失敗：\n	
-b2f9fc6780	Glamourer/Unlocks/UnlockRequirements.cs	11	review	-	Quest {0}	Quest=任務#Addon:12723:0		
-372f8141f8	Glamourer/Unlocks/UnlockRequirements.cs	12	review	-	Quests {0} & {1}	Quests=任務#Addon:454:0		
-6bd846aae4	Glamourer/Unlocks/UnlockRequirements.cs	13	review	-	Achievement {0}	Achievement=成就名#Addon:1484:0		
-9f932d1c0d	Glamourer/Unlocks/UnlockRequirements.cs	14	review	-	Quest {0} & Achievement {1}	Quest=任務#Addon:12723:0;Achievement=成就名#Addon:1484:0		
-764415e9bc	Glamourer/Unlocks/UnlockRequirements.cs	15	review	-	Quests {0} & {1}, Achievement {2}	Quests=任務#Addon:454:0;Achievement=成就名#Addon:1484:0		
-1b28631d92	Glamourer/Unlocks/UnlockRequirements.cs	16	review	-	Cabinet {0}			
+b2f9fc6780	Glamourer/Unlocks/UnlockRequirements.cs	11	translate	P1	Quest {0}	Quest=任務#Addon:12723:0	任務 {0}	
+372f8141f8	Glamourer/Unlocks/UnlockRequirements.cs	12	translate	P1	Quests {0} & {1}	Quests=任務#Addon:454:0	任務 {0} 與 {1}	
+6bd846aae4	Glamourer/Unlocks/UnlockRequirements.cs	13	translate	P1	Achievement {0}	!Achievement=成就名#Addon:1484:0	成就 {0}	
+9f932d1c0d	Glamourer/Unlocks/UnlockRequirements.cs	14	translate	P1	Quest {0} & Achievement {1}	Quest=任務#Addon:12723:0;!Achievement=成就名#Addon:1484:0	任務 {0} 與成就 {1}	
+764415e9bc	Glamourer/Unlocks/UnlockRequirements.cs	15	translate	P1	Quests {0} & {1}, Achievement {2}	Quests=任務#Addon:454:0;!Achievement=成就名#Addon:1484:0	任務 {0} 與 {1}、成就 {2}	
+1b28631d92	Glamourer/Unlocks/UnlockRequirements.cs	16	translate	P1	Cabinet {0}		收藏櫃 {0}	

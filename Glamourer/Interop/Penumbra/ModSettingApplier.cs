@@ -53,7 +53,7 @@ public class ModSettingApplier(PenumbraService penumbra, PenumbraAutoRedrawSkip 
     {
         var (collection, name, overridden) = overrides.GetCollection(actor);
         if (collection == Guid.Empty)
-            return ([$"{actor.Utf8Name} uses no mods."], 0, Guid.Empty, string.Empty, false);
+            return ([Loc.F("{0} uses no mods.", actor.Utf8Name)], 0, Guid.Empty, string.Empty, false);
 
         var messages    = new List<string>();
         var appliedMods = 0;
@@ -63,7 +63,7 @@ public class ModSettingApplier(PenumbraService penumbra, PenumbraAutoRedrawSkip 
         {
             var message = penumbra.SetMod(mod, setting, source, false, collection, index);
             if (message.Length > 0)
-                messages.Add($"Error applying mod settings: {message}");
+                messages.Add(Loc.F("Error applying mod settings: {0}", message));
             else
                 ++appliedMods;
         }

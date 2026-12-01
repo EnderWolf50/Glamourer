@@ -7,9 +7,7 @@ namespace Glamourer.Gui.Tabs.NpcTab;
 public sealed class NpcFilter(LocalNpcAppearanceData _favorites) : FilterUtility<NpcData>
 {
     protected override string Tooltip
-        => "Filter NPC appearances for those where their names contain the given substring.\n"
-          + "Enter i:[number] to filter for NPCs of certain IDs.\n"
-          + "Enter c:[string] to filter for NPC appearances set to specific colors.";
+        => Loc.T("Filter NPC appearances for those where their names contain the given substring.\nEnter i:[number] to filter for NPCs of certain IDs.\nEnter c:[string] to filter for NPC appearances set to specific colors.");
 
     protected override (LowerString, long, int) FilterChange(string input)
         => input.Length switch

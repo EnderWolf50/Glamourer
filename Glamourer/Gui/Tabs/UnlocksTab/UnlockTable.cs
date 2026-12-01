@@ -35,7 +35,7 @@ public class UnlockTable : Table<EquipItem>, IDisposable
             new ItemIdColumn { Label                      = Loc.T("Item Id...") },
             new ModelDataColumn(items) { Label            = Loc.T("Model Data...") },
             new JobColumn(jobs) { Label                   = Loc.T("Jobs") },
-            new RequiredLevelColumn { Label               = "Level..." },
+            new RequiredLevelColumn { Label               = Loc.T("Level...") },
             new DyableColumn { Label                      = Loc.T("Dye") },
             new CrestColumn { Label                       = Loc.T("Crest") },
             new TradableColumn { Label                    = Loc.T("Trade") }

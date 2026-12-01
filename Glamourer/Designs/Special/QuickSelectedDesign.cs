@@ -17,7 +17,7 @@ public class QuickSelectedDesign(QuickDesignCombo combo) : IDesignStandIn, IServ
         => other is QuickSelectedDesign;
 
     public string ResolveName(bool incognito)
-        => ResolvedName;
+        => Loc.T(ResolvedName);
 
     public Design? CurrentDesign
         => combo.Design as Design;

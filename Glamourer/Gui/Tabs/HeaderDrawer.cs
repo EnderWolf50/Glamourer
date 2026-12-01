@@ -54,10 +54,10 @@ public static class HeaderDrawer
                 return (config.Ephemeral.IncognitoMode, hold)
                     switch
                     {
-                        (true, true)   => "Toggle incognito mode off.",
-                        (false, true)  => "Toggle incognito mode on.",
-                        (true, false)  => $"Toggle incognito mode off.\n\nHold {config.IncognitoModifier} while clicking to toggle.",
-                        (false, false) => $"Toggle incognito mode on.\n\nHold {config.IncognitoModifier} while clicking to toggle.",
+                        (true, true)   => Loc.T("Toggle incognito mode off."),
+                        (false, true)  => Loc.T("Toggle incognito mode on."),
+                        (true, false)  => Loc.F("Toggle incognito mode off.\n\nHold {0} while clicking to toggle.", config.IncognitoModifier),
+                        (false, false) => Loc.F("Toggle incognito mode on.\n\nHold {0} while clicking to toggle.", config.IncognitoModifier),
                     };
             }
         }

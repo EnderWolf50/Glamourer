@@ -8,12 +8,12 @@ public readonly record struct UnlockRequirements(uint Quest1, uint Quest2, uint 
     {
         return Type switch
         {
-            ItemUnlockManager.UnlockType.Quest1                            => $"Quest {Quest1}",
-            ItemUnlockManager.UnlockType.Quest1 | ItemUnlockManager.UnlockType.Quest2        => $"Quests {Quest1} & {Quest2}",
-            ItemUnlockManager.UnlockType.Achievement                                         => $"Achievement {Achievement}",
-            ItemUnlockManager.UnlockType.Quest1 | ItemUnlockManager.UnlockType.Achievement                     => $"Quest {Quest1} & Achievement {Achievement}",
-            ItemUnlockManager.UnlockType.Quest1 | ItemUnlockManager.UnlockType.Quest2 | ItemUnlockManager.UnlockType.Achievement => $"Quests {Quest1} & {Quest2}, Achievement {Achievement}",
-            ItemUnlockManager.UnlockType.Cabinet                                             => $"Cabinet {Quest1}",
+            ItemUnlockManager.UnlockType.Quest1                            => Loc.F("Quest {0}", Quest1),
+            ItemUnlockManager.UnlockType.Quest1 | ItemUnlockManager.UnlockType.Quest2        => Loc.F("Quests {0} & {1}", Quest1, Quest2),
+            ItemUnlockManager.UnlockType.Achievement                                         => Loc.F("Achievement {0}", Achievement),
+            ItemUnlockManager.UnlockType.Quest1 | ItemUnlockManager.UnlockType.Achievement                     => Loc.F("Quest {0} & Achievement {1}", Quest1, Achievement),
+            ItemUnlockManager.UnlockType.Quest1 | ItemUnlockManager.UnlockType.Quest2 | ItemUnlockManager.UnlockType.Achievement => Loc.F("Quests {0} & {1}, Achievement {2}", Quest1, Quest2, Achievement),
+            ItemUnlockManager.UnlockType.Cabinet                                             => Loc.F("Cabinet {0}", Quest1),
             _                                                              => string.Empty,
         };
     }

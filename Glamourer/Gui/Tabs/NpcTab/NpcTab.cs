@@ -7,7 +7,7 @@ namespace Glamourer.Gui.Tabs.NpcTab;
 public class NpcTab(NpcSelector _selector, NpcPanel _panel) : ITab
 {
     public ReadOnlySpan<byte> Label
-        => "NPCs"u8;
+        => Loc.U8("NPCs###NPCs");
 
     public void DrawContent()
     {

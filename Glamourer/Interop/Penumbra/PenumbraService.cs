@@ -298,7 +298,7 @@ public class PenumbraService : IDisposable
         ObjectIndex? index = null)
     {
         if (!Available)
-            return "Penumbra is not available.";
+            return Loc.T("Penumbra is not available.");
 
         var sb = new StringBuilder();
         try
@@ -377,23 +377,23 @@ public class PenumbraService : IDisposable
         switch (ex)
         {
             case PenumbraApiEc.InvalidArgument:
-                sb.Append($"No actor with index {index!.Value.Index} could be identified.");
+                sb.Append(Loc.F("No actor with index {0} could be identified.", index!.Value.Index));
                 return;
             case PenumbraApiEc.ModMissing:
-                sb.Append($"The mod {mod.Name} [{mod.DirectoryName}] could not be found.");
+                sb.Append(Loc.F("The mod {0} [{1}] could not be found.", mod.Name, mod.DirectoryName));
                 return;
             case PenumbraApiEc.CollectionMissing:
-                sb.Append($"The collection {collection} could not be found.");
+                sb.Append(Loc.F("The collection {0} could not be found.", collection));
                 return;
             case PenumbraApiEc.TemporarySettingImpossible:
-                sb.Append($"The collection {collection} can not have settings.");
+                sb.Append(Loc.F("The collection {0} can not have settings.", collection));
                 return;
             case PenumbraApiEc.TemporarySettingDisallowed:
-                sb.Append($"The mod {mod.Name} [{mod.DirectoryName}] already has temporary settings with a different key in {collection}.");
+                sb.Append(Loc.F("The mod {0} [{1}] already has temporary settings with a different key in {2}.", mod.Name, mod.DirectoryName, collection));
                 return;
             case PenumbraApiEc.OptionGroupMissing:
             case PenumbraApiEc.OptionMissing:
-                sb.Append($"The provided settings for {mod.Name} [{mod.DirectoryName}] did not correspond to its actual options.");
+                sb.Append(Loc.F("The provided settings for {0} [{1}] did not correspond to its actual options.", mod.Name, mod.DirectoryName));
                 return;
         }
     }
@@ -406,10 +406,10 @@ public class PenumbraService : IDisposable
         switch (ec)
         {
             case PenumbraApiEc.ModMissing:
-                sb.Append($"The mod {mod.Name} [{mod.DirectoryName}] could not be found.");
+                sb.Append(Loc.F("The mod {0} [{1}] could not be found.", mod.Name, mod.DirectoryName));
                 return;
             case PenumbraApiEc.CollectionMissing:
-                sb.Append($"The collection {collection} could not be found.");
+                sb.Append(Loc.F("The collection {0} could not be found.", collection));
                 return;
         }
 
@@ -426,15 +426,15 @@ public class PenumbraService : IDisposable
                 : _setModSettings!.Invoke(collection, mod.DirectoryName, setting, list, mod.Name);
             switch (ec)
             {
-                case PenumbraApiEc.OptionGroupMissing: sb.AppendLine($"Could not find the option group {setting} in mod {mod.Name}."); break;
+                case PenumbraApiEc.OptionGroupMissing: sb.AppendLine(Loc.F("Could not find the option group {0} in mod {1}.", setting, mod.Name)); break;
                 case PenumbraApiEc.OptionMissing:
-                    sb.AppendLine($"Could not find all desired options in the option group {setting} in mod {mod.Name}.");
+                    sb.AppendLine(Loc.F("Could not find all desired options in the option group {0} in mod {1}.", setting, mod.Name));
                     break;
                 case PenumbraApiEc.Success:
                 case PenumbraApiEc.NothingChanged:
                     break;
                 default:
-                    sb.AppendLine($"Could not apply options in the option group {setting} in mod {mod.Name} for unknown reason {ec}.");
+                    sb.AppendLine(Loc.F("Could not apply options in the option group {0} in mod {1} for unknown reason {2}.", setting, mod.Name, ec));
                     break;
             }
         }

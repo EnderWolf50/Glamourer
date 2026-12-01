@@ -193,7 +193,7 @@ public class MainWindow : Window, IDisposable
 
     /// <summary> The longest support button text. </summary>
     public static ReadOnlySpan<byte> SupportInfoButtonText
-        => "Copy Support Info to Clipboard"u8;
+        => Loc.U8("Copy Support Info to Clipboard");
 
     /// <summary> Draw the support button group on the right-hand side of the window. </summary>
     public static void DrawSupportButtons(Glamourer glamourer, Changelog changelog)
