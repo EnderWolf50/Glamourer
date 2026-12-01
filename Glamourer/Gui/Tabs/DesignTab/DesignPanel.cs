@@ -285,14 +285,14 @@ public class DesignPanel
                     foreach (var slot in slots)
                     {
                         var apply = bigChange ? ((EquipFlag)flags).HasFlag(slot.ToStainFlag()) : _selector.Selected!.DoApplyStain(slot);
-                        if (ImUtf8.Checkbox(Loc.F("Apply {0} Dye", slot.ToName()), ref apply) || bigChange)
+                        if (ImUtf8.Checkbox(Loc.F("Apply {0} Dye", slot.ToTwName()), ref apply) || bigChange)
                             _manager.ChangeApplyStains(_selector.Selected!, slot, apply);
                     }
                 else
                     foreach (var slot in slots)
                     {
                         var apply = bigChange ? ((EquipFlag)flags).HasFlag(slot.ToFlag()) : _selector.Selected!.DoApplyEquip(slot);
-                        if (ImUtf8.Checkbox(Loc.F("Apply {0}", slot.ToName()), ref apply) || bigChange)
+                        if (ImUtf8.Checkbox(Loc.F("Apply {0}", slot.ToTwName()), ref apply) || bigChange)
                             _manager.ChangeApplyItem(_selector.Selected!, slot, apply);
                     }
             }

@@ -11,6 +11,7 @@ using Glamourer.Interop;
 using Glamourer.Interop.PalettePlus;
 using Glamourer.Services;
 using OtterGui;
+using OtterGui.Filesystem;
 using OtterGui.Raii;
 using OtterGui.Text;
 using OtterGui.Widgets;
@@ -415,24 +416,53 @@ public class SettingsTab(
     {
         var sortMode = config.SortMode;
         ImGui.SetNextItemWidth(300 * ImGuiHelpers.GlobalScale);
-        using (var combo = ImUtf8.Combo("##sortMode"u8, sortMode.Name))
+        using (var combo = ImUtf8.Combo("##sortMode"u8, SortModeName(sortMode)))
         {
             if (combo)
                 foreach (var val in Configuration.Constants.ValidSortModes)
                 {
-                    if (ImUtf8.Selectable(val.Name, val.GetType() == sortMode.GetType()) && val.GetType() != sortMode.GetType())
+                    if (ImUtf8.Selectable(SortModeName(val), val.GetType() == sortMode.GetType()) && val.GetType() != sortMode.GetType())
                     {
                         config.SortMode = val;
                         selector.SetFilterDirty();
                         config.Save();
                     }
 
-                    ImUtf8.HoverTooltip(val.Description);
+                    ImUtf8.HoverTooltip(SortModeDescription(val));
                 }
         }
 
         ImUtf8.LabeledHelpMarker(Loc.T("Sort Mode"), Loc.T("Choose the sort mode for the mod selector in the designs tab."));
     }
+
+    // OtterGui's own sort modes name and describe themselves in English; translate them where drawn.
+    private static ReadOnlySpan<byte> SortModeName(ISortMode<Design> mode)
+        => Encoding.UTF8.GetString(mode.Name) switch
+        {
+            "Folders First"              => Loc.U8("Folders First"),
+            "Lexicographical"            => Loc.U8("Lexicographical"),
+            "Folders First (Inverted)"   => Loc.U8("Folders First (Inverted)"),
+            "Lexicographical (Inverted)" => Loc.U8("Lexicographical (Inverted)"),
+            "Folders Last"               => Loc.U8("Folders Last"),
+            "Folders Last (Inverted)"    => Loc.U8("Folders Last (Inverted)"),
+            "Internal Order"             => Loc.U8("Internal Order"),
+            "Internal Order (Inverted)"  => Loc.U8("Internal Order (Inverted)"),
+            _                            => mode.Name,
+        };
+
+    private static ReadOnlySpan<byte> SortModeDescription(ISortMode<Design> mode)
+        => Encoding.UTF8.GetString(mode.Name) switch
+        {
+            "Folders First"              => Loc.U8("In each folder, sort all subfolders lexicographically, then sort all leaves lexicographically."),
+            "Lexicographical"            => Loc.U8("In each folder, sort all children lexicographically."),
+            "Folders First (Inverted)"   => Loc.U8("In each folder, sort all subfolders in inverse lexicographical order, then sort all leaves in inverse lexicographical order."),
+            "Lexicographical (Inverted)" => Loc.U8("In each folder, sort all children in inverse lexicographical order."),
+            "Folders Last"               => Loc.U8("In each folder, sort all leaves lexicographically, then sort all subfolders lexicographically."),
+            "Folders Last (Inverted)"    => Loc.U8("In each folder, sort all leaves in inverse lexicographical order, then sort all subfolders in inverse lexicographical order."),
+            "Internal Order"             => Loc.U8("In each folder, sort all children in order of their identifiers (i.e. in order of their creation in the filesystem)."),
+            "Internal Order (Inverted)"  => Loc.U8("In each folder, sort all children in inverse order of their identifiers (i.e. in inverse order of their creation in the filesystem)."),
+            _                            => mode.Description,
+        };
 
     private void DrawRenameSettings()
     {

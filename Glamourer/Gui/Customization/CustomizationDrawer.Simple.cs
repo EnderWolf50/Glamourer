@@ -47,7 +47,7 @@ public partial class CustomizationDrawer
             HeightDisplayType.Metre       => FormattableString.Invariant($"({height:F2} m)"),
             HeightDisplayType.Wrong       => FormattableString.Invariant($"({height * 100 / 2.539:F1} in)"),
             HeightDisplayType.WrongFoot   => $"({(int)(height * 100 / 2.539 / 12)}'{(int)(height * 100 / 2.539) % 12}'')",
-            HeightDisplayType.Corgi       => FormattableString.Invariant($"({height * 100 / 40.0:F1} Corgis)"),
+            HeightDisplayType.Corgi       => string.Format(CultureInfo.InvariantCulture, Loc.T("({0:F1} Corgis)"), height * 100 / 40.0),
             HeightDisplayType.OlympicPool => FormattableString.Invariant($"({height / 3.0:F3} Pools)"),
             _                             => FormattableString.Invariant($"({height})"),
         };

@@ -45,6 +45,7 @@ The seven behavior-related commits:
 
 No reference-authored changes to fixed memory offsets or signatures were found in the compared GameData fork range (`17f2f496664b0d69ebd7fcdabe7bc8e3e20b6463..fb135bc4fdd99fbcea9017054e22c5ca600c1c45`). Preserve the selected upstream layouts and ABI; their runtime behavior remains an in-game check.
 - Traditional Chinese review fixes on the gap pass: added `Loc.Label` and `Loc.U8Label` to `Glamourer/Loc.cs`, so the seven main tabs and the ten design panel headers (`DesignPanelFlag`) keep upstream's exact English labels and ImGui IDs, and under `tw` show `translation###English`; the gap pass had appended `###English` (or `###<flag>`) unconditionally, which changed the English IDs. The Unlocks table column labels are translated every frame in `PreDraw`, so they follow a language change. Translation review: `Advanced Dyes` 進階染色, mentor 指導者 (OnlineStatus:27), changelog 更新紀錄 throughout.
+- Kept-English decisions: Quick Design Bar and QDB read 快速設計列 in every translation, the quick bar's window title goes through `Loc.Label` (ID unchanged) and the design detail row label through `Loc.T`; the Corgi height unit (`({0:F1} Corgis)`, still formatted invariantly), the material and row drag formats (`Material {0}`, `Row {0}{1}`), the default automation set name and the `design`/`designs` nouns passed to OtterGui's delete button go through `Loc.T`/`Loc.F`; OtterGui's sort modes are named and described through literals in `SettingsTab.SortModeName`/`SortModeDescription` (the saved sort mode is unchanged); the Penumbra.GameData slot names Glamourer draws itself (design application checkboxes, the material slot combo, the unlock overview, the automation unlock warning) come from the new `Gui/TwSlotNames.cs`, using the Taiwan slot labels and item categories; the game World reads 伺服器 (actor filter help, `/glamour` help). Fixed the two incognito tooltip rows, whose `zh` held raw line breaks instead of `\n`.
 
 ## Build and package
 
@@ -91,6 +92,7 @@ Pending in the Taiwan client:
 
 No user decision is required for this branch. Any desired follow-up changes to general Brio/cache/dye behavior are separate work.
 - Review fixes: with English, the main tabs, design panel headers and Unlocks table columns read and behave as upstream (open/closed state of the design panels kept); with `tw`, they read in Chinese, keep their state, and the Unlocks columns switch language without a restart.
+- Kept-English decisions: under `tw`, Settings shows 快速設計列 options and the sort-mode combo in Chinese (each mode still sorts the same, and the choice survives a restart); a design's Application Rules show 頭部/身體/耳飾 … in the Apply checkboxes; the Advanced Dyes slot combo, the Unlocks overview and the height display in Corgis read Chinese; a new automation set is named 新自動化設定組; the design selector's delete tooltip names 設計; the quick bar keeps its saved position; with English all of these are upstream's text.
 
 ## Rebase policy
 

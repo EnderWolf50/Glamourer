@@ -70,7 +70,7 @@ d42645f911	Glamourer/Api/StateApi.cs	168	review	-	Key
 c38934a2f9	Glamourer/Api/StateApi.cs	183	review	-	Name			
 31cf8d7f18	Glamourer/Api/StateApi.cs	183	review	-	Key			
 2bbaa5704d	Glamourer/Api/StateApi.cs	205	review	-	Name			
-bc7d1f9476	Glamourer/Api/StateApi.cs	205	review	-	World	World=全 World#Addon:1292:0;World=world#Addon:1570:0;World=全世界#Addon:1571:0;World=界內招募#Addon:10891:0;World=World內招募#Addon:10917:0;World=World#Addon:13634:0;World=World名#Addon:15833:0		
+bc7d1f9476	Glamourer/Api/StateApi.cs	205	review	-	World	World=伺服器#glossary		
 4e2d7225fc	Glamourer/Api/StateApi.cs	205	review	-	Key			
 8f9ab9642f	Glamourer/Api/StateApi.cs	229	review	-	Index			
 b981db7071	Glamourer/Api/StateApi.cs	229	review	-	Key			
@@ -526,7 +526,7 @@ f93d844c76	Glamourer/Designs/MetaIndex.cs	66	translate	P1	Ears Visible	Ears=耳�
 8f364d3688	Glamourer/Designs/MetaIndex.cs	76	translate	P1	Force the character to be wet or not.		強制角色呈現或不呈現濕衣效果。	
 41bfa63aa9	Glamourer/Designs/MetaIndex.cs	77	translate	P1	Hide or show the characters ears through the head gear. (Viera only)	Viera=維艾拉族#Race:8:0	隱藏或顯示角色從頭部裝備露出的耳朵。（僅限維艾拉族）	
 95e91dcbfe	Glamourer/Designs/Special/QuickSelectedDesign.cs	13	preserve	-	//QuickSelection			
-d125247e95	Glamourer/Designs/Special/QuickSelectedDesign.cs	14	translate	P1	Quick Design Bar Selection	!design=設計#glossary	Quick Design Bar 選擇	wrapped at use: Glamourer/Designs/Special/QuickSelectedDesign.cs:20
+d125247e95	Glamourer/Designs/Special/QuickSelectedDesign.cs	14	translate	P1	Quick Design Bar Selection	!design=設計#glossary	快速設計列選擇	wrapped at use: Glamourer/Designs/Special/QuickSelectedDesign.cs:20
 4acf51ca76	Glamourer/Designs/Special/RandomDesign.cs	11	preserve	-	//Random			
 7e3fb6221b	Glamourer/Designs/Special/RandomDesign.cs	12	translate	P1	Random		隨機	wrapped at use: Glamourer/Designs/Special/RandomDesign.cs:19
 70621cc535	Glamourer/Designs/Special/RandomDesign.cs	66	review	-	Restrictions			
@@ -669,12 +669,12 @@ da828055c9	Glamourer/Gui/Colors.cs	59	translate	P1	Header Buttons		標題按鈕
 edc4e8b0ff	Glamourer/Gui/Colors.cs	61	translate	P1	The color of the star for favored items when it is hovered.	star=星號#glossary	滑鼠懸停時常用物品的星號顏色。	
 5dc8178455	Glamourer/Gui/Colors.cs	62	translate	P1	Favorite Star Outline	star=星號#glossary	常用星號外框	
 d2a18a23af	Glamourer/Gui/Colors.cs	62	translate	P1	The color of the star for items that are not favored when it is not hovered.	star=星號#glossary	滑鼠游標未停在星號上時，未加入常用的物品所用的星號顏色。	
-064f204134	Glamourer/Gui/Colors.cs	63	translate	P1	Quick Design Bar Button Background	!Design=肖像設計#Addon:14684:0;!Design=樣式編輯#Addon:15018:0;!Background=肖像背景#Addon:14687:0	Quick Design Bar 按鈕背景	
-3e6ca7efe7	Glamourer/Gui/Colors.cs	63	translate	P1	The color of button frames in the quick design bar.	!design=設計#glossary	Quick Design Bar 中按鈕外框的顏色。	
-ea9b5d7299	Glamourer/Gui/Colors.cs	64	translate	P1	Quick Design Bar Combo Background	!Design=肖像設計#Addon:14684:0;!Design=樣式編輯#Addon:15018:0;!Combo=連擊#Addon:1041:0;!Background=肖像背景#Addon:14687:0	Quick Design Bar 下拉選單背景	
-858a752008	Glamourer/Gui/Colors.cs	64	translate	P1	The color of the combo background in the quick design bar.	!design=設計#glossary	Quick Design Bar 中下拉選單背景的顏色。	
-5de3a584fe	Glamourer/Gui/Colors.cs	65	translate	P1	Quick Design Bar Window Background	!Design=肖像設計#Addon:14684:0;!Design=樣式編輯#Addon:15018:0;!Background=肖像背景#Addon:14687:0	Quick Design Bar 視窗背景	
-88596811b1	Glamourer/Gui/Colors.cs	65	translate	P1	The color of the window background in the quick design bar.	!design=設計#glossary	Quick Design Bar 中視窗背景的顏色。	
+064f204134	Glamourer/Gui/Colors.cs	63	translate	P1	Quick Design Bar Button Background	!Design=肖像設計#Addon:14684:0;!Design=樣式編輯#Addon:15018:0;!Background=肖像背景#Addon:14687:0	快速設計列按鈕背景	
+3e6ca7efe7	Glamourer/Gui/Colors.cs	63	translate	P1	The color of button frames in the quick design bar.	!design=設計#glossary	快速設計列中按鈕外框的顏色。	
+ea9b5d7299	Glamourer/Gui/Colors.cs	64	translate	P1	Quick Design Bar Combo Background	!Design=肖像設計#Addon:14684:0;!Design=樣式編輯#Addon:15018:0;!Combo=連擊#Addon:1041:0;!Background=肖像背景#Addon:14687:0	快速設計列下拉選單背景	
+858a752008	Glamourer/Gui/Colors.cs	64	translate	P1	The color of the combo background in the quick design bar.	!design=設計#glossary	快速設計列中下拉選單背景的顏色。	
+5de3a584fe	Glamourer/Gui/Colors.cs	65	translate	P1	Quick Design Bar Window Background	!Design=肖像設計#Addon:14684:0;!Design=樣式編輯#Addon:15018:0;!Background=肖像背景#Addon:14687:0	快速設計列視窗背景	
+88596811b1	Glamourer/Gui/Colors.cs	65	translate	P1	The color of the window background in the quick design bar.	!design=設計#glossary	快速設計列中視窗背景的顏色。	
 90b55ae8ac	Glamourer/Gui/Colors.cs	66	translate	P1	Checkmark in Tri-State Checkboxes		三態勾選框中的勾號	
 d5dba7f4a2	Glamourer/Gui/Colors.cs	66	translate	P1	The color of the checkmark indicating positive change in tri-state checkboxes.		三態勾選框中表示正向變更的勾號顏色。	
 1457ec1bc4	Glamourer/Gui/Colors.cs	67	translate	P1	Cross in Tri-State Checkboxes	!Cross=十字快速鍵#Addon:7742:0	三態勾選框中的叉號	
@@ -721,7 +721,7 @@ c16cc25839	Glamourer/Gui/Customization/CustomizationDrawer.Simple.cs	46	preserve
 9c0c3a799f	Glamourer/Gui/Customization/CustomizationDrawer.Simple.cs	47	preserve	-	({0:F2} m)			
 4f8c8c150c	Glamourer/Gui/Customization/CustomizationDrawer.Simple.cs	48	preserve	-	({0:F1} in)			unit format
 d34f22a890	Glamourer/Gui/Customization/CustomizationDrawer.Simple.cs	49	preserve	-	({0}'{1}'')			
-7f937d555e	Glamourer/Gui/Customization/CustomizationDrawer.Simple.cs	50	preserve	-	({0:F1} Corgis)			unit format
+7f937d555e	Glamourer/Gui/Customization/CustomizationDrawer.Simple.cs	50	translate	P1	({0:F1} Corgis)		({0:F1} 柯基)	kept decision 596
 77ae5e3d18	Glamourer/Gui/Customization/CustomizationDrawer.Simple.cs	51	preserve	-	({0:F3} Pools)			unit format
 49039b362c	Glamourer/Gui/Customization/CustomizationDrawer.Simple.cs	52	preserve	-	({0})			
 800df0dfd7	Glamourer/Gui/Customization/CustomizationDrawer.Simple.cs	61	internal-id	-				
@@ -791,9 +791,9 @@ e33ec37ddc	Glamourer/Gui/DesignCombo.cs	93	translate	P1	Select Design Here...	!D
 fedc909027	Glamourer/Gui/DesignCombo.cs	97	internal-id	-	##design			
 1015c129ed	Glamourer/Gui/DesignCombo.cs	105	translate	P1	Control + Right-Click to move to design.	!Control=加工精度#Addon:275:0;design=設計#glossary	按住 Ctrl 並右鍵點擊以移至該設計。	
 7342ef0b45	Glamourer/Gui/DesignCombo.cs	194	translate	P1	Currently resolving to 		目前解析為 	
-fc2ecabc63	Glamourer/Gui/DesignCombo.cs	201	translate	P1	No design selected in the Quick Design Bar.	!Design=肖像設計#Addon:14684:0;!Design=樣式編輯#Addon:15018:0	Quick Design Bar 中未選擇設計。	
+fc2ecabc63	Glamourer/Gui/DesignCombo.cs	201	translate	P1	No design selected in the Quick Design Bar.	!Design=肖像設計#Addon:14684:0;!Design=樣式編輯#Addon:15018:0	快速設計列中未選擇設計。	
 650f87a875	Glamourer/Gui/DesignCombo.cs	340	translate	P1	Not Found [{0}]		找不到 [{0}]	
-2483e04412	Glamourer/Gui/DesignQuickBar.cs	55	preserve	-	Glamourer Quick Bar			window title is the plugin and feature name
+2483e04412	Glamourer/Gui/DesignQuickBar.cs	55	translate	P0	Glamourer Quick Bar		Glamourer 快速設計列	kept decision 25; window ID stays English through Loc.Label
 835e82906a	Glamourer/Gui/DesignQuickBar.cs	159	translate	P1	No design selected.	design=設計#glossary	未選擇設計。	
 403fbecfea	Glamourer/Gui/DesignQuickBar.cs	166	translate	P1	Left-Click: Apply 		左鍵點擊：將 	
 cc9ddf3520	Glamourer/Gui/DesignQuickBar.cs	168	translate	P1	 to yourself.		 套用到自己。	
@@ -1041,7 +1041,7 @@ eb9618b7b3	Glamourer/Gui/GlamourerChangelog.cs	272	review	-	Version 1.2.3.0
 539d622e88	Glamourer/Gui/GlamourerChangelog.cs	274	review	-	Added a field to rename designs directly from the mod selector context menu, instead of moving them in the filesystem.	mod=模組#glossary		
 5aa508f197	Glamourer/Gui/GlamourerChangelog.cs	275	review	-	You can choose which rename field (none, either one or both) to display in the settings.			
 367845e919	Glamourer/Gui/GlamourerChangelog.cs	276	review	-	Automatically applied offhand weapons due to mainhand settings now also apply the mainhands dye.			
-1b0e263a08	Glamourer/Gui/GlamourerChangelog.cs	277	review	-	Added a height display in real-world units next to the height-selector.	World=全 World#Addon:1292:0;World=world#Addon:1570:0;World=全世界#Addon:1571:0;World=界內招募#Addon:10891:0;World=World內招募#Addon:10917:0;World=World#Addon:13634:0;World=World名#Addon:15833:0		
+1b0e263a08	Glamourer/Gui/GlamourerChangelog.cs	277	review	-	Added a height display in real-world units next to the height-selector.	World=伺服器#glossary		
 868555d119	Glamourer/Gui/GlamourerChangelog.cs	278	review	-	This can be configured to use your favourite unit of measurement, even wrong ones, or not display at all.			
 e0cf5a5504	Glamourer/Gui/GlamourerChangelog.cs	280	review	-	Added a chat command '/glamour applycustomization' that can apply single customization values to actors. Use without arguments for help.	customization=外貌#glossary		
 bf174bb51c	Glamourer/Gui/GlamourerChangelog.cs	282	review	-	Added an option for designs to always force a redraw when applied to a character, regardless of whether it is necessary or not.	redraw=重繪#glossary		
@@ -1394,11 +1394,11 @@ d798fba3c1	Glamourer/Gui/Materials/MaterialDrawer.cs	172	translate	P1	Revert	Rev
 537465baeb	Glamourer/Gui/Materials/MaterialDrawer.cs	223	translate	P1	The selected advanced dye row already exists.	Dye=染色#Addon:4695:0	所選的進階染色列已存在。	
 2102dec526	Glamourer/Gui/Materials/MaterialDrawer.cs	223	translate	P1	Add the selected advanced dye row.	Dye=染色#Addon:4695:0	新增所選的進階染色列。	
 79472083e9	Glamourer/Gui/Materials/MaterialDrawer.cs	230	preserve	-	Material AA	Material=必要素材#Addon:10372:0		width measurement for the English drag format
-f8a7a196f3	Glamourer/Gui/Materials/MaterialDrawer.cs	231	preserve	-	Material {0}	Material=必要素材#Addon:10372:0		drag format, kept short
+f8a7a196f3	Glamourer/Gui/Materials/MaterialDrawer.cs	231	translate	P1	Material {0}	!Material=必要素材#Addon:10372:0	材質 {0}	kept decision 599
 9aa0d2347d	Glamourer/Gui/Materials/MaterialDrawer.cs	232	internal-id	-				
 9d7ac67a9f	Glamourer/Gui/Materials/MaterialDrawer.cs	239	translate	P1	Drag this to the left or right to change its value.		向左或向右拖曳以變更其數值。	
 24cf3e81fb	Glamourer/Gui/Materials/MaterialDrawer.cs	244	preserve	-	Row 0000			width measurement for the English drag format
-bb847af991	Glamourer/Gui/Materials/MaterialDrawer.cs	245	preserve	-	Row {0}{1}			drag format, kept short
+bb847af991	Glamourer/Gui/Materials/MaterialDrawer.cs	245	translate	P1	Row {0}{1}		列 {0}{1}	kept decision 602
 f5790b65eb	Glamourer/Gui/Materials/MaterialDrawer.cs	246	internal-id	-				
 5572cf01cb	Glamourer/Gui/Materials/MaterialDrawer.cs	252	translate	P1	Drag this to the left or right to change its value.		向左或向右拖曳以變更其數值。	
 fc6992f4a7	Glamourer/Gui/Materials/MaterialDrawer.cs	259	internal-id	-				
@@ -1510,7 +1510,7 @@ bdddc9ae32	Glamourer/Gui/Tabs/ActorTab/ActorSelector.cs	65	translate	P1	: show o
 c729789b56	Glamourer/Gui/Tabs/ActorTab/ActorSelector.cs	71	preserve	-	<s>			
 f3539731e7	Glamourer/Gui/Tabs/ActorTab/ActorSelector.cs	73	translate	P1	: show only special screen characters.		：只顯示特殊畫面角色。	
 89207ee6cd	Glamourer/Gui/Tabs/ActorTab/ActorSelector.cs	75	preserve	-	<w>			
-4514e3f8cd	Glamourer/Gui/Tabs/ActorTab/ActorSelector.cs	77	translate	P1	: show only players from your world.	World=全 World#Addon:1292:0;World=world#Addon:1570:0;World=全世界#Addon:1571:0;World=界內招募#Addon:10891:0;World=World內招募#Addon:10917:0;World=World#Addon:13634:0;World=World名#Addon:15833:0	：只顯示來自你的 World 的玩家。	
+4514e3f8cd	Glamourer/Gui/Tabs/ActorTab/ActorSelector.cs	77	translate	P1	: show only players from your world.	World=全 World#Addon:1292:0;World=world#Addon:1570:0;World=全世界#Addon:1571:0;World=界內招募#Addon:10891:0;World=World內招募#Addon:10917:0;World=World#Addon:13634:0;World=World名#Addon:15833:0	：只顯示來自你的伺服器的玩家。	
 c91cbc3385	Glamourer/Gui/Tabs/ActorTab/ActorSelector.cs	86	internal-id	-				
 054e463752	Glamourer/Gui/Tabs/ActorTab/ActorSelector.cs	101	parser	-				
 4b401e607e	Glamourer/Gui/Tabs/ActorTab/ActorSelector.cs	102	parser	-	<p>			
@@ -1684,7 +1684,7 @@ b4aca43e4e	Glamourer/Gui/Tabs/AutomationTab/SetSelector.cs	276	translate	P1	Fulf
 6bced3e5ec	Glamourer/Gui/Tabs/AutomationTab/SetSelector.cs	278	translate	P1	Not have had anything applied to the same value before from a different design.	design=設計#glossary	先前沒有其他設計對同一數值套用過任何內容。	
 02a720c4cd	Glamourer/Gui/Tabs/AutomationTab/SetSelector.cs	287	internal-id	-	New Design	Design=肖像設計#Addon:14684:0;Design=樣式編輯#Addon:15018:0		placeholder player name for the identifier
 99590e3161	Glamourer/Gui/Tabs/AutomationTab/SetSelector.cs	289	translate	P1	Create a new Automatic Design Set for {0}. The associated player can be changed later.	!Design=肖像設計#Addon:14684:0;!Design=樣式編輯#Addon:15018:0	為 {0} 建立新的自動設計組。關聯的玩家之後可以變更。	
-50dcf626e2	Glamourer/Gui/Tabs/AutomationTab/SetSelector.cs	290	preserve	-	New Automation Set			default name stored in configuration
+50dcf626e2	Glamourer/Gui/Tabs/AutomationTab/SetSelector.cs	290	translate	P1	New Automation Set	automation=自動化#glossary	新自動化設定組	kept decision 600; default set name, created in the UI language
 10975f9594	Glamourer/Gui/Tabs/AutomationTab/SetSelector.cs	295	translate	P1	Duplicate the current Automatic Design Set.	!Design=肖像設計#Addon:14684:0;!Design=樣式編輯#Addon:15018:0	複製目前的自動設計組。	
 b1349a1ed3	Glamourer/Gui/Tabs/AutomationTab/SetSelector.cs	306	translate	P1	Delete the currently selected design set.	design=設計#glossary	刪除目前選擇的設計組。	
 a4cdadf77c	Glamourer/Gui/Tabs/AutomationTab/SetSelector.cs	307	translate	P1	Delete the currently selected design set.\nHold {0} to delete.	Hold=按住#Addon:7793:0;Hold=保留#Addon:8136:0;design=設計#glossary	刪除目前選擇的設計組。\n按住 {0} 以刪除。	
@@ -2106,7 +2106,7 @@ baf4d1d2ba	Glamourer/Gui/Tabs/DebugTab/NpcAppearancePanel.cs	66	preserve	-
 71a383f78b	Glamourer/Gui/Tabs/DebugTab/NpcAppearancePanel.cs	76	preserve	-	E			
 a70a77f3c6	Glamourer/Gui/Tabs/DebugTab/ObjectManagerPanel.cs	13	review	-	Object Manager			
 1d92efa389	Glamourer/Gui/Tabs/DebugTab/ObjectManagerPanel.cs	24	internal-id	-				
-a1cb9d73fc	Glamourer/Gui/Tabs/DebugTab/ObjectManagerPanel.cs	29	translate	P2	World	World=全 World#Addon:1292:0;World=world#Addon:1570:0;World=全世界#Addon:1571:0;World=界內招募#Addon:10891:0;World=World內招募#Addon:10917:0;World=World#Addon:13634:0;World=World名#Addon:15833:0		
+a1cb9d73fc	Glamourer/Gui/Tabs/DebugTab/ObjectManagerPanel.cs	29	translate	P2	World	World=伺服器#glossary		
 11ca795530	Glamourer/Gui/Tabs/DebugTab/ObjectManagerPanel.cs	30	translate	P2	Service Missing			
 2bfec7b1de	Glamourer/Gui/Tabs/DebugTab/ObjectManagerPanel.cs	33	translate	P2	Player Character	Player=玩家#Addon:973:0;Character=角色#Addon:230:0;Character=靠近角色#Addon:4045:0;Character=人物#Addon:14685:0		
 f25f7f2620	Glamourer/Gui/Tabs/DebugTab/ObjectManagerPanel.cs	34	preserve	-	{0} ({1})			
@@ -2173,10 +2173,10 @@ d070f374f8	Glamourer/Gui/Tabs/DesignTab/DesignDetailTab.cs	98	translate	P0	Could
 e415491e0a	Glamourer/Gui/Tabs/DesignTab/DesignDetailTab.cs	109	translate	P1	Full Selector Path		完整選擇器路徑	
 88bae51b4b	Glamourer/Gui/Tabs/DesignTab/DesignDetailTab.cs	113	internal-id	-				
 8fcbbe8a92	Glamourer/Gui/Tabs/DesignTab/DesignDetailTab.cs	128	translate	P0	Could not rename or move design	design=設計#glossary	無法重新命名或移動設計	
-da41802d97	Glamourer/Gui/Tabs/DesignTab/DesignDetailTab.cs	131	preserve	-	Quick Design Bar	Design=肖像設計#Addon:14684:0;Design=樣式編輯#Addon:15018:0		feature name
+da41802d97	Glamourer/Gui/Tabs/DesignTab/DesignDetailTab.cs	131	translate	P1	Quick Design Bar	Design=肖像設計#Addon:14684:0;Design=樣式編輯#Addon:15018:0	快速設計列	kept decision 27
 46d95f381b	Glamourer/Gui/Tabs/DesignTab/DesignDetailTab.cs	133	translate	P1	Display		顯示	
 ad5a2f4df3	Glamourer/Gui/Tabs/DesignTab/DesignDetailTab.cs	137	translate	P1	Hide		隱藏	
-51ca5bb7b1	Glamourer/Gui/Tabs/DesignTab/DesignDetailTab.cs	142	translate	P1	Display or hide this design in your quick design bar.	design=設計#glossary	在 Quick Design Bar 中顯示或隱藏此設計。	
+51ca5bb7b1	Glamourer/Gui/Tabs/DesignTab/DesignDetailTab.cs	142	translate	P1	Display or hide this design in your quick design bar.	design=設計#glossary	在快速設計列中顯示或隱藏此設計。	
 e9a942b96a	Glamourer/Gui/Tabs/DesignTab/DesignDetailTab.cs	146	translate	P1	Force Redrawing		強制重繪	
 7c7b4c7387	Glamourer/Gui/Tabs/DesignTab/DesignDetailTab.cs	148	internal-id	-				
 5364029ff9	Glamourer/Gui/Tabs/DesignTab/DesignDetailTab.cs	150	translate	P1	Set this design to always force a redraw when it is applied through any means.	design=設計#glossary;redraw=重繪#glossary	將此設計設為以任何方式套用時都強制重繪。	
@@ -2213,8 +2213,8 @@ afcfcbe79e	Glamourer/Gui/Tabs/DesignTab/DesignFileSystemSelector.cs	244	translat
 67758cb58a	Glamourer/Gui/Tabs/DesignTab/DesignFileSystemSelector.cs	263	translate	P1	No design selected.	design=設計#glossary	未選擇設計。	
 6bcaa09514	Glamourer/Gui/Tabs/DesignTab/DesignFileSystemSelector.cs	264	translate	P1	Clone the currently selected design to a duplicate	design=設計#glossary	將目前選擇的設計複製為副本	
 650c0bd5a0	Glamourer/Gui/Tabs/DesignTab/DesignFileSystemSelector.cs	270	internal-id	-				
-f1df28317b	Glamourer/Gui/Tabs/DesignTab/DesignFileSystemSelector.cs	274	preserve	-	design			word inserted into an OtterGui English sentence
-7be57e2d00	Glamourer/Gui/Tabs/DesignTab/DesignFileSystemSelector.cs	274	preserve	-	designs			word inserted into an OtterGui English sentence
+f1df28317b	Glamourer/Gui/Tabs/DesignTab/DesignFileSystemSelector.cs	274	translate	P1	design	design=設計#glossary	設計	kept decision 597; noun inserted into OtterGui's delete button tooltip
+7be57e2d00	Glamourer/Gui/Tabs/DesignTab/DesignFileSystemSelector.cs	274	translate	P1	designs		設計	kept decision 598; noun inserted into OtterGui's delete button tooltip
 572ba4a49e	Glamourer/Gui/Tabs/DesignTab/DesignFileSystemSelector.cs	278	internal-id	-				
 e12500defa	Glamourer/Gui/Tabs/DesignTab/DesignFileSystemSelector.cs	289	translate	P0	Could not create a design, clipboard did not contain valid design data.	design=設計#glossary	無法建立設計，剪貼簿中沒有有效的設計資料。	
 0da35c9cb9	Glamourer/Gui/Tabs/DesignTab/DesignFileSystemSelector.cs	320	translate	P1	Filter designs for those where their full paths or names contain the given substring.\n		篩選完整路徑或名稱包含指定字串的設計。\n	
@@ -2416,13 +2416,13 @@ f521eff2d1	Glamourer/Gui/Tabs/DesignTab/MultiDesignPanel.cs	186	translate	P1	No 
 71816b8b8c	Glamourer/Gui/Tabs/DesignTab/MultiDesignPanel.cs	187	translate	P1	"No selected design contains the tag ""{0}"" locally."	design=設計#glossary	"沒有選擇的設計在本地包含標籤 ""{0}""。"	
 f4c1ff7510	Glamourer/Gui/Tabs/DesignTab/MultiDesignPanel.cs	188	translate	P1	"Remove the local tag ""{0}"" from {1} designs:\n\n\t{2}"		"從 {1} 個設計移除本地標籤 ""{0}""：\n\n\t{2}"	
 cb7675fa0a	Glamourer/Gui/Tabs/DesignTab/MultiDesignPanel.cs	188	preserve	-	\n\t			
-b5d9163ff1	Glamourer/Gui/Tabs/DesignTab/MultiDesignPanel.cs	199	translate	P1	Multi QDB:		多重 QDB：	
-67a7cc4692	Glamourer/Gui/Tabs/DesignTab/MultiDesignPanel.cs	204	translate	P1	All {0} selected designs are already displayed in the quick design bar.	design=設計#glossary	選擇的 {0} 個設計都已顯示在 Quick Design Bar 中。	
-2019f9f2e3	Glamourer/Gui/Tabs/DesignTab/MultiDesignPanel.cs	205	translate	P1	Display all {0} selected designs in the quick design bar. Changes {1} designs.	!Display All=全部顯示#Addon:6333:0;!Display All=顯示全員#Addon:12919:0;design=設計#glossary	在 Quick Design Bar 中顯示所有選擇的 {0} 個設計。會變更 {1} 個設計。	
-061a7463d8	Glamourer/Gui/Tabs/DesignTab/MultiDesignPanel.cs	206	translate	P1	Display Selected Designs in QDB		在 QDB 中顯示選擇的設計	
-173b1af880	Glamourer/Gui/Tabs/DesignTab/MultiDesignPanel.cs	214	translate	P1	All {0} selected designs are already hidden in the quick design bar.	design=設計#glossary	選擇的 {0} 個設計都已在 Quick Design Bar 中隱藏。	
-74a6878a29	Glamourer/Gui/Tabs/DesignTab/MultiDesignPanel.cs	215	translate	P1	Hide all {0} selected designs in the quick design bar. Changes {1} designs.	!Hide All=全隱藏#Addon:13161:0;design=設計#glossary	在 Quick Design Bar 中隱藏所有選擇的 {0} 個設計。會變更 {1} 個設計。	
-a1906f6f65	Glamourer/Gui/Tabs/DesignTab/MultiDesignPanel.cs	216	translate	P1	Hide Selected Designs in QDB		在 QDB 中隱藏選擇的設計	
+b5d9163ff1	Glamourer/Gui/Tabs/DesignTab/MultiDesignPanel.cs	199	translate	P1	Multi QDB:		多重快速設計列：	
+67a7cc4692	Glamourer/Gui/Tabs/DesignTab/MultiDesignPanel.cs	204	translate	P1	All {0} selected designs are already displayed in the quick design bar.	design=設計#glossary	選擇的 {0} 個設計都已顯示在快速設計列中。	
+2019f9f2e3	Glamourer/Gui/Tabs/DesignTab/MultiDesignPanel.cs	205	translate	P1	Display all {0} selected designs in the quick design bar. Changes {1} designs.	!Display All=全部顯示#Addon:6333:0;!Display All=顯示全員#Addon:12919:0;design=設計#glossary	在快速設計列中顯示所有選擇的 {0} 個設計。會變更 {1} 個設計。	
+061a7463d8	Glamourer/Gui/Tabs/DesignTab/MultiDesignPanel.cs	206	translate	P1	Display Selected Designs in QDB		在快速設計列中顯示選擇的設計	
+173b1af880	Glamourer/Gui/Tabs/DesignTab/MultiDesignPanel.cs	214	translate	P1	All {0} selected designs are already hidden in the quick design bar.	design=設計#glossary	選擇的 {0} 個設計都已在快速設計列中隱藏。	
+74a6878a29	Glamourer/Gui/Tabs/DesignTab/MultiDesignPanel.cs	215	translate	P1	Hide all {0} selected designs in the quick design bar. Changes {1} designs.	!Hide All=全隱藏#Addon:13161:0;design=設計#glossary	在快速設計列中隱藏所有選擇的 {0} 個設計。會變更 {1} 個設計。	
+a1906f6f65	Glamourer/Gui/Tabs/DesignTab/MultiDesignPanel.cs	216	translate	P1	Hide Selected Designs in QDB		在快速設計列中隱藏選擇的設計	
 9fd326bc3f	Glamourer/Gui/Tabs/DesignTab/MultiDesignPanel.cs	227	translate	P1	Multi Lock:		批次鎖定：	
 fa384c9435	Glamourer/Gui/Tabs/DesignTab/MultiDesignPanel.cs	232	translate	P1	All {0} selected designs are already write protected.		選擇的 {0} 個設計都已啟用防寫保護。	
 4625f472f4	Glamourer/Gui/Tabs/DesignTab/MultiDesignPanel.cs	233	translate	P1	Write-protect all {0} designs. Changes {1} designs.		為所有 {0} 個設計啟用防寫保護。會變更 {1} 個設計。	
@@ -2508,12 +2508,8 @@ decfe61fb0	Glamourer/Gui/Tabs/DesignTab/RenameField.cs	21	translate	P1	Show both
 cc05af91e7	Glamourer/Gui/Tabs/DesignTab/RenameField.cs	23	translate	P1	Show both rename fields in the context menu for designs, but put the keyboard cursor on the design name field	design=設計#glossary	在設計的右鍵選單中顯示兩個重新命名欄位，但將鍵盤游標放在設計名稱欄位	
 d5624b9e40	Glamourer/Gui/Tabs/HeaderDrawer.cs	57	translate	P1	Toggle incognito mode off.	incognito=匿名#glossary	關閉匿名模式。	
 20aa78373b	Glamourer/Gui/Tabs/HeaderDrawer.cs	58	translate	P1	Toggle incognito mode on.	incognito=匿名#glossary	開啟匿名模式。	
-91f6b40795	Glamourer/Gui/Tabs/HeaderDrawer.cs	59	translate	P1	Toggle incognito mode off.\n\nHold {0} while clicking to toggle.	incognito=匿名#glossary;Hold=按住#Addon:7793:0;Hold=保留#Addon:8136:0	"關閉匿名模式。
-
-按住 {0} 並點擊以切換。"	
-4ea78f9ec9	Glamourer/Gui/Tabs/HeaderDrawer.cs	60	translate	P1	Toggle incognito mode on.\n\nHold {0} while clicking to toggle.	incognito=匿名#glossary;Hold=按住#Addon:7793:0;Hold=保留#Addon:8136:0	"開啟匿名模式。
-
-按住 {0} 並點擊以切換。"	
+91f6b40795	Glamourer/Gui/Tabs/HeaderDrawer.cs	59	translate	P1	Toggle incognito mode off.\n\nHold {0} while clicking to toggle.	incognito=匿名#glossary;Hold=按住#Addon:7793:0;Hold=保留#Addon:8136:0	關閉匿名模式。\n\n按住 {0} 並點擊以切換。	
+4ea78f9ec9	Glamourer/Gui/Tabs/HeaderDrawer.cs	60	translate	P1	Toggle incognito mode on.\n\nHold {0} while clicking to toggle.	incognito=匿名#glossary;Hold=按住#Addon:7793:0;Hold=保留#Addon:8136:0	開啟匿名模式。\n\n按住 {0} 並點擊以切換。	
 61eca2e260	Glamourer/Gui/Tabs/MessageTab.cs	14	translate	P0	Messages	Messages=訊息#Addon:2581:0	訊息	
 9c506ab72f	Glamourer/Gui/Tabs/NpcTab/LocalNpcAppearanceData.cs	15	preserve	-				
 b003ce9ea4	Glamourer/Gui/Tabs/NpcTab/LocalNpcAppearanceData.cs	60	parser	-				
@@ -2610,138 +2606,170 @@ ae4c11e9a7	Glamourer/Gui/Tabs/SettingsTab/CollectionOverrideDrawer.cs	143	intern
 442bdadf7d	Glamourer/Gui/Tabs/SettingsTab/CollectionOverrideDrawer.cs	158	translate	P1	The identifier string {0} does not result in a valid identifier{1}		識別碼字串 {0} 無法產生有效的識別碼{1}	
 992a12f128	Glamourer/Gui/Tabs/SettingsTab/CollectionOverrideDrawer.cs	158	preserve	-	.			
 09c912e56a	Glamourer/Gui/Tabs/SettingsTab/CollectionOverrideDrawer.cs	158	preserve	-	:\n\n{0}			
-36a1977ff2	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	39	translate	P0	Settings		設定	
-c966e35b44	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	43	internal-id	-	MainWindowChild			
-b828171830	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	47	translate	P1	Enable Auto Designs		啟用自動設計	
-d8ac2bf455	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	48	translate	P1	Enable the application of designs associated to characters in the Automation tab to be applied automatically.	automation=自動化#glossary	啟用後，自動化分頁中與角色關聯的設計會自動套用。	
-669d6cc8f7	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	59	internal-id	-	SettingsChild			
-6e791c6c8d	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	74	translate	P1	Glamourer Behavior	!Behavior=行動方式#Addon:8316:0	Glamourer 行為	
-713ddbccba	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	77	translate	P1	Always Apply Entire Weapon for Mainhand		主手一律套用整套武器	
-81ef35c7b6	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	78	translate	P1	When manually applying a mainhand item, will also apply a corresponding offhand and potentially gauntlets for certain fist weapons.		手動套用主手物品時，也會套用對應的副手，某些格鬥武器還可能套用手套。	
-9b3e947835	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	80	translate	P1	Use Replacement Gear for Gear Unavailable to Your Race or Gender	Gear=選擇裝備#Addon:852:0;Gear=裝備#Addon:3272:0;Gear=所選裝備#Addon:4762:0;Gear=通常裝備#Addon:16031:0;!Race=出賽#Addon:9133:0;Gender=性別#Addon:15606:0;Race=種族#Lobby:2015:3	對你的種族或性別無法使用的裝備使用替代裝備	
-83ecfffb80	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	81	translate	P1	Use different gender- and race-appropriate models as a substitute when detecting certain items not available for a characters current gender and race.	!Current Gender=符合目前性別#Addon:15615:0	偵測到某些角色目前性別與種族無法使用的物品時，以適合該性別與種族的其他模型替代。	
-5420f7119a	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	83	translate	P1	Do Not Apply Unobtained Items in Automation	!Unobtained=僅顯示未學會#Addon:14720:0;Items=道具訊息#Addon:1926:0;Items=其他#Addon:1966:0;Items=物品#Addon:3650:0;Items=特殊道具#Addon:10409:0;automation=自動化#glossary	自動化中不套用未取得的物品	
-b54e959ca1	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	84	translate	P1	Enable this if you want automatically applied designs to only consider items and customizations you have actually unlocked once, and skip those you have not.		若你希望自動套用的設計只考慮你實際解鎖過的物品與外貌，並略過未解鎖的項目，請啟用此項。	
-cdd6d49dcb	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	86	translate	P1	Respect Manual Changes When Editing Automation	automation=自動化#glossary	編輯自動化時保留手動變更	
-e39f7ca9d0	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	87	translate	P1	Whether changing any currently active automation group will respect manual changes to the character before re-applying the changed automation or not.	automation=自動化#glossary	變更目前啟用中的自動化群組時，是否在重新套用變更後的自動化之前保留對角色的手動變更。	
-c415934e87	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	89	translate	P1	Enable Festival Easter-Eggs	Festival=節日#Addon:16294:0	啟用節日彩蛋	
-887403b306	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	90	translate	P1	Glamourer may do some fun things on specific dates. Disable this if you do not want your experience disrupted by this.		Glamourer 可能會在特定日期做一些有趣的事。若你不希望遊戲體驗被打擾，請停用此項。	
-04a720c8e4	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	92	translate	P1	Auto-Reload Gear	Gear=選擇裝備#Addon:852:0;Gear=裝備#Addon:3272:0;Gear=所選裝備#Addon:4762:0;Gear=通常裝備#Addon:16031:0	自動重新載入裝備	
-db36d6ddfc	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	93	translate	P1	Automatically reload equipment pieces on your own character when changing any mod options in Penumbra in their associated collection.	mod=模組#glossary	在 Penumbra 中變更相關合集的任何模組選項時，自動重新載入你自己角色身上的裝備。	
-bd98afb828	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	95	translate	P1	Attach to PCP-Handling	!Attach=添加到附件#Addon:94:0	整合 PCP 處理	
-6335775928	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	96	translate	P1	Add the actor's glamourer state when a PCP is created by Penumbra, and create a design and apply it if possible when a PCP is installed by Penumbra.	design=設計#glossary	Penumbra 建立 PCP 時加入該角色的 Glamourer 狀態，並在 Penumbra 安裝 PCP 時建立設計並盡可能套用。	
-cacc3530fa	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	100	translate	P1	Delete all PCP Designs	!Delete All=全部刪除#Addon:11488:0;!Delete All=刪除全部貼紙#Addon:14086:0	刪除所有 PCP 設計	
-1aa1fe29e0	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	100	translate	P1	Deletes all designs tagged with 'PCP' from the design list.	design=設計#glossary	從設計清單中刪除所有標記為 'PCP' 的設計。	
-fba1e0c787	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	103	translate	P1	\nHold {0} while clicking.	Hold=按住#Addon:7793:0;Hold=保留#Addon:8136:0	\n點擊時按住 {0}。	
-562986b87e	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	104	translate	P1	Revert Manual Changes on Zone Change	Revert=復原#Addon:6285:0;zone=區域#glossary	切換區域時復原手動變更	
-67803c13c9	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	105	translate	P1	Restores the old behaviour of reverting your character to its game or automation base whenever you change the zone.	zone=區域#glossary;automation=自動化#glossary	恢復舊的行為：每次切換區域時，將角色復原為其遊戲或自動化的基礎狀態。	
-743465e5b1	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	108	translate	P1	Always Apply Associated Mods		一律套用關聯模組	
-c79ff493dc	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	109	translate	P1	Whenever a design is applied to a character (including via automation), Glamourer will try to apply its associated mod settings to the collection currently associated with that character, if it is available.\n\n	design=設計#glossary;automation=自動化#glossary;mod=模組#glossary	每當設計套用到角色時（包括透過自動化），若該角色目前有可用的關聯合集，Glamourer 會嘗試將設計所關聯的模組設定套用到該合集。\n\n	
-ec87410a5a	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	110	translate	P1	Glamourer will NOT revert these applied settings automatically. This may mess up your collection and configuration.\n\n		Glamourer 不會自動復原這些已套用的設定。這可能會弄亂你的合集與設定。\n\n	
-0694ad0508	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	111	translate	P1	If you enable this setting, you are aware that any resulting misconfiguration is your own fault.		若你啟用此設定，即表示你了解因此造成的任何設定錯誤都由你自行負責。	
-9f25238d7b	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	113	translate	P1	Use Temporary Mod Settings	mod=模組#glossary	使用暫時模組設定	
-2962af1574	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	114	translate	P1	Apply all settings as temporary settings so they will be reset when Glamourer or the game shut down.	!Apply All=全部應用#Addon:8273:0	將所有設定以暫時設定套用，在 Glamourer 或遊戲關閉時重設。	
-5b51d7bbd6	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	117	translate	P1	Prevent Random Design Repeats	!Design=肖像設計#Addon:14684:0;!Design=樣式編輯#Addon:15018:0	避免隨機設計重複	
-f2349cbb51	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	118	translate	P1	When using random designs, prevent the same design from being chosen twice in a row.	design=設計#glossary	使用隨機設計時，避免連續兩次選到同一個設計。	
-7991b12e87	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	125	translate	P1	Design Defaults	!Design=肖像設計#Addon:14684:0;!Design=樣式編輯#Addon:15018:0;!Defaults=恢復初期設定#Addon:5794:0	設計預設值	
-66df1400f0	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	128	translate	P1	Locked Designs		鎖定設計	
-a3601f0ccb	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	128	translate	P1	Newly created designs will be locked to prevent unintended changes.		新建立的設計會被鎖定，以防止意外變更。	
-ec6241ed26	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	130	translate	P1	Show in Quick Design Bar	!Design=肖像設計#Addon:14684:0;!Design=樣式編輯#Addon:15018:0	在 Quick Design Bar 中顯示	
-baab85714d	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	130	translate	P1	Newly created designs will be shown in the quick design bar by default.	design=設計#glossary	新建立的設計預設會顯示在 Quick Design Bar 中。	
-86d0f95ee0	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	132	translate	P1	Reset Advanced Dyes	!Dyes=染劑#Addon:4703:0;Dye=染色#Addon:4695:0	重設進階染色	
-d3bba4feb5	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	132	translate	P1	Newly created designs will be configured to reset advanced dyes on application by default.	Dye=染色#Addon:4695:0	新建立的設計預設會設為套用時重設進階染色。	
-44a3026278	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	134	translate	P1	Always Force Redraw	redraw=重繪#glossary	一律強制重繪	
-51e24f5cb6	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	134	translate	P1	Newly created designs will be configured to force character redraws on application by default.		新建立的設計預設會設為套用時強制重繪角色。	
-9a0395aa1a	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	136	translate	P1	Reset Temporary Settings		重設暫時設定	
-c781385cad	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	137	translate	P1	Newly created designs will be configured to clear all advanced settings applied by Glamourer to the collection by default.	!Advanced Settings=打開銘牌樣式詳細設定#Addon:15089:0;!Advanced Settings=打開鬧鐘詳細設定#Addon:16280:0	新建立的設計預設會設為清除 Glamourer 套用到合集的所有進階設定。	
-1bae0594be	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	142	internal-id	-				
-850a0358ee	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	148	translate	P1	Default PCP Organizational Folder	folder=資料夾#glossary	預設 PCP 整理資料夾	
-7866ef6c3d	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	149	translate	P1	The folder any designs created due to penumbra character packs are moved to on creation.\nLeave blank to import into Root.	folder=資料夾#glossary	因 Penumbra 角色包而建立的設計，建立時會移動到此資料夾。\n留空則匯入到根目錄。	
-91525b8ec6	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	153	internal-id	-				
-8737cff196	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	159	translate	P1	Default PCP Design Color	!Design=肖像設計#Addon:14684:0;!Design=樣式編輯#Addon:15018:0	預設 PCP 設計顏色	
-b3f91fd077	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	160	translate	P1	The name of the color group any designs created due to penumbra character packs are assigned.\nLeave blank for no specific color assignment.		因 Penumbra 角色包而建立的設計所指定的顏色群組名稱。\n留空則不指定特定顏色。	
-a95264fb0f	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	165	translate	P1	Interface		介面	
-7ddf2e6b20	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	168	translate	P1	Show Quick Design Bar	!Design=肖像設計#Addon:14684:0;!Design=樣式編輯#Addon:15018:0	顯示 Quick Design Bar	
-3fc5817d6a	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	169	translate	P1	Show a bar separate from the main window that allows you to quickly apply designs or revert your character and target.		顯示一個獨立於主視窗的工具列，讓你快速套用設計，或復原你的角色與目標。	
-d60b2f23cf	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	171	translate	P1	Lock Quick Design Bar	!Design=肖像設計#Addon:14684:0;!Design=樣式編輯#Addon:15018:0	鎖定 Quick Design Bar	
-6cada199fd	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	171	translate	P1	Prevent the quick design bar from being moved and lock it in place.	!design=設計#glossary	防止 Quick Design Bar 被移動，將其固定在原位。	
-5f788c4ffd	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	174	translate	P1	Hotkey to Toggle Quick Design Bar	!Design=肖像設計#Addon:14684:0;!Design=樣式編輯#Addon:15018:0	切換 Quick Design Bar 的快捷鍵	
-fcffc7346b	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	174	translate	P1	Set a hotkey that opens or closes the quick design bar.	!design=設計#glossary	設定開啟或關閉 Quick Design Bar 的快捷鍵。	
-96bc7396bb	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	179	translate	P1	Show Quick Design Bar in Main Window	!Design=肖像設計#Addon:14684:0;!Design=樣式編輯#Addon:15018:0	在主視窗中顯示 Quick Design Bar	
-e6e489ba59	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	180	translate	P1	Show the quick design bar in the tab selection part of the main window, too.	!design=設計#glossary	也在主視窗的分頁選擇區顯示 Quick Design Bar。	
-0882a3a9d9	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	188	translate	P1	Enable Game Context Menus		啟用遊戲右鍵選單	
-084c0a2d67	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	188	translate	P1	Whether to show a Try On via Glamourer button on context menus for equippable items.	Try On=試穿#Addon:2426:0	是否在可裝備物品的右鍵選單中顯示「透過 Glamourer 試穿」按鈕。	
-fd3efd746e	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	197	translate	P1	Show Window when UI is Hidden	!Hidden=隱藏資源#Addon:627:0	隱藏介面時仍顯示視窗	
-59848803f9	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	197	translate	P1	Whether to show Glamourer windows even when the games UI is hidden.		即使遊戲介面已隱藏，是否仍顯示 Glamourer 視窗。	
-d5db2be902	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	203	translate	P1	Hide Window in Cutscenes		過場動畫中隱藏視窗	
-f9dcac0ca8	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	204	translate	P1	Whether the main Glamourer window should automatically be hidden when entering cutscenes or not.		進入過場動畫時是否自動隱藏 Glamourer 主視窗。	
-55fd7003f5	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	211	translate	P1	Lock Main Window		鎖定主視窗	
-8851c5d093	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	211	translate	P1	Prevent the main window from being moved and lock it in place.		防止主視窗被移動，將其固定在原位。	
-84deb2d8d2	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	214	translate	P1	Open Main Window at Game Start		遊戲啟動時開啟主視窗	
-41477c5461	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	214	translate	P1	Whether the main Glamourer window should be open or closed after launching the game.		啟動遊戲後，Glamourer 主視窗應為開啟或關閉。	
-74c5c5d751	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	220	translate	P1	Smaller Equip Display	Equip=裝備#Addon:96:0;Equip=變更裝備#Addon:757:0;Equip=僱員裝備#Addon:778:0;Equip=應用#Addon:3193:0	縮小裝備顯示	
-ab5a507e98	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	220	translate	P1	Use single-line display without icons and small dye buttons instead of double-line display.	Dye=染色#Addon:4695:0	使用不含圖示並搭配小型染色按鈕的單行顯示，而非雙行顯示。	
-4c267cefb2	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	223	translate	P1	Show Application Checkboxes	!Application=入會申請#Addon:102654:0	顯示套用勾選框	
-e412218960	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	224	translate	P1	Show the application checkboxes in the Customization and Equipment panels of the design tab, instead of only showing them under Application Rules.	Equipment=裝備#Addon:11333:0;!Application=入會申請#Addon:102654:0;customization=外貌#glossary;design=設計#glossary	在設計分頁的外貌與裝備面板中顯示套用勾選框，而不只在套用規則下顯示。	
-48eac4dcf6	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	226	translate	P1	Design Deletion Modifier	!Design=肖像設計#Addon:14684:0;!Design=樣式編輯#Addon:15018:0	刪除設計的修飾鍵	
-856778deda	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	227	translate	P1	A modifier you need to hold while clicking the Delete Design button for it to take effect.	!Design=肖像設計#Addon:14684:0;!Design=樣式編輯#Addon:15018:0	點擊刪除設計按鈕時需要按住的修飾鍵，才能使其生效。	
-349bcbd8c5	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	230	translate	P1	Incognito Modifier	incognito=匿名#glossary	匿名修飾鍵	
-01609d0f08	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	231	translate	P1	A modifier you need to hold while clicking the Incognito button for it to take effect.	incognito=匿名#glossary	點擊匿名按鈕時需要按住的修飾鍵，才能使其生效。	
-97db68ce2f	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	235	translate	P1	Auto-Open Design Folders	!Design=肖像設計#Addon:14684:0;!Design=樣式編輯#Addon:15018:0;folder=資料夾#glossary	自動展開設計資料夾	
-3da9611346	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	236	translate	P1	Have design folders open or closed as their default state after launching.	design=設計#glossary	啟動後設計資料夾預設為展開或收合。	
-3bb3317fbf	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	241	translate	P1	Show the following panels in their respective tabs:		在各自的分頁中顯示下列面板：	
-56176cfde5	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	243	internal-id	-	##panelTable			
-fbccce20c3	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	258	translate	P1	Allow Double-Clicking Designs to Apply		允許雙擊設計以套用	
-955d8b7910	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	259	translate	P1	Tries to apply a design to the current player character When double-clicking it in the design selector.	design=設計#glossary	在設計選擇器中雙擊設計時，嘗試將其套用到目前的玩家角色。	
-b39d8f54a8	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	261	translate	P1	Show all Application Rule Checkboxes for Automation	!Show All=顯示全部#Addon:555:0;!Show All=顯示所有影子#Addon:4215:0;!Show All=完全顯示#Addon:7823:0;!Show All=全部顯示#Addon:7925:0;!Show All=顯示所有人#Addon:7965:0;!Show All=顯示所有物品#Addon:8900:0;!Show All=全顯示#Addon:13160:0;!Application=入會申請#Addon:102654:0;automation=自動化#glossary	為自動化顯示所有套用規則勾選框	
-76d153f8cc	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	262	translate	P1	Show multiple separate application rule checkboxes for automated designs, instead of a single box for enabling or disabling.		為自動化設計顯示多個獨立的套用規則勾選框，而非單一的啟用或停用勾選框。	
-3a2ebc0414	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	264	translate	P1	Show Unobtained Item Warnings	!Unobtained=僅顯示未學會#Addon:14720:0;Item=道具#Addon:355:0;Item=裝備#Addon:856:0;Item=道具名#Addon:2163:0;Item=物品#Addon:2167:0;Item=物品名#Addon:3403:0;Item=所需道具#Addon:4376:0;Item=籌備委託品#Addon:4576:0;Item=接受道具#Addon:4930:0;Item=搜尋範圍#Addon:12206:0	顯示未取得道具警告	
-a34974c5b9	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	265	translate	P1	Show information whether you have unlocked all items and customizations in your automated design or not.	design=設計#glossary	顯示你是否已解鎖自動化設計中所有物品與外貌的資訊。	
-4d2702de4a	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	267	translate	P1	Show Color Display Config		顯示顏色顯示設定	
-62cbb61240	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	267	translate	P1	Show the Color Display configuration options in the Advanced Customization panels.	customization=外貌#glossary	在進階外貌面板中顯示顏色顯示的設定選項。	
-e55f98f29e	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	269	translate	P1	Show Palette+ Import Button		顯示 Palette+ 匯入按鈕	
-f0675a7a29	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	270	translate	P1	Show the import button that allows you to import Palette+ palettes onto a design in the Advanced Customization options section for designs.	design=設計#glossary;customization=外貌#glossary	在設計的進階外貌選項區段中顯示匯入按鈕，讓你將 Palette+ 調色盤匯入到設計。	
-85a6d1780b	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	277	translate	P1	Keep Advanced Dye Window Attached	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0	固定進階染色視窗	
-45f62a705a	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	278	translate	P1	Keeps the advanced dye window expansion attached to the main window, or makes it freely movable.	Dye=染色#Addon:4695:0	將進階染色視窗的延伸部分固定在主視窗旁，或讓它可自由移動。	
-f90a275bf4	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	281	translate	P1	Debug Mode		偵錯模式	
-e6101a833f	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	281	translate	P1	Show the debug tab. Only useful for debugging or advanced use. Not recommended in general.		顯示偵錯分頁。僅對偵錯或進階使用有幫助，一般不建議啟用。	
-6a0a2edea3	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	292	translate	P1	Show the Following Buttons in the Quick Design Bar:	!Following=已放養#Addon:15327:0;!Design=肖像設計#Addon:14684:0;!Design=樣式編輯#Addon:15018:0	在 Quick Design Bar 中顯示下列按鈕：	
-b922d4eecf	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	294	internal-id	-				
-8cd747d336	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	301	translate	P1	Apply Design	!Design=肖像設計#Addon:14684:0;!Design=樣式編輯#Addon:15018:0	套用設計	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs:318
-6ae0059586	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	302	translate	P1	Revert All	Revert=復原#Addon:6285:0	全部復原	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs:318
-83c1b61411	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	303	translate	P1	Revert to Auto	Revert=復原#Addon:6285:0	復原為自動	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs:318
-cf7bb9663b	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	304	translate	P1	Reapply Auto		重新套用自動	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs:318
-c6bafcd5da	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	305	translate	P1	Revert Equip	Revert=復原#Addon:6285:0;Equip=裝備#Addon:96:0;Equip=變更裝備#Addon:757:0;Equip=僱員裝備#Addon:778:0;Equip=應用#Addon:3193:0	復原裝備	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs:318
-40f5bb93ef	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	306	translate	P1	Revert Customize	Revert=復原#Addon:6285:0	復原外貌	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs:318
-cd16fba1f7	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	307	translate	P1	Revert Advanced Customization	Revert=復原#Addon:6285:0;customization=外貌#glossary	復原進階外貌	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs:318
-57398ed4fc	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	308	translate	P1	Revert Advanced Dyes	Revert=復原#Addon:6285:0;!Dyes=染劑#Addon:4703:0;Dye=染色#Addon:4695:0	復原進階染色	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs:318
-dd953bdfeb	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	309	translate	P1	Reset Settings		重設設定	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs:318
-9ad4dc5e38	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	332	preserve	-				
-90136de55d	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	350	translate	P1	Import Palette+ to Designs		將 Palette+ 匯入為設計	
-7ce917a78d	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	353	translate	P1	Import all existing Palettes from your Palette+ Config into Designs at PalettePlus/[Name] if these do not exist. Existing Palettes are:\n\n\t - {0}		若不存在，將 Palette+ 設定中所有現有的調色盤匯入為 PalettePlus/[名稱] 的設計。現有的調色盤：\n\n\t - {0}	
-aaecb23f53	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	353	preserve	-	\n\t - 			
-b42d5fd3f4	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	359	translate	P1	Colors		顏色	
-13fcf1d8c8	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	362	translate	P1	Custom Design Colors	!Design=肖像設計#Addon:14684:0;!Design=樣式編輯#Addon:15018:0	自訂設計顏色	
-7e9a12160d	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	368	translate	P1	Color Settings		顏色設定	
-5f11367b3b	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	388	preserve	-				
-90b413d078	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	403	preserve	-				
-74f1a42026	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	418	internal-id	-				
-98f9491e78	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	434	translate	P1	Sort Mode		排序模式	
-55d424d52c	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	434	translate	P1	Choose the sort mode for the mod selector in the designs tab.	mod=模組#glossary	選擇設計分頁中模組選擇器的排序模式。	
-40c9fad165	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	440	internal-id	-				
-aabdac0570	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	459	translate	P1	Select which of the two renaming input fields are visible when opening the right-click context menu of a design in the design selector.	design=設計#glossary	選擇在設計選擇器中開啟設計的右鍵選單時，要顯示哪些重新命名輸入欄位。	
-9634df7c4f	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	462	translate	P1	Rename Fields in Design Context Menu	!Fields=分類#Addon:8972:0;!Design=肖像設計#Addon:14684:0;!Design=樣式編輯#Addon:15018:0	設計右鍵選單中的重新命名欄位	
-64355e03f6	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	469	internal-id	-				
-5c2602403c	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	483	translate	P1	Select how to display the height of characters in real-world units, if at all.	!World=全 World#Addon:1292:0;!World=world#Addon:1570:0;!World=全世界#Addon:1571:0;!World=界內招募#Addon:10891:0;!World=World內招募#Addon:10917:0;!World=World#Addon:13634:0;!World=World名#Addon:15833:0	選擇是否以及如何以現實世界的單位顯示角色身高。	
-96e6b30318	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	486	translate	P1	Character Height Display Type	Character=角色#Addon:230:0;Character=靠近角色#Addon:4045:0;Character=人物#Addon:14685:0	角色身高顯示類型	
-ab275be328	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	493	translate	P1	Do Not Display		不顯示	
-28d553890e	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	494	translate	P1	Centimetres (000.0 cm)		公分 (000.0 cm)	
-af6f4320ee	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	495	translate	P1	Metres (0.00 m)		公尺 (0.00 m)	
-af07c91fc7	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	496	translate	P1	Inches (00.0 in)		英吋 (00.0 in)	
-90cad327ec	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	497	translate	P1	Feet (0'00'')	!Feet=腳部#Addon:745:0;!Feet=・腳部#Addon:11987:0	英尺 (0'00'')	
-a904c20c06	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	498	translate	P1	Corgis (0.0 Corgis)		柯基 (0.0 Corgis)	
-a0205894fa	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	499	translate	P1	Olympic-size swimming Pools (0.000 Pools)		奧運標準泳池 (0.000 Pools)	
-32aef92c88	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	500	preserve	-				
+36a1977ff2	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	40	translate	P0	Settings		設定	
+c966e35b44	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	44	internal-id	-	MainWindowChild			
+b828171830	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	48	translate	P1	Enable Auto Designs		啟用自動設計	
+d8ac2bf455	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	49	translate	P1	Enable the application of designs associated to characters in the Automation tab to be applied automatically.	automation=自動化#glossary	啟用後，自動化分頁中與角色關聯的設計會自動套用。	
+669d6cc8f7	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	60	internal-id	-	SettingsChild			
+6e791c6c8d	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	75	translate	P1	Glamourer Behavior	!Behavior=行動方式#Addon:8316:0	Glamourer 行為	
+713ddbccba	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	78	translate	P1	Always Apply Entire Weapon for Mainhand		主手一律套用整套武器	
+81ef35c7b6	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	79	translate	P1	When manually applying a mainhand item, will also apply a corresponding offhand and potentially gauntlets for certain fist weapons.		手動套用主手物品時，也會套用對應的副手，某些格鬥武器還可能套用手套。	
+9b3e947835	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	81	translate	P1	Use Replacement Gear for Gear Unavailable to Your Race or Gender	Gear=選擇裝備#Addon:852:0;Gear=裝備#Addon:3272:0;Gear=所選裝備#Addon:4762:0;Gear=通常裝備#Addon:16031:0;!Race=出賽#Addon:9133:0;Gender=性別#Addon:15606:0;Race=種族#Lobby:2015:3	對你的種族或性別無法使用的裝備使用替代裝備	
+83ecfffb80	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	82	translate	P1	Use different gender- and race-appropriate models as a substitute when detecting certain items not available for a characters current gender and race.	!Current Gender=符合目前性別#Addon:15615:0	偵測到某些角色目前性別與種族無法使用的物品時，以適合該性別與種族的其他模型替代。	
+5420f7119a	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	84	translate	P1	Do Not Apply Unobtained Items in Automation	!Unobtained=僅顯示未學會#Addon:14720:0;Items=道具訊息#Addon:1926:0;Items=其他#Addon:1966:0;Items=物品#Addon:3650:0;Items=特殊道具#Addon:10409:0;automation=自動化#glossary	自動化中不套用未取得的物品	
+b54e959ca1	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	85	translate	P1	Enable this if you want automatically applied designs to only consider items and customizations you have actually unlocked once, and skip those you have not.		若你希望自動套用的設計只考慮你實際解鎖過的物品與外貌，並略過未解鎖的項目，請啟用此項。	
+cdd6d49dcb	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	87	translate	P1	Respect Manual Changes When Editing Automation	automation=自動化#glossary	編輯自動化時保留手動變更	
+e39f7ca9d0	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	88	translate	P1	Whether changing any currently active automation group will respect manual changes to the character before re-applying the changed automation or not.	automation=自動化#glossary	變更目前啟用中的自動化群組時，是否在重新套用變更後的自動化之前保留對角色的手動變更。	
+c415934e87	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	90	translate	P1	Enable Festival Easter-Eggs	Festival=節日#Addon:16294:0	啟用節日彩蛋	
+887403b306	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	91	translate	P1	Glamourer may do some fun things on specific dates. Disable this if you do not want your experience disrupted by this.		Glamourer 可能會在特定日期做一些有趣的事。若你不希望遊戲體驗被打擾，請停用此項。	
+04a720c8e4	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	93	translate	P1	Auto-Reload Gear	Gear=選擇裝備#Addon:852:0;Gear=裝備#Addon:3272:0;Gear=所選裝備#Addon:4762:0;Gear=通常裝備#Addon:16031:0	自動重新載入裝備	
+db36d6ddfc	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	94	translate	P1	Automatically reload equipment pieces on your own character when changing any mod options in Penumbra in their associated collection.	mod=模組#glossary	在 Penumbra 中變更相關合集的任何模組選項時，自動重新載入你自己角色身上的裝備。	
+bd98afb828	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	96	translate	P1	Attach to PCP-Handling	!Attach=添加到附件#Addon:94:0	整合 PCP 處理	
+6335775928	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	97	translate	P1	Add the actor's glamourer state when a PCP is created by Penumbra, and create a design and apply it if possible when a PCP is installed by Penumbra.	design=設計#glossary	Penumbra 建立 PCP 時加入該角色的 Glamourer 狀態，並在 Penumbra 安裝 PCP 時建立設計並盡可能套用。	
+cacc3530fa	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	101	translate	P1	Delete all PCP Designs	!Delete All=全部刪除#Addon:11488:0;!Delete All=刪除全部貼紙#Addon:14086:0	刪除所有 PCP 設計	
+1aa1fe29e0	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	101	translate	P1	Deletes all designs tagged with 'PCP' from the design list.	design=設計#glossary	從設計清單中刪除所有標記為 'PCP' 的設計。	
+fba1e0c787	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	104	translate	P1	\nHold {0} while clicking.	Hold=按住#Addon:7793:0;Hold=保留#Addon:8136:0	\n點擊時按住 {0}。	
+562986b87e	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	105	translate	P1	Revert Manual Changes on Zone Change	Revert=復原#Addon:6285:0;zone=區域#glossary	切換區域時復原手動變更	
+67803c13c9	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	106	translate	P1	Restores the old behaviour of reverting your character to its game or automation base whenever you change the zone.	zone=區域#glossary;automation=自動化#glossary	恢復舊的行為：每次切換區域時，將角色復原為其遊戲或自動化的基礎狀態。	
+743465e5b1	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	109	translate	P1	Always Apply Associated Mods		一律套用關聯模組	
+c79ff493dc	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	110	translate	P1	Whenever a design is applied to a character (including via automation), Glamourer will try to apply its associated mod settings to the collection currently associated with that character, if it is available.\n\n	design=設計#glossary;automation=自動化#glossary;mod=模組#glossary	每當設計套用到角色時（包括透過自動化），若該角色目前有可用的關聯合集，Glamourer 會嘗試將設計所關聯的模組設定套用到該合集。\n\n	
+ec87410a5a	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	111	translate	P1	Glamourer will NOT revert these applied settings automatically. This may mess up your collection and configuration.\n\n		Glamourer 不會自動復原這些已套用的設定。這可能會弄亂你的合集與設定。\n\n	
+0694ad0508	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	112	translate	P1	If you enable this setting, you are aware that any resulting misconfiguration is your own fault.		若你啟用此設定，即表示你了解因此造成的任何設定錯誤都由你自行負責。	
+9f25238d7b	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	114	translate	P1	Use Temporary Mod Settings	mod=模組#glossary	使用暫時模組設定	
+2962af1574	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	115	translate	P1	Apply all settings as temporary settings so they will be reset when Glamourer or the game shut down.	!Apply All=全部應用#Addon:8273:0	將所有設定以暫時設定套用，在 Glamourer 或遊戲關閉時重設。	
+5b51d7bbd6	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	118	translate	P1	Prevent Random Design Repeats	!Design=肖像設計#Addon:14684:0;!Design=樣式編輯#Addon:15018:0	避免隨機設計重複	
+f2349cbb51	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	119	translate	P1	When using random designs, prevent the same design from being chosen twice in a row.	design=設計#glossary	使用隨機設計時，避免連續兩次選到同一個設計。	
+7991b12e87	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	126	translate	P1	Design Defaults	!Design=肖像設計#Addon:14684:0;!Design=樣式編輯#Addon:15018:0;!Defaults=恢復初期設定#Addon:5794:0	設計預設值	
+66df1400f0	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	129	translate	P1	Locked Designs		鎖定設計	
+a3601f0ccb	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	129	translate	P1	Newly created designs will be locked to prevent unintended changes.		新建立的設計會被鎖定，以防止意外變更。	
+ec6241ed26	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	131	translate	P1	Show in Quick Design Bar	!Design=肖像設計#Addon:14684:0;!Design=樣式編輯#Addon:15018:0	在快速設計列中顯示	
+baab85714d	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	131	translate	P1	Newly created designs will be shown in the quick design bar by default.	design=設計#glossary	新建立的設計預設會顯示在快速設計列中。	
+86d0f95ee0	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	133	translate	P1	Reset Advanced Dyes	!Dyes=染劑#Addon:4703:0;Dye=染色#Addon:4695:0	重設進階染色	
+d3bba4feb5	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	133	translate	P1	Newly created designs will be configured to reset advanced dyes on application by default.	Dye=染色#Addon:4695:0	新建立的設計預設會設為套用時重設進階染色。	
+44a3026278	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	135	translate	P1	Always Force Redraw	redraw=重繪#glossary	一律強制重繪	
+51e24f5cb6	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	135	translate	P1	Newly created designs will be configured to force character redraws on application by default.		新建立的設計預設會設為套用時強制重繪角色。	
+9a0395aa1a	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	137	translate	P1	Reset Temporary Settings		重設暫時設定	
+c781385cad	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	138	translate	P1	Newly created designs will be configured to clear all advanced settings applied by Glamourer to the collection by default.	!Advanced Settings=打開銘牌樣式詳細設定#Addon:15089:0;!Advanced Settings=打開鬧鐘詳細設定#Addon:16280:0	新建立的設計預設會設為清除 Glamourer 套用到合集的所有進階設定。	
+1bae0594be	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	143	internal-id	-				
+850a0358ee	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	149	translate	P1	Default PCP Organizational Folder	folder=資料夾#glossary	預設 PCP 整理資料夾	
+7866ef6c3d	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	150	translate	P1	The folder any designs created due to penumbra character packs are moved to on creation.\nLeave blank to import into Root.	folder=資料夾#glossary	因 Penumbra 角色包而建立的設計，建立時會移動到此資料夾。\n留空則匯入到根目錄。	
+91525b8ec6	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	154	internal-id	-				
+8737cff196	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	160	translate	P1	Default PCP Design Color	!Design=肖像設計#Addon:14684:0;!Design=樣式編輯#Addon:15018:0	預設 PCP 設計顏色	
+b3f91fd077	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	161	translate	P1	The name of the color group any designs created due to penumbra character packs are assigned.\nLeave blank for no specific color assignment.		因 Penumbra 角色包而建立的設計所指定的顏色群組名稱。\n留空則不指定特定顏色。	
+a95264fb0f	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	166	translate	P1	Interface		介面	
+7ddf2e6b20	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	169	translate	P1	Show Quick Design Bar	!Design=肖像設計#Addon:14684:0;!Design=樣式編輯#Addon:15018:0	顯示快速設計列	
+3fc5817d6a	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	170	translate	P1	Show a bar separate from the main window that allows you to quickly apply designs or revert your character and target.		顯示一個獨立於主視窗的工具列，讓你快速套用設計，或復原你的角色與目標。	
+d60b2f23cf	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	172	translate	P1	Lock Quick Design Bar	!Design=肖像設計#Addon:14684:0;!Design=樣式編輯#Addon:15018:0	鎖定快速設計列	
+6cada199fd	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	172	translate	P1	Prevent the quick design bar from being moved and lock it in place.	!design=設計#glossary	防止快速設計列被移動，將其固定在原位。	
+5f788c4ffd	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	175	translate	P1	Hotkey to Toggle Quick Design Bar	!Design=肖像設計#Addon:14684:0;!Design=樣式編輯#Addon:15018:0	切換快速設計列的快捷鍵	
+fcffc7346b	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	175	translate	P1	Set a hotkey that opens or closes the quick design bar.	!design=設計#glossary	設定開啟或關閉快速設計列的快捷鍵。	
+96bc7396bb	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	180	translate	P1	Show Quick Design Bar in Main Window	!Design=肖像設計#Addon:14684:0;!Design=樣式編輯#Addon:15018:0	在主視窗中顯示快速設計列	
+e6e489ba59	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	181	translate	P1	Show the quick design bar in the tab selection part of the main window, too.	!design=設計#glossary	也在主視窗的分頁選擇區顯示快速設計列。	
+0882a3a9d9	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	189	translate	P1	Enable Game Context Menus		啟用遊戲右鍵選單	
+084c0a2d67	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	189	translate	P1	Whether to show a Try On via Glamourer button on context menus for equippable items.	Try On=試穿#Addon:2426:0	是否在可裝備物品的右鍵選單中顯示「透過 Glamourer 試穿」按鈕。	
+fd3efd746e	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	198	translate	P1	Show Window when UI is Hidden	!Hidden=隱藏資源#Addon:627:0	隱藏介面時仍顯示視窗	
+59848803f9	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	198	translate	P1	Whether to show Glamourer windows even when the games UI is hidden.		即使遊戲介面已隱藏，是否仍顯示 Glamourer 視窗。	
+d5db2be902	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	204	translate	P1	Hide Window in Cutscenes		過場動畫中隱藏視窗	
+f9dcac0ca8	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	205	translate	P1	Whether the main Glamourer window should automatically be hidden when entering cutscenes or not.		進入過場動畫時是否自動隱藏 Glamourer 主視窗。	
+55fd7003f5	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	212	translate	P1	Lock Main Window		鎖定主視窗	
+8851c5d093	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	212	translate	P1	Prevent the main window from being moved and lock it in place.		防止主視窗被移動，將其固定在原位。	
+84deb2d8d2	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	215	translate	P1	Open Main Window at Game Start		遊戲啟動時開啟主視窗	
+41477c5461	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	215	translate	P1	Whether the main Glamourer window should be open or closed after launching the game.		啟動遊戲後，Glamourer 主視窗應為開啟或關閉。	
+74c5c5d751	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	221	translate	P1	Smaller Equip Display	Equip=裝備#Addon:96:0;Equip=變更裝備#Addon:757:0;Equip=僱員裝備#Addon:778:0;Equip=應用#Addon:3193:0	縮小裝備顯示	
+ab5a507e98	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	221	translate	P1	Use single-line display without icons and small dye buttons instead of double-line display.	Dye=染色#Addon:4695:0	使用不含圖示並搭配小型染色按鈕的單行顯示，而非雙行顯示。	
+4c267cefb2	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	224	translate	P1	Show Application Checkboxes	!Application=入會申請#Addon:102654:0	顯示套用勾選框	
+e412218960	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	225	translate	P1	Show the application checkboxes in the Customization and Equipment panels of the design tab, instead of only showing them under Application Rules.	Equipment=裝備#Addon:11333:0;!Application=入會申請#Addon:102654:0;customization=外貌#glossary;design=設計#glossary	在設計分頁的外貌與裝備面板中顯示套用勾選框，而不只在套用規則下顯示。	
+48eac4dcf6	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	227	translate	P1	Design Deletion Modifier	!Design=肖像設計#Addon:14684:0;!Design=樣式編輯#Addon:15018:0	刪除設計的修飾鍵	
+856778deda	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	228	translate	P1	A modifier you need to hold while clicking the Delete Design button for it to take effect.	!Design=肖像設計#Addon:14684:0;!Design=樣式編輯#Addon:15018:0	點擊刪除設計按鈕時需要按住的修飾鍵，才能使其生效。	
+349bcbd8c5	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	231	translate	P1	Incognito Modifier	incognito=匿名#glossary	匿名修飾鍵	
+01609d0f08	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	232	translate	P1	A modifier you need to hold while clicking the Incognito button for it to take effect.	incognito=匿名#glossary	點擊匿名按鈕時需要按住的修飾鍵，才能使其生效。	
+97db68ce2f	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	236	translate	P1	Auto-Open Design Folders	!Design=肖像設計#Addon:14684:0;!Design=樣式編輯#Addon:15018:0;folder=資料夾#glossary	自動展開設計資料夾	
+3da9611346	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	237	translate	P1	Have design folders open or closed as their default state after launching.	design=設計#glossary	啟動後設計資料夾預設為展開或收合。	
+3bb3317fbf	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	242	translate	P1	Show the following panels in their respective tabs:		在各自的分頁中顯示下列面板：	
+56176cfde5	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	244	internal-id	-	##panelTable			
+fbccce20c3	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	259	translate	P1	Allow Double-Clicking Designs to Apply		允許雙擊設計以套用	
+955d8b7910	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	260	translate	P1	Tries to apply a design to the current player character When double-clicking it in the design selector.	design=設計#glossary	在設計選擇器中雙擊設計時，嘗試將其套用到目前的玩家角色。	
+b39d8f54a8	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	262	translate	P1	Show all Application Rule Checkboxes for Automation	!Show All=顯示全部#Addon:555:0;!Show All=顯示所有影子#Addon:4215:0;!Show All=完全顯示#Addon:7823:0;!Show All=全部顯示#Addon:7925:0;!Show All=顯示所有人#Addon:7965:0;!Show All=顯示所有物品#Addon:8900:0;!Show All=全顯示#Addon:13160:0;!Application=入會申請#Addon:102654:0;automation=自動化#glossary	為自動化顯示所有套用規則勾選框	
+76d153f8cc	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	263	translate	P1	Show multiple separate application rule checkboxes for automated designs, instead of a single box for enabling or disabling.		為自動化設計顯示多個獨立的套用規則勾選框，而非單一的啟用或停用勾選框。	
+3a2ebc0414	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	265	translate	P1	Show Unobtained Item Warnings	!Unobtained=僅顯示未學會#Addon:14720:0;Item=道具#Addon:355:0;Item=裝備#Addon:856:0;Item=道具名#Addon:2163:0;Item=物品#Addon:2167:0;Item=物品名#Addon:3403:0;Item=所需道具#Addon:4376:0;Item=籌備委託品#Addon:4576:0;Item=接受道具#Addon:4930:0;Item=搜尋範圍#Addon:12206:0	顯示未取得道具警告	
+a34974c5b9	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	266	translate	P1	Show information whether you have unlocked all items and customizations in your automated design or not.	design=設計#glossary	顯示你是否已解鎖自動化設計中所有物品與外貌的資訊。	
+4d2702de4a	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	268	translate	P1	Show Color Display Config		顯示顏色顯示設定	
+62cbb61240	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	268	translate	P1	Show the Color Display configuration options in the Advanced Customization panels.	customization=外貌#glossary	在進階外貌面板中顯示顏色顯示的設定選項。	
+e55f98f29e	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	270	translate	P1	Show Palette+ Import Button		顯示 Palette+ 匯入按鈕	
+f0675a7a29	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	271	translate	P1	Show the import button that allows you to import Palette+ palettes onto a design in the Advanced Customization options section for designs.	design=設計#glossary;customization=外貌#glossary	在設計的進階外貌選項區段中顯示匯入按鈕，讓你將 Palette+ 調色盤匯入到設計。	
+85a6d1780b	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	278	translate	P1	Keep Advanced Dye Window Attached	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0	固定進階染色視窗	
+45f62a705a	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	279	translate	P1	Keeps the advanced dye window expansion attached to the main window, or makes it freely movable.	Dye=染色#Addon:4695:0	將進階染色視窗的延伸部分固定在主視窗旁，或讓它可自由移動。	
+f90a275bf4	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	282	translate	P1	Debug Mode		偵錯模式	
+e6101a833f	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	282	translate	P1	Show the debug tab. Only useful for debugging or advanced use. Not recommended in general.		顯示偵錯分頁。僅對偵錯或進階使用有幫助，一般不建議啟用。	
+6a0a2edea3	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	293	translate	P1	Show the Following Buttons in the Quick Design Bar:	!Following=已放養#Addon:15327:0;!Design=肖像設計#Addon:14684:0;!Design=樣式編輯#Addon:15018:0	在快速設計列中顯示下列按鈕：	
+b922d4eecf	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	295	internal-id	-				
+8cd747d336	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	302	translate	P1	Apply Design	!Design=肖像設計#Addon:14684:0;!Design=樣式編輯#Addon:15018:0	套用設計	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs:318
+6ae0059586	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	303	translate	P1	Revert All	Revert=復原#Addon:6285:0	全部復原	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs:318
+83c1b61411	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	304	translate	P1	Revert to Auto	Revert=復原#Addon:6285:0	復原為自動	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs:318
+cf7bb9663b	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	305	translate	P1	Reapply Auto		重新套用自動	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs:318
+c6bafcd5da	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	306	translate	P1	Revert Equip	Revert=復原#Addon:6285:0;Equip=裝備#Addon:96:0;Equip=變更裝備#Addon:757:0;Equip=僱員裝備#Addon:778:0;Equip=應用#Addon:3193:0	復原裝備	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs:318
+40f5bb93ef	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	307	translate	P1	Revert Customize	Revert=復原#Addon:6285:0	復原外貌	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs:318
+cd16fba1f7	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	308	translate	P1	Revert Advanced Customization	Revert=復原#Addon:6285:0;customization=外貌#glossary	復原進階外貌	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs:318
+57398ed4fc	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	309	translate	P1	Revert Advanced Dyes	Revert=復原#Addon:6285:0;!Dyes=染劑#Addon:4703:0;Dye=染色#Addon:4695:0	復原進階染色	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs:318
+dd953bdfeb	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	310	translate	P1	Reset Settings		重設設定	wrapped at use: Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs:318
+9ad4dc5e38	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	333	preserve	-				
+90136de55d	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	351	translate	P1	Import Palette+ to Designs		將 Palette+ 匯入為設計	
+7ce917a78d	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	354	translate	P1	Import all existing Palettes from your Palette+ Config into Designs at PalettePlus/[Name] if these do not exist. Existing Palettes are:\n\n\t - {0}		若不存在，將 Palette+ 設定中所有現有的調色盤匯入為 PalettePlus/[名稱] 的設計。現有的調色盤：\n\n\t - {0}	
+aaecb23f53	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	354	preserve	-	\n\t - 			
+b42d5fd3f4	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	360	translate	P1	Colors		顏色	
+13fcf1d8c8	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	363	translate	P1	Custom Design Colors	!Design=肖像設計#Addon:14684:0;!Design=樣式編輯#Addon:15018:0	自訂設計顏色	
+7e9a12160d	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	369	translate	P1	Color Settings		顏色設定	
+5f11367b3b	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	389	preserve	-				
+90b413d078	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	404	preserve	-				
+74f1a42026	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	419	internal-id	-				
+98f9491e78	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	435	translate	P1	Sort Mode		排序模式	
+55d424d52c	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	435	translate	P1	Choose the sort mode for the mod selector in the designs tab.	mod=模組#glossary	選擇設計分頁中模組選擇器的排序模式。	
+4ae5bd5a7f	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	442	parser	-	Folders First			
+63ec792d8f	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	442	translate	P1	Folders First		資料夾優先	OtterGui sort mode, translated where drawn
+d42c3b4a33	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	443	parser	-	Lexicographical			
+9ee3868e73	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	443	translate	P1	Lexicographical		字典順序	OtterGui sort mode, translated where drawn
+f7c250ea78	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	444	parser	-	Folders First (Inverted)			
+7d184bd85b	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	444	translate	P1	Folders First (Inverted)		反向資料夾優先	OtterGui sort mode, translated where drawn
+89eaf6eb57	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	445	parser	-	Lexicographical (Inverted)			
+16942f471b	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	445	translate	P1	Lexicographical (Inverted)		反向字典順序	OtterGui sort mode, translated where drawn
+7e02828a45	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	446	parser	-	Folders Last			
+fdafecfd6f	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	446	translate	P1	Folders Last		資料夾置後	OtterGui sort mode, translated where drawn
+585908dca7	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	447	parser	-	Folders Last (Inverted)			
+35182a8322	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	447	translate	P1	Folders Last (Inverted)		反向資料夾置後	OtterGui sort mode, translated where drawn
+0ac890e641	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	448	parser	-	Internal Order			
+b48be7a4b3	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	448	translate	P1	Internal Order		內部順序	OtterGui sort mode, translated where drawn
+01e8dbe53b	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	449	parser	-	Internal Order (Inverted)			
+e59958efc1	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	449	translate	P1	Internal Order (Inverted)		反向內部順序	OtterGui sort mode, translated where drawn
+e3342ee37a	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	456	parser	-	Folders First			
+52ead26c68	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	456	translate	P1	In each folder, sort all subfolders lexicographically, then sort all leaves lexicographically.	folder=資料夾#glossary	在每個資料夾中，先依字典順序排列所有子資料夾，再依字典順序排列所有項目。	OtterGui sort mode, translated where drawn
+58d97ce090	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	457	parser	-	Lexicographical			
+c954c3fe95	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	457	translate	P1	In each folder, sort all children lexicographically.	folder=資料夾#glossary	在每個資料夾中，依字典順序排列所有子項。	OtterGui sort mode, translated where drawn
+e96d933e51	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	458	parser	-	Folders First (Inverted)			
+5ff578f6f8	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	458	translate	P1	In each folder, sort all subfolders in inverse lexicographical order, then sort all leaves in inverse lexicographical order.	folder=資料夾#glossary	在每個資料夾中，先依反向字典順序排列所有子資料夾，再依反向字典順序排列所有項目。	OtterGui sort mode, translated where drawn
+82202517f5	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	459	parser	-	Lexicographical (Inverted)			
+f25048a328	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	459	translate	P1	In each folder, sort all children in inverse lexicographical order.	folder=資料夾#glossary	在每個資料夾中，依反向字典順序排列所有子項。	OtterGui sort mode, translated where drawn
+95182c4f7b	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	460	parser	-	Folders Last			
+c7ddc7a8ec	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	460	translate	P1	In each folder, sort all leaves lexicographically, then sort all subfolders lexicographically.	folder=資料夾#glossary	在每個資料夾中，先依字典順序排列所有項目，再依字典順序排列所有子資料夾。	OtterGui sort mode, translated where drawn
+8d714c6461	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	461	parser	-	Folders Last (Inverted)			
+d0345e5aad	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	461	translate	P1	In each folder, sort all leaves in inverse lexicographical order, then sort all subfolders in inverse lexicographical order.	folder=資料夾#glossary	在每個資料夾中，先依反向字典順序排列所有項目，再依反向字典順序排列所有子資料夾。	OtterGui sort mode, translated where drawn
+e425a300ae	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	462	parser	-	Internal Order			
+0a1e0c9887	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	462	translate	P1	In each folder, sort all children in order of their identifiers (i.e. in order of their creation in the filesystem).	folder=資料夾#glossary	在每個資料夾中，依識別碼順序排列所有子項（即依其在檔案系統中建立的順序）。	OtterGui sort mode, translated where drawn
+8a68be0d65	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	463	parser	-	Internal Order (Inverted)			
+0f07dd07d3	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	463	translate	P1	In each folder, sort all children in inverse order of their identifiers (i.e. in inverse order of their creation in the filesystem).	folder=資料夾#glossary	在每個資料夾中，依識別碼的反向順序排列所有子項（即依其在檔案系統中建立的反向順序）。	OtterGui sort mode, translated where drawn
+40c9fad165	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	470	internal-id	-				
+aabdac0570	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	489	translate	P1	Select which of the two renaming input fields are visible when opening the right-click context menu of a design in the design selector.	design=設計#glossary	選擇在設計選擇器中開啟設計的右鍵選單時，要顯示哪些重新命名輸入欄位。	
+9634df7c4f	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	492	translate	P1	Rename Fields in Design Context Menu	!Fields=分類#Addon:8972:0;!Design=肖像設計#Addon:14684:0;!Design=樣式編輯#Addon:15018:0	設計右鍵選單中的重新命名欄位	
+64355e03f6	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	499	internal-id	-				
+5c2602403c	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	513	translate	P1	Select how to display the height of characters in real-world units, if at all.	!World=全 World#Addon:1292:0;!World=world#Addon:1570:0;!World=全世界#Addon:1571:0;!World=界內招募#Addon:10891:0;!World=World內招募#Addon:10917:0;!World=World#Addon:13634:0;!World=World名#Addon:15833:0	選擇是否以及如何以現實世界的單位顯示角色身高。	
+96e6b30318	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	516	translate	P1	Character Height Display Type	Character=角色#Addon:230:0;Character=靠近角色#Addon:4045:0;Character=人物#Addon:14685:0	角色身高顯示類型	
+ab275be328	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	523	translate	P1	Do Not Display		不顯示	
+28d553890e	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	524	translate	P1	Centimetres (000.0 cm)		公分 (000.0 cm)	
+af6f4320ee	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	525	translate	P1	Metres (0.00 m)		公尺 (0.00 m)	
+af07c91fc7	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	526	translate	P1	Inches (00.0 in)		英吋 (00.0 in)	
+90cad327ec	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	527	translate	P1	Feet (0'00'')	!Feet=腳部#Addon:745:0;!Feet=・腳部#Addon:11987:0	英尺 (0'00'')	
+a904c20c06	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	528	translate	P1	Corgis (0.0 Corgis)		柯基 (0.0 柯基)	
+a0205894fa	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	529	translate	P1	Olympic-size swimming Pools (0.000 Pools)		奧運標準泳池 (0.000 Pools)	
+32aef92c88	Glamourer/Gui/Tabs/SettingsTab/SettingsTab.cs	530	preserve	-				
 a6fd59a42a	Glamourer/Gui/Tabs/UnlocksTab/UnlockOverview.cs	41	internal-id	-	Selector			
 aa03490c37	Glamourer/Gui/Tabs/UnlocksTab/UnlockOverview.cs	59	translate	P1	Bonus Items	Bonus=額外#Addon:1031:0;Bonus=成功率#Addon:1461:0;Bonus=成長#Addon:3266:0;Bonus=額外獎勵#Addon:3920:0;Bonus=附加酬勞#Addon:5444:0;Bonus=報酬增加#Addon:5726:0;Bonus=獎勵效果#Addon:9298:0;Bonus=加分項#Addon:12496:0;Bonus=獎勵分#Addon:13915:0;Items=道具訊息#Addon:1926:0;Items=其他#Addon:1966:0;Items=物品#Addon:3650:0;Items=特殊道具#Addon:10409:0;Items=物品#Addon:3650:0	額外物品	
 6df019d72b	Glamourer/Gui/Tabs/UnlocksTab/UnlockOverview.cs	72	translate	P1	{0} {1} Hair & Paint	!Paint=染色#Addon:6272:0;Hairstyle=髮型#Lobby:234:3	{0} {1} 髮型與面妝	
@@ -2816,6 +2844,19 @@ b356da7478	Glamourer/Gui/Tabs/UnlocksTab/UnlocksTab.cs	82	translate	P1	Restore a
 870c7bed7b	Glamourer/Gui/ToggleDrawData.cs	87	translate	P1	{0} Crest	crest=徽章#glossary	{0}徽章	
 3dabfa3ad8	Glamourer/Gui/ToggleDrawData.cs	101	translate	P1	{0} Crest	crest=徽章#glossary	{0}徽章	
 009ebb52dd	Glamourer/Gui/ToggleDrawData.cs	102	translate	P1	Hide or show your free company crest on this piece of gear.	Free Company=公會#Addon:646:0;Free Company=所屬公會#Addon:733:0;crest=徽章#glossary	隱藏或顯示此裝備上的公會徽章。	
+447c2201fa	Glamourer/Gui/TwSlotNames.cs	11	translate	P1	Head	Head=頭部#Addon:740:0;Head=頭部裝備#Addon:4950:0;Head=・頭部#Addon:11983:0	頭部	Penumbra.GameData slot name drawn by Glamourer
+2f917a2f8a	Glamourer/Gui/TwSlotNames.cs	12	translate	P1	Hands	Hands=手臂#Addon:742:0;Hands=・手臂#Addon:11985:0	手臂	Penumbra.GameData slot name drawn by Glamourer
+fcf5912065	Glamourer/Gui/TwSlotNames.cs	13	translate	P1	Legs	Legs=腿部#Addon:744:0;Legs=腿部裝備#Addon:4954:0;Legs=・腿部#Addon:11986:0	腿部	Penumbra.GameData slot name drawn by Glamourer
+1eab1899f4	Glamourer/Gui/TwSlotNames.cs	14	translate	P1	Feet	Feet=腳部#Addon:745:0;Feet=・腳部#Addon:11987:0	腳部	Penumbra.GameData slot name drawn by Glamourer
+336ae93073	Glamourer/Gui/TwSlotNames.cs	15	translate	P1	Body	Body=信件內容#Addon:445:0;Body=身體#Addon:741:0;Body=身體裝備#Addon:4952:0;Body=・身體#Addon:11984:0	身體	Penumbra.GameData slot name drawn by Glamourer
+837638c9c2	Glamourer/Gui/TwSlotNames.cs	16	translate	P1	Earrings	Earrings=耳飾#Addon:14639:0	耳飾	Penumbra.GameData slot name drawn by Glamourer; Earrings=耳飾 (ItemUICategory:41)
+056291bb2e	Glamourer/Gui/TwSlotNames.cs	17	translate	P1	Necklace	Necklace=項鍊#Addon:14638:0	項鍊	Penumbra.GameData slot name drawn by Glamourer; Necklace=項鍊 (ItemUICategory:40)
+3275915bc1	Glamourer/Gui/TwSlotNames.cs	18	translate	P1	Right Ring	Right Ring=右指#Addon:749:0	右指	Penumbra.GameData slot name drawn by Glamourer; game slot label Addon:749
+264c9cbf3d	Glamourer/Gui/TwSlotNames.cs	19	translate	P1	Left Ring	Left Ring=左指#Addon:750:0	左指	Penumbra.GameData slot name drawn by Glamourer; game slot label Addon:750
+a61923f1d7	Glamourer/Gui/TwSlotNames.cs	20	translate	P1	Bracelets		手鐲	Penumbra.GameData slot name drawn by Glamourer; Bracelets=手鐲 (ItemUICategory:42)
+4e15c0b1a4	Glamourer/Gui/TwSlotNames.cs	21	translate	P1	Primary Weapon		主手	Penumbra.GameData slot name drawn by Glamourer; game slot label Main Hand, Addon:738
+7aed2b0bb8	Glamourer/Gui/TwSlotNames.cs	22	translate	P1	Secondary Weapon		副手	Penumbra.GameData slot name drawn by Glamourer; game slot label Off Hand, Addon:739
+a8b8fae44f	Glamourer/Gui/TwSlotNames.cs	29	translate	P1	Glasses		臉部配件	Penumbra.GameData slot name drawn by Glamourer; game slot label Facewear, Addon:16050
 b1fe7e6be6	Glamourer/Gui/UiHelpers.cs	21	internal-id	-	##ComboPopup			
 84992e3b27	Glamourer/Gui/UiHelpers.cs	71	parser	-	##			
 558cf087fd	Glamourer/Gui/UiHelpers.cs	75	internal-id	-				
@@ -3204,7 +3245,7 @@ de765e650f	Glamourer/Services/CommandService.cs	107	translate	P0	Use 		請使用
 b09cf7b1e9	Glamourer/Services/CommandService.cs	107	preserve	-	/glamourer			
 7abcac57ad	Glamourer/Services/CommandService.cs	108	translate	P0	 for application commands.		 來執行套用指令。	
 149347208c	Glamourer/Services/CommandService.cs	109	preserve	-	qdb			
-b28d5ff569	Glamourer/Services/CommandService.cs	109	translate	P0	Toggles the quick design bar on or off.	!design=設計#glossary	開啟或關閉 Quick Design Bar。	
+b28d5ff569	Glamourer/Services/CommandService.cs	109	translate	P0	Toggles the quick design bar on or off.	!design=設計#glossary	開啟或關閉快速設計列。	
 77b8fa89c4	Glamourer/Services/CommandService.cs	110	preserve	-	lock			
 31642f9d07	Glamourer/Services/CommandService.cs	110	translate	P0	Toggles the lock of the main window on or off.	!The Lock=守衛駐所#PlaceName:800:0	鎖定或解鎖主視窗。	
 a45ed6bb3f	Glamourer/Services/CommandService.cs	122	preserve	-	?			
@@ -3391,7 +3432,7 @@ fc8325fc91	Glamourer/Services/CommandService.cs	674	preserve	-	;
 2dbb428c1f	Glamourer/Services/CommandService.cs	679	translate	P0	    》 The design name is case-insensitive. If multiple designs of that name up to case exist, the first one is chosen.	design=設計#glossary	    》 設計名稱不區分大小寫。若有多個不分大小寫時同名的設計，會選擇第一個。	
 fb040ef4b0	Glamourer/Services/CommandService.cs	683	translate	P0	    》 If using the design identifier, you need to specify at least 4 characters for it, and the first one starting with the provided characters is chosen.	design=設計#glossary	    》 若使用設計識別碼，至少需指定 4 個字元，並會選擇第一個以所提供字元開頭的設計。	
 d360cb5d8d	Glamourer/Services/CommandService.cs	686	translate	P0	    》 The design path is the folder path in the selector, with '/' as separators. It is also case-insensitive.	folder=資料夾#glossary;design=設計#glossary	    》 設計路徑是選擇器中的資料夾路徑，以 '/' 分隔。同樣不區分大小寫。	
-48c8ea67f1	Glamourer/Services/CommandService.cs	689	translate	P0	    》 Quick will use the design currently selected in the Quick Design Bar, if any.	!Design=肖像設計#Addon:14684:0;!Design=樣式編輯#Addon:15018:0	    》 Quick 會使用 Quick Design Bar 中目前選擇的設計，若有的話。	
+48c8ea67f1	Glamourer/Services/CommandService.cs	689	translate	P0	    》 Quick will use the design currently selected in the Quick Design Bar, if any.	!Design=肖像設計#Addon:14684:0;!Design=樣式編輯#Addon:15018:0	    》 Quick 會使用快速設計列中目前選擇的設計，若有的話。	
 911f00295d	Glamourer/Services/CommandService.cs	691	translate	P0	    》 Selection will use the design currently selected in the main interfaces Designs tab, if any.	design=設計#glossary	    》 Selection 會使用主介面設計分頁中目前選擇的設計，若有的話。	
 a791d052c4	Glamourer/Services/CommandService.cs	693	translate	P0	    》 Clipboard as a single word will try to apply a design string currently in your clipboard.	design=設計#glossary	    》 單獨使用 Clipboard 時，會嘗試套用剪貼簿中目前的設計字串。	
 8bfc38ab32	Glamourer/Services/CommandService.cs	695	preserve	-	    》 			
@@ -3433,7 +3474,7 @@ e7436c9cfc	Glamourer/Services/CommandService.cs	832	preserve	-	 |
 9edc3defcd	Glamourer/Services/CommandService.cs	867	translate	P0	The placeholder 		預留位置 	
 b08c8adc4a	Glamourer/Services/CommandService.cs	868	translate	P0	 did not resolve to a game object with a valid identifier.		 未能對應到具有效識別碼的遊戲物件。	
 859621dfd0	Glamourer/Services/CommandService.cs	887	translate	P0	The argument 		參數 	
-28e3cb407e	Glamourer/Services/CommandService.cs	888	translate	P0	 did not specify a world.	World=全 World#Addon:1292:0;World=world#Addon:1570:0;World=全世界#Addon:1571:0;World=界內招募#Addon:10891:0;World=World內招募#Addon:10917:0;World=World#Addon:13634:0;World=World名#Addon:15833:0	 未指定 World。	
+28e3cb407e	Glamourer/Services/CommandService.cs	888	translate	P0	 did not specify a world.	World=全 World#Addon:1292:0;World=world#Addon:1570:0;World=全世界#Addon:1571:0;World=界內招募#Addon:10891:0;World=World內招募#Addon:10917:0;World=World#Addon:13634:0;World=World名#Addon:15833:0	 未指定伺服器。	
 66f395153b	Glamourer/Services/CommandService.cs	897	translate	P0	The argument 		參數 	
 a1b4ae4b85	Glamourer/Services/CommandService.cs	898	translate	P0	 could not be converted to an identifier. {0}		 無法轉換為識別碼。{0}	
 4be2765c5e	Glamourer/Services/CommandService.cs	907	preserve	-	    》》》			
@@ -3467,8 +3508,8 @@ c8402b40b2	Glamourer/Services/CommandService.cs	920	translate	P0	 as placeholder
 0b12a5ca5b	Glamourer/Services/CommandService.cs	921	preserve	-	    》》》			
 869f43b191	Glamourer/Services/CommandService.cs	921	preserve	-	p			
 8762508aec	Glamourer/Services/CommandService.cs	921	preserve	-	 | 			
-50be9010c3	Glamourer/Services/CommandService.cs	921	translate	P0	[Player Name]@[World Name]	Player Name=玩家名#Addon:9818:0;World=全 World#Addon:1292:0;World=world#Addon:1570:0;World=全世界#Addon:1571:0;World=界內招募#Addon:10891:0;World=World內招募#Addon:10917:0;World=World#Addon:13634:0;World=World名#Addon:15833:0	[玩家名]@[World名]	
-6c81c5d491	Glamourer/Services/CommandService.cs	922	translate	P0	, if no @ is provided, Any World is used.	World=全 World#Addon:1292:0;World=world#Addon:1570:0;World=全世界#Addon:1571:0;World=界內招募#Addon:10891:0;World=World內招募#Addon:10917:0;World=World#Addon:13634:0;World=World名#Addon:15833:0	，若未提供 @，則使用任意 World。	
+50be9010c3	Glamourer/Services/CommandService.cs	921	translate	P0	[Player Name]@[World Name]	Player Name=玩家名#Addon:9818:0;World=全 World#Addon:1292:0;World=world#Addon:1570:0;World=全世界#Addon:1571:0;World=界內招募#Addon:10891:0;World=World內招募#Addon:10917:0;World=World#Addon:13634:0;World=World名#Addon:15833:0	[玩家名]@[伺服器名]	
+6c81c5d491	Glamourer/Services/CommandService.cs	922	translate	P0	, if no @ is provided, Any World is used.	World=全 World#Addon:1292:0;World=world#Addon:1570:0;World=全世界#Addon:1571:0;World=界內招募#Addon:10891:0;World=World內招募#Addon:10917:0;World=World#Addon:13634:0;World=World名#Addon:15833:0	，若未提供 @，則使用任意伺服器。	
 d80a6ee37d	Glamourer/Services/CommandService.cs	922	preserve	-	.			
 c34fedd9c6	Glamourer/Services/CommandService.cs	924	preserve	-	    》》》			
 14ec73208f	Glamourer/Services/CommandService.cs	924	preserve	-	r			
@@ -3482,7 +3523,7 @@ a9f0cda2b4	Glamourer/Services/CommandService.cs	926	preserve	-	    》》》
 889a4f9a18	Glamourer/Services/CommandService.cs	927	preserve	-	 : 			
 a0b40b261d	Glamourer/Services/CommandService.cs	928	translate	P0	[NPC Name]	NPC=NPC#glossary	[NPC 名稱]	
 e2bfb3259d	Glamourer/Services/CommandService.cs	928	preserve	-	 | 			
-7a303d11e6	Glamourer/Services/CommandService.cs	928	translate	P0	[Player Name]@<World Name>	Player Name=玩家名#Addon:9818:0;World=全 World#Addon:1292:0;World=world#Addon:1570:0;World=全世界#Addon:1571:0;World=界內招募#Addon:10891:0;World=World內招募#Addon:10917:0;World=World#Addon:13634:0;World=World名#Addon:15833:0	[玩家名]@<World名>	
+7a303d11e6	Glamourer/Services/CommandService.cs	928	translate	P0	[Player Name]@<World Name>	Player Name=玩家名#Addon:9818:0;World=全 World#Addon:1292:0;World=world#Addon:1570:0;World=全世界#Addon:1571:0;World=界內招募#Addon:10891:0;World=World內招募#Addon:10917:0;World=World#Addon:13634:0;World=World名#Addon:15833:0	[玩家名]@<伺服器名>	
 041bf49090	Glamourer/Services/CommandService.cs	928	preserve	-	.			
 9f7556730a	Glamourer/Services/ConfigMigrationService.cs	47	preserve	-	pre_gloss_specular_migration			
 82843545b9	Glamourer/Services/ConfigMigrationService.cs	56	preserve	-	ShowRevertAdvancedParametersButton			
@@ -3510,7 +3551,7 @@ f904bc280c	Glamourer/Services/DesignResolver.cs	22	review	-	random
 c52f8c15d5	Glamourer/Services/DesignResolver.cs	53	parser	-	quick			
 5f9b05b161	Glamourer/Services/DesignResolver.cs	56	parser	-	clipboard			
 6bab1aaf2e	Glamourer/Services/DesignResolver.cs	74	translate	P0	You do not have selected any design in the Designs Tab.	design=設計#glossary	你在設計分頁中尚未選擇任何設計。	
-76c9a499a1	Glamourer/Services/DesignResolver.cs	86	translate	P0	You do not have selected any design in the Quick Design Bar.	!design=設計#glossary	你在 Quick Design Bar 中尚未選擇任何設計。	
+76c9a499a1	Glamourer/Services/DesignResolver.cs	86	translate	P0	You do not have selected any design in the Quick Design Bar.	!design=設計#glossary	你在快速設計列中尚未選擇任何設計。	
 6f6c6d35e9	Glamourer/Services/DesignResolver.cs	107	translate	P0	Your current clipboard did not contain a valid design string.	design=設計#glossary	你目前的剪貼簿未包含有效的設計字串。	
 9b73b9a98b	Glamourer/Services/DesignResolver.cs	122	translate	P0	No design matched your restrictions.	design=設計#glossary	沒有符合限制條件的設計。	
 aa6892e282	Glamourer/Services/DesignResolver.cs	126	translate	P0	Chose random design {0}.	design=設計#glossary	已選擇隨機設計 {0}。	

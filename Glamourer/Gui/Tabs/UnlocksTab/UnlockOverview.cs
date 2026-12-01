@@ -288,7 +288,7 @@ public class UnlockOverview(
                     ImGui.Image(icon, size);
                 ImGui.TextUnformatted(item.Name);
                 var slot = item.Type.ToSlot();
-                ImGui.TextUnformatted($"{item.Type.ToName()} ({slot.ToName()})");
+                ImGui.TextUnformatted($"{item.Type.ToName()} ({slot.ToTwName()})");
                 if (item.Type.ValidOffhand().IsOffhandType())
                     ImGui.TextUnformatted(
                         $"{item.Weapon()}{(items.ItemData.TryGetValue(item.ItemId, EquipSlot.OffHand, out var offhand) ? $" | {offhand.Weapon()}" : string.Empty)}");

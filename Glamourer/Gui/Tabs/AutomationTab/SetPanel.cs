@@ -349,7 +349,7 @@ public class SetPanel(
 
             var item = designData.Item(slot);
             if (!_itemUnlocks.IsUnlocked(item.Id, out _))
-                sb.AppendLine(Loc.F("{0} in {1} slot is not unlocked. Consider obtaining it via gameplay means!", item.Name, slot.ToName()));
+                sb.AppendLine(Loc.F("{0} in {1} slot is not unlocked. Consider obtaining it via gameplay means!", item.Name, slot.ToTwName()));
         }
 
         using var style = ImRaii.PushStyle(ImGuiStyleVar.ItemSpacing, new Vector2(2 * ImGuiHelpers.GlobalScale, 0));

@@ -179,7 +179,7 @@ public class MaterialDrawer(DesignManager _designManager, Configuration _config)
 
     private void DrawSlotCombo()
     {
-        var width = ImUtf8.CalcTextSize(EquipSlot.OffHand.ToName()).X + ImGui.GetFrameHeightWithSpacing();
+        var width = ImUtf8.CalcTextSize(EquipSlot.OffHand.ToTwName()).X + ImGui.GetFrameHeightWithSpacing();
         ImGui.SetNextItemWidth(width);
         using var combo = ImUtf8.Combo("##slot"u8, _newKey.SlotName());
         if (combo)
@@ -187,7 +187,7 @@ public class MaterialDrawer(DesignManager _designManager, Configuration _config)
             var currentSlot = _newKey.ToEquipSlot();
             foreach (var tmpSlot in EquipSlotExtensions.FullSlots)
             {
-                if (ImUtf8.Selectable(tmpSlot.ToName(), tmpSlot == currentSlot) && currentSlot != tmpSlot)
+                if (ImUtf8.Selectable(tmpSlot.ToTwName(), tmpSlot == currentSlot) && currentSlot != tmpSlot)
                     _newKey = MaterialValueIndex.FromSlot(tmpSlot) with
                     {
                         MaterialIndex = (byte)_newMaterialIdx,
@@ -198,7 +198,7 @@ public class MaterialDrawer(DesignManager _designManager, Configuration _config)
             var currentBonus = _newKey.ToBonusSlot();
             foreach (var bonusSlot in BonusExtensions.AllFlags)
             {
-                if (ImUtf8.Selectable(bonusSlot.ToName(), bonusSlot == currentBonus) && bonusSlot != currentBonus)
+                if (ImUtf8.Selectable(bonusSlot.ToTwName(), bonusSlot == currentBonus) && bonusSlot != currentBonus)
                     _newKey = MaterialValueIndex.FromSlot(bonusSlot) with
                     {
                         MaterialIndex = (byte)_newMaterialIdx,
@@ -228,7 +228,7 @@ public class MaterialDrawer(DesignManager _designManager, Configuration _config)
     private void DrawMaterialIdxDrag()
     {
         ImGui.SetNextItemWidth(ImUtf8.CalcTextSize("Material AA"u8).X);
-        var format = $"Material {(char)('A' + _newMaterialIdx)}";
+        var format = Loc.F("Material {0}", (char)('A' + _newMaterialIdx));
         if (ImUtf8.DragScalar("##Material"u8, ref _newMaterialIdx, format, 0, MaterialService.MaterialsPerModel - 1, 0.01f,
                 ImGuiSliderFlags.NoInput))
         {
@@ -242,7 +242,7 @@ public class MaterialDrawer(DesignManager _designManager, Configuration _config)
     private void DrawRowIdxDrag()
     {
         ImGui.SetNextItemWidth(ImUtf8.CalcTextSize("Row 0000"u8).X);
-        var format = $"Row {_newRowIdx / 2 + 1}{(char)(_newRowIdx % 2 + 'A')}";
+        var format = Loc.F("Row {0}{1}", _newRowIdx / 2 + 1, (char)(_newRowIdx % 2 + 'A'));
         if (ImUtf8.DragScalar("##Row"u8, ref _newRowIdx, format, 0, ColorTable.NumRows - 1, 0.01f, ImGuiSliderFlags.NoInput))
         {
             _newRowIdx = Math.Clamp(_newRowIdx, 0, ColorTable.NumRows - 1);

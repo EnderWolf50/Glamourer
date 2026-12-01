@@ -271,7 +271,7 @@ public sealed class DesignFileSystemSelector : FileSystemSelector<Design, Design
     }
 
     private void DeleteButton(Vector2 size)
-        => DeleteSelectionButton(size, _config.DeleteDesignModifier, "design", "designs", _designManager.Delete);
+        => DeleteSelectionButton(size, _config.DeleteDesignModifier, Loc.T("design"), Loc.T("designs"), _designManager.Delete);
 
     private void DrawNewDesignPopup()
     {

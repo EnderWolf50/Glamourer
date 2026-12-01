@@ -287,7 +287,7 @@ public class SetSelector : IDisposable
             id = _objects.Actors.CreatePlayer(ByteString.FromSpanUnsafe("New Design"u8, true, false, true), ushort.MaxValue);
         if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Plus.ToIconString(), size,
                 Loc.F("Create a new Automatic Design Set for {0}. The associated player can be changed later.", id), !id.IsValid, true))
-            _manager.AddDesignSet("New Automation Set", id);
+            _manager.AddDesignSet(Loc.T("New Automation Set"), id);
     }
 
     private void DuplicateSetButton(Vector2 size)

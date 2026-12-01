@@ -128,7 +128,7 @@ public class DesignDetailTab
                 Glamourer.Messager.NotificationMessage(ex, ex.Message, Loc.T("Could not rename or move design"), NotificationType.Error);
             }
 
-        ImUtf8.DrawFrameColumn("Quick Design Bar"u8);
+        ImUtf8.DrawFrameColumn(Loc.T("Quick Design Bar"));
         ImGui.TableNextColumn();
         if (ImUtf8.RadioButton(Loc.T("Display##qdb"), _selector.Selected.QuickDesign))
             _manager.SetQuickDesign(_selector.Selected!, true);
