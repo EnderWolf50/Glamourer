@@ -495,7 +495,7 @@
   "Feature Color": "特徵顏色",
   "Feet": "腳部",
   "Feet (0'00'')": "英尺 (0'00'')",
-  "Filter NPC appearances for those where their names contain the given substring.\nEnter i:[number] to filter for NPCs of certain IDs.\nEnter c:[string] to filter for NPC appearances set to specific colors.": "篩選名稱包含指定字串的 NPC 外觀。\r\n輸入 i:[數字] 可篩選特定編號的 NPC。\r\n輸入 c:[字串] 可篩選設定為特定顏色的 NPC 外觀。",
+  "Filter NPC appearances for those where their names contain the given substring.\nEnter i:[number] to filter for NPCs of certain IDs.\nEnter c:[string] to filter for NPC appearances set to specific colors.": "篩選名稱包含指定字串的 NPC 外觀。\n輸入 i:[數字] 可篩選特定編號的 NPC。\n輸入 c:[字串] 可篩選設定為特定顏色的 NPC 外觀。",
   "Filter designs for those where their full paths or names contain the given substring.\n": "篩選完整路徑或名稱包含指定字串的設計。\n",
   "Filter for names containing the input.": "篩選名稱包含輸入內容的項目。",
   "Filter to show only enabled or disabled sets.": "篩選以只顯示已啟用或已停用的設計組。",

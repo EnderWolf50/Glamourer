@@ -2519,9 +2519,7 @@ b95f5a3c52	Glamourer/Gui/Tabs/NpcTab/LocalNpcAppearanceData.cs	121	review	-	Vers
 3ff184cfa7	Glamourer/Gui/Tabs/NpcTab/LocalNpcAppearanceData.cs	125	review	-	Data			
 d8d6ea5ed0	Glamourer/Gui/Tabs/NpcTab/LocalNpcAppearanceData.cs	130	log	-	Invalid version {version}.			
 ad2a9a1f2d	Glamourer/Gui/Tabs/NpcTab/LocalNpcAppearanceData.cs	135	log	-	Could not read local NPC appearance data:\n{0}			
-084779b5f0	Glamourer/Gui/Tabs/NpcTab/NpcFilter.cs	10	translate	P1	Filter NPC appearances for those where their names contain the given substring.\nEnter i:[number] to filter for NPCs of certain IDs.\nEnter c:[string] to filter for NPC appearances set to specific colors.	NPC=NPC#glossary;NPCs=NPC#glossary	"篩選名稱包含指定字串的 NPC 外觀。
-輸入 i:[數字] 可篩選特定編號的 NPC。
-輸入 c:[字串] 可篩選設定為特定顏色的 NPC 外觀。"	
+084779b5f0	Glamourer/Gui/Tabs/NpcTab/NpcFilter.cs	10	translate	P1	Filter NPC appearances for those where their names contain the given substring.\nEnter i:[number] to filter for NPCs of certain IDs.\nEnter c:[string] to filter for NPC appearances set to specific colors.	NPC=NPC#glossary;NPCs=NPC#glossary	篩選名稱包含指定字串的 NPC 外觀。\n輸入 i:[數字] 可篩選特定編號的 NPC。\n輸入 c:[字串] 可篩選設定為特定顏色的 NPC 外觀。	
 80c8a74d7f	Glamourer/Gui/Tabs/NpcTab/NpcPanel.cs	81	translate	P1	No Selection		未選擇	
 c18040d7ef	Glamourer/Gui/Tabs/NpcTab/NpcPanel.cs	90	translate	P1	Remove this NPC appearance from your favorites.	NPC=NPC#glossary	將此 NPC 外觀從常用中移除。	
 20bca7b70a	Glamourer/Gui/Tabs/NpcTab/NpcPanel.cs	91	translate	P1	Add this NPC Appearance to your favorites.	NPC=NPC#glossary;Appearance=投影物品#Addon:3704:0;Appearance=外觀#Addon:4996:0;Appearance=道具名#Addon:5735:0;Appearance=外觀#Addon:4996:0	將此 NPC 外觀加入常用。	

@@ -179,7 +179,7 @@ public class MaterialDrawer(DesignManager _designManager, Configuration _config)
 
     private void DrawSlotCombo()
     {
-        var width = ImUtf8.CalcTextSize(EquipSlot.OffHand.ToTwName()).X + ImGui.GetFrameHeightWithSpacing();
+        var width = ImUtf8.CalcTextSize(EquipSlot.OffHand.ToName()).X + ImGui.GetFrameHeightWithSpacing();
         ImGui.SetNextItemWidth(width);
         using var combo = ImUtf8.Combo("##slot"u8, _newKey.SlotName());
         if (combo)
