@@ -1647,6 +1647,8 @@ ba154e26f6	Glamourer/Gui/Tabs/AutomationTab/SetPanel.cs	517	internal-id	-	##JobG
 5b451d0d03	Glamourer/Gui/Tabs/AutomationTab/SetPanel.cs	518	translate	P1	Select for which job groups this design should be applied.\nControl + Right-Click to set to all classes.	!Control=加工精度#Addon:275:0;All Classes=所有職業#ClassJobCategory:1:0;design=設計#glossary	選擇此設計要套用於哪些特職群組。\n按住 Ctrl 並右鍵點擊以設為所有職業。	
 a1cff70f57	Glamourer/Gui/Tabs/AutomationTab/SetSelector.cs	60	translate	P1	No Selection		未選擇	
 971e53bfce	Glamourer/Gui/Tabs/AutomationTab/SetSelector.cs	60	translate	P1	Auto Design Set #{0}	!Design=肖像設計#Addon:14684:0;!Design=樣式編輯#Addon:15018:0	自動設計組 #{0}	
+2ce9b941dd	Glamourer/Gui/Tabs/AutomationTab/SetSelector.cs	60	parser	-	New Automation Set			
+90453635a3	Glamourer/Gui/Tabs/AutomationTab/SetSelector.cs	60	translate	P1	New Automation Set	automation=自動化#glossary	新自動化設定組	
 1f5d0947dc	Glamourer/Gui/Tabs/AutomationTab/SetSelector.cs	142	internal-id	-	##filter			
 9091b489da	Glamourer/Gui/Tabs/AutomationTab/SetSelector.cs	142	translate	P1	Filter...		篩選...	
 882ac5a51d	Glamourer/Gui/Tabs/AutomationTab/SetSelector.cs	147	internal-id	-				
@@ -1684,7 +1686,7 @@ b4aca43e4e	Glamourer/Gui/Tabs/AutomationTab/SetSelector.cs	276	translate	P1	Fulf
 6bced3e5ec	Glamourer/Gui/Tabs/AutomationTab/SetSelector.cs	278	translate	P1	Not have had anything applied to the same value before from a different design.	design=設計#glossary	先前沒有其他設計對同一數值套用過任何內容。	
 02a720c4cd	Glamourer/Gui/Tabs/AutomationTab/SetSelector.cs	287	internal-id	-	New Design	Design=肖像設計#Addon:14684:0;Design=樣式編輯#Addon:15018:0		placeholder player name for the identifier
 99590e3161	Glamourer/Gui/Tabs/AutomationTab/SetSelector.cs	289	translate	P1	Create a new Automatic Design Set for {0}. The associated player can be changed later.	!Design=肖像設計#Addon:14684:0;!Design=樣式編輯#Addon:15018:0	為 {0} 建立新的自動設計組。關聯的玩家之後可以變更。	
-50dcf626e2	Glamourer/Gui/Tabs/AutomationTab/SetSelector.cs	290	translate	P1	New Automation Set	automation=自動化#glossary	新自動化設定組	kept decision 600; default set name, created in the UI language
+50dcf626e2	Glamourer/Gui/Tabs/AutomationTab/SetSelector.cs	290	translate	P1	New Automation Set	automation=自動化#glossary	新自動化設定組	kept decision 600, replaced by breakage item 18: the default set name is saved in English; wrapped at use: Glamourer/Gui/Tabs/AutomationTab/SetSelector.cs:60 (GetSetName)
 10975f9594	Glamourer/Gui/Tabs/AutomationTab/SetSelector.cs	295	translate	P1	Duplicate the current Automatic Design Set.	!Design=肖像設計#Addon:14684:0;!Design=樣式編輯#Addon:15018:0	複製目前的自動設計組。	
 b1349a1ed3	Glamourer/Gui/Tabs/AutomationTab/SetSelector.cs	306	translate	P1	Delete the currently selected design set.	design=設計#glossary	刪除目前選擇的設計組。	
 a4cdadf77c	Glamourer/Gui/Tabs/AutomationTab/SetSelector.cs	307	translate	P1	Delete the currently selected design set.\nHold {0} to delete.	Hold=按住#Addon:7793:0;Hold=保留#Addon:8136:0;design=設計#glossary	刪除目前選擇的設計組。\n按住 {0} 以刪除。	
