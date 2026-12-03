@@ -255,7 +255,7 @@ public partial class CustomizationDrawer
         var       tmp = _currentByte != CustomizeValue.Zero;
         if (_withApply)
         {
-            switch (UiHelpers.DrawMetaToggle(_currentIndex.ToDefaultName(), tmp, _currentApply, out var newValue, out var newApply, _locked))
+            switch (UiHelpers.DrawMetaToggle(_currentIndex.ToTwName(), tmp, _currentApply, out var newValue, out var newApply, _locked))
             {
                 case (true, false):
                     _customize.Set(idx, newValue ? CustomizeValue.Max : CustomizeValue.Zero);
@@ -283,7 +283,7 @@ public partial class CustomizationDrawer
             }
 
             ImGui.SameLine();
-            ImGui.TextUnformatted(_currentIndex.ToDefaultName());
+            ImGui.TextUnformatted(_currentIndex.ToTwName());
         }
     }
 

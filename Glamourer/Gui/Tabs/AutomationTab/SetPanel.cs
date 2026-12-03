@@ -373,12 +373,12 @@ public class SetPanel(
                 continue;
 
             if (flag.RequiresRedraw())
-                sb.AppendLine(Loc.F("{0} Customization should not be changed automatically.", type.ToDefaultName()));
+                sb.AppendLine(Loc.F("{0} Customization should not be changed automatically.", type.ToTwName()));
             else if (type is CustomizeIndex.Hairstyle or CustomizeIndex.FacePaint
                   && set.DataByValue(type, customize[type], out var data, customize.Face) >= 0
                   && !_customizeUnlocks.IsUnlocked(data!.Value, out _))
                 sb2.AppendLine(
-                    Loc.F("{0} Customization {1} is not unlocked but should be applied.", type.ToDefaultName(), _customizeUnlocks.Unlockable[data.Value].Name));
+                    Loc.F("{0} Customization {1} is not unlocked but should be applied.", type.ToTwName(), _customizeUnlocks.Unlockable[data.Value].Name));
         }
 
         ImGui.SameLine();

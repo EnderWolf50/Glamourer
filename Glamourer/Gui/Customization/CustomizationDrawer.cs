@@ -92,7 +92,7 @@ public partial class CustomizationDrawer(
         _currentApply  = ChangeApply.HasFlag(_currentFlag);
         _currentByte   = _customize[index];
         _currentCount  = _set.Count(index, _customize.Face);
-        _currentOption = _set.Option(index);
+        _currentOption = _set.TwOption(index);
         return ImRaii.PushId((int)index);
     }
 

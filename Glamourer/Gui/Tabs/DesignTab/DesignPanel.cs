@@ -225,18 +225,18 @@ public class DesignPanel
         }
 
         var applyClan = _selector.Selected!.DoApplyCustomize(CustomizeIndex.Clan);
-        if (ImUtf8.Checkbox(Loc.F("Apply {0}", CustomizeIndex.Clan.ToDefaultName()), ref applyClan))
+        if (ImUtf8.Checkbox(Loc.F("Apply {0}", CustomizeIndex.Clan.ToTwName()), ref applyClan))
             _manager.ChangeApplyCustomize(_selector.Selected!, CustomizeIndex.Clan, applyClan);
 
         var applyGender = _selector.Selected!.DoApplyCustomize(CustomizeIndex.Gender);
-        if (ImUtf8.Checkbox(Loc.F("Apply {0}", CustomizeIndex.Gender.ToDefaultName()), ref applyGender))
+        if (ImUtf8.Checkbox(Loc.F("Apply {0}", CustomizeIndex.Gender.ToTwName()), ref applyGender))
             _manager.ChangeApplyCustomize(_selector.Selected!, CustomizeIndex.Gender, applyGender);
 
 
         foreach (var index in CustomizationExtensions.All.Where(set.IsAvailable))
         {
             var apply = _selector.Selected!.DoApplyCustomize(index);
-            if (ImUtf8.Checkbox(Loc.F("Apply {0}", set.Option(index)), ref apply))
+            if (ImUtf8.Checkbox(Loc.F("Apply {0}", set.TwOption(index)), ref apply))
                 _manager.ChangeApplyCustomize(_selector.Selected!, index, apply);
         }
     }

@@ -137,7 +137,7 @@ public class UnlockOverview(
                 if (size.X >= iconSize.X && size.Y >= iconSize.Y)
                     ImGui.Image(wrap.Handle, size);
                 ImGui.TextUnformatted(unlockData.Name);
-                ImGui.TextUnformatted($"{customize.Index.ToDefaultName()} {customize.Value.Value}");
+                ImGui.TextUnformatted($"{customize.Index.ToTwName()} {customize.Value.Value}");
                 ImGui.TextUnformatted(unlocked ? Loc.F("Unlocked on {0:g}", time) : Loc.T("Not unlocked."));
             }
 

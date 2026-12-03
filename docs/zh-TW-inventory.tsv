@@ -2846,6 +2846,42 @@ b356da7478	Glamourer/Gui/Tabs/UnlocksTab/UnlocksTab.cs	82	translate	P1	Restore a
 870c7bed7b	Glamourer/Gui/ToggleDrawData.cs	87	translate	P1	{0} Crest	crest=徽章#glossary	{0}徽章	
 3dabfa3ad8	Glamourer/Gui/ToggleDrawData.cs	101	translate	P1	{0} Crest	crest=徽章#glossary	{0}徽章	
 009ebb52dd	Glamourer/Gui/ToggleDrawData.cs	102	translate	P1	Hide or show your free company crest on this piece of gear.	Free Company=公會#Addon:646:0;Free Company=所屬公會#Addon:733:0;crest=徽章#glossary	隱藏或顯示此裝備上的公會徽章。	
+948d296493	Glamourer/Gui/TwCustomizeNames.cs	13	translate	P1	Race	!Race=出賽#Addon:9133:0	種族	Penumbra.GameData customization name drawn by Glamourer
+2b9d63f416	Glamourer/Gui/TwCustomizeNames.cs	14	translate	P1	Gender	Gender=性別#Addon:15606:0	性別	Penumbra.GameData customization name drawn by Glamourer
+d6c85e4608	Glamourer/Gui/TwCustomizeNames.cs	15	translate	P1	Body Type	Body=信件內容#Addon:445:0;Body=身體#Addon:741:0;Body=身體裝備#Addon:4952:0;Body=・身體#Addon:11984:0	身體類型	Penumbra.GameData customization name drawn by Glamourer
+4da01b7bf3	Glamourer/Gui/TwCustomizeNames.cs	16	translate	P1	Height		身高	Penumbra.GameData customization name drawn by Glamourer
+e5d15ec25b	Glamourer/Gui/TwCustomizeNames.cs	17	translate	P1	Clan		部族	Penumbra.GameData customization name drawn by Glamourer
+f517156903	Glamourer/Gui/TwCustomizeNames.cs	18	translate	P1	Head Style	!Head=頭部#Addon:740:0;!Head=頭部裝備#Addon:4950:0;!Head=・頭部#Addon:11983:0	臉部	Penumbra.GameData customization name drawn by Glamourer
+e0c442396c	Glamourer/Gui/TwCustomizeNames.cs	19	translate	P1	Hair Style		髮型	Penumbra.GameData customization name drawn by Glamourer
+8a4ffbc6dc	Glamourer/Gui/TwCustomizeNames.cs	20	translate	P1	Enable Highlights		啟用挑染	Penumbra.GameData customization name drawn by Glamourer
+5ad40eefb9	Glamourer/Gui/TwCustomizeNames.cs	21	translate	P1	Skin Color	Skin Color=膚色#Lobby:202:3	膚色	Penumbra.GameData customization name drawn by Glamourer
+a377eec5ea	Glamourer/Gui/TwCustomizeNames.cs	22	translate	P1	Right Eye	!Right Eye=巨龍右眼#Status:1183:0;!Right Eye=邪龍的右眼#BNpcName:11318:0	右眼瞳色	Penumbra.GameData customization name drawn by Glamourer
+d9ad1ef353	Glamourer/Gui/TwCustomizeNames.cs	23	translate	P1	Hair Color	Hair Color=髮色#Lobby:236:3	髮色	Penumbra.GameData customization name drawn by Glamourer
+014cc99b99	Glamourer/Gui/TwCustomizeNames.cs	24	translate	P1	Highlights Color		挑染顏色	Penumbra.GameData customization name drawn by Glamourer
+cff22094c3	Glamourer/Gui/TwCustomizeNames.cs	25	translate	P1	Feature Color		特徵顏色	Penumbra.GameData customization name drawn by Glamourer
+31a29f0093	Glamourer/Gui/TwCustomizeNames.cs	26	translate	P1	Eyebrow Style		眉毛	Penumbra.GameData customization name drawn by Glamourer
+23fb4493b4	Glamourer/Gui/TwCustomizeNames.cs	27	translate	P1	Left Eye	!Left Eye=巨龍左眼#Status:1184:0;!Left Eye=邪龍的左眼#BNpcName:11317:0	左眼瞳色	Penumbra.GameData customization name drawn by Glamourer
+87da94da29	Glamourer/Gui/TwCustomizeNames.cs	28	translate	P1	Small Pupils		小瞳孔	Penumbra.GameData customization name drawn by Glamourer
+44b37315b3	Glamourer/Gui/TwCustomizeNames.cs	29	translate	P1	Nose Style		鼻型	Penumbra.GameData customization name drawn by Glamourer
+fb1c7cfb5c	Glamourer/Gui/TwCustomizeNames.cs	30	translate	P1	Jaw Style		臉部輪廓	Penumbra.GameData customization name drawn by Glamourer
+e67bf0ba93	Glamourer/Gui/TwCustomizeNames.cs	31	translate	P1	Mouth Style		嘴型	Penumbra.GameData customization name drawn by Glamourer
+68f7e2fa00	Glamourer/Gui/TwCustomizeNames.cs	32	translate	P1	Muscle Tone	Muscle Tone=體型#Lobby:204:3	體型	Penumbra.GameData customization name drawn by Glamourer
+c01a54023e	Glamourer/Gui/TwCustomizeNames.cs	33	translate	P1	Tail Shape	Tail Shape=尾巴形狀#Lobby:223:3	尾巴形狀	Penumbra.GameData customization name drawn by Glamourer
+bec5732b51	Glamourer/Gui/TwCustomizeNames.cs	34	translate	P1	Bust Size	Bust Size=胸圍#Lobby:209:3	胸圍	Penumbra.GameData customization name drawn by Glamourer
+a11dfb8288	Glamourer/Gui/TwCustomizeNames.cs	35	translate	P1	Face Paint	Face Paint=面妝#Lobby:249:3	面妝	Penumbra.GameData customization name drawn by Glamourer
+408d57c7f9	Glamourer/Gui/TwCustomizeNames.cs	36	translate	P1	Face Paint Color	Face Paint Color=面妝顏色#Lobby:250:3	面妝顏色	Penumbra.GameData customization name drawn by Glamourer
+5449c39b70	Glamourer/Gui/TwCustomizeNames.cs	37	translate	P1	Lip Color	Lip Color=唇色#Lobby:248:3	唇色	Penumbra.GameData customization name drawn by Glamourer
+b09e59324f	Glamourer/Gui/TwCustomizeNames.cs	38	translate	P1	Facial Feature {0}		臉部特徵 {0}	Penumbra.GameData customization name drawn by Glamourer
+83f77b87d3	Glamourer/Gui/TwCustomizeNames.cs	39	translate	P1	Facial Feature {0}		臉部特徵 {0}	Penumbra.GameData customization name drawn by Glamourer
+1842202291	Glamourer/Gui/TwCustomizeNames.cs	40	translate	P1	Facial Feature {0}		臉部特徵 {0}	Penumbra.GameData customization name drawn by Glamourer
+9fc82c1787	Glamourer/Gui/TwCustomizeNames.cs	41	translate	P1	Facial Feature {0}		臉部特徵 {0}	Penumbra.GameData customization name drawn by Glamourer
+b8dd8e8d44	Glamourer/Gui/TwCustomizeNames.cs	42	translate	P1	Facial Feature {0}		臉部特徵 {0}	Penumbra.GameData customization name drawn by Glamourer
+24ab474d03	Glamourer/Gui/TwCustomizeNames.cs	43	translate	P1	Facial Feature {0}		臉部特徵 {0}	Penumbra.GameData customization name drawn by Glamourer
+37edd49337	Glamourer/Gui/TwCustomizeNames.cs	44	translate	P1	Facial Feature {0}		臉部特徵 {0}	Penumbra.GameData customization name drawn by Glamourer
+9f3970c3a1	Glamourer/Gui/TwCustomizeNames.cs	45	translate	P1	Legacy Tattoo	!Legacy=傳奇#Addon:3356:0	舊版刺青	Penumbra.GameData customization name drawn by Glamourer
+e63f4d614b	Glamourer/Gui/TwCustomizeNames.cs	46	translate	P1	Small Iris		小眼瞳	Penumbra.GameData customization name drawn by Glamourer
+939b4e02a2	Glamourer/Gui/TwCustomizeNames.cs	47	translate	P1	Enable Lipstick		啟用唇色	Penumbra.GameData customization name drawn by Glamourer
+0b67b0803b	Glamourer/Gui/TwCustomizeNames.cs	48	translate	P1	Reverse Face Paint	Face Paint=面妝#Lobby:249:3	反轉面妝	Penumbra.GameData customization name drawn by Glamourer
 447c2201fa	Glamourer/Gui/TwSlotNames.cs	11	translate	P1	Head	Head=頭部#Addon:740:0;Head=頭部裝備#Addon:4950:0;Head=・頭部#Addon:11983:0	頭部	Penumbra.GameData slot name drawn by Glamourer
 2f917a2f8a	Glamourer/Gui/TwSlotNames.cs	12	translate	P1	Hands	Hands=手臂#Addon:742:0;Hands=・手臂#Addon:11985:0	手臂	Penumbra.GameData slot name drawn by Glamourer
 fcf5912065	Glamourer/Gui/TwSlotNames.cs	13	translate	P1	Legs	Legs=腿部#Addon:744:0;Legs=腿部裝備#Addon:4954:0;Legs=・腿部#Addon:11986:0	腿部	Penumbra.GameData slot name drawn by Glamourer
