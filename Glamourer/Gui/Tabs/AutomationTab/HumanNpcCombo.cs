@@ -26,7 +26,7 @@ public sealed class HumanNpcCombo(
     {
         var (name, kind, ids) = Items[globalIdx];
         if (globalIdx > 0 && Items[globalIdx - 1].Name == name || globalIdx + 1 < Items.Count && Items[globalIdx + 1].Name == name)
-            name = $"{name} ({kind.ToName()})";
+            name = $"{name} ({kind.ToTwName()})";
         var ret = ImGui.Selectable(name, selected);
         if (ImGui.IsItemHovered())
             ImGui.SetTooltip(string.Join('\n', ids.Select(i => i.ToString())));

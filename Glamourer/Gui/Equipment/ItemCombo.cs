@@ -84,7 +84,7 @@ public sealed class ItemCombo : FilterComboCache<EquipItem>
         => base.IsVisible(globalIndex, filter) || Items[globalIndex].ModelString.StartsWith(filter.Lower);
 
     protected override string ToString(EquipItem obj)
-        => obj.Name;
+        => obj.ToTwName();
 
     private static string GetLabel(IDataManager gameData, EquipSlot slot)
     {

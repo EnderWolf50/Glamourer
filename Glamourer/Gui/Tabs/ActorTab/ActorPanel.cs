@@ -324,7 +324,7 @@ public class ActorPanel
             if (names.Count == 0)
                 ImGui.TextUnformatted(Loc.T("Unknown Monster"));
             else
-                ImGuiClip.ClippedDraw(names, p => ImGui.TextUnformatted($"{p.Name} ({p.Kind.ToName()} #{p.Id})"),
+                ImGuiClip.ClippedDraw(names, p => ImGui.TextUnformatted($"{p.Name} ({p.Kind.ToTwName()} #{p.Id})"),
                     ImGui.GetTextLineHeightWithSpacing());
         }
 

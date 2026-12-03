@@ -101,10 +101,10 @@ public sealed class WeaponCombo : FilterComboCache<EquipItem>
         => base.IsVisible(globalIndex, filter) || Items[globalIndex].ModelString.StartsWith(filter.Lower);
 
     protected override string ToString(EquipItem obj)
-        => obj.Name;
+        => obj.ToTwName();
 
     private static string GetLabel(FullEquipType type)
-        => type.IsUnknown() ? Loc.T("Mainhand") : type.ToName();
+        => type.IsUnknown() ? Loc.T("Mainhand") : type.ToTwName();
 
     private static IReadOnlyList<EquipItem> GetWeapons(FavoriteManager favorites, ItemManager items, FullEquipType type)
     {

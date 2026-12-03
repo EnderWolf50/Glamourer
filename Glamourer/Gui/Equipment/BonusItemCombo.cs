@@ -84,7 +84,7 @@ public sealed class BonusItemCombo : FilterComboCache<EquipItem>
         => base.IsVisible(globalIndex, filter) || filter.IsContained(Items[globalIndex].PrimaryId.Id.ToString());
 
     protected override string ToString(EquipItem obj)
-        => obj.Name;
+        => obj.ToTwName();
 
     private static string GetLabel(IDataManager gameData, BonusItemFlag slot)
     {

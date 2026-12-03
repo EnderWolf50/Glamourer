@@ -215,15 +215,15 @@ public class UnlockTable : Table<EquipItem>, IDisposable
     private sealed class TypeColumn : ColumnString<EquipItem>
     {
         public override float Width
-            => ImGui.CalcTextSize(FullEquipType.CrossPeinHammer.ToName()).X;
+            => Math.Max(ImGui.CalcTextSize(FullEquipType.CrossPeinHammer.ToTwName()).X, ImGui.CalcTextSize(FullEquipType.TwinfangsOff.ToTwName()).X);
 
         public override string ToName(EquipItem item)
-            => item.Type.ToName();
+            => item.Type.ToTwName();
 
         public override void DrawColumn(EquipItem item, int _)
         {
             ImGui.AlignTextToFramePadding();
-            ImGui.TextUnformatted(item.Type.ToName());
+            ImGui.TextUnformatted(item.Type.ToTwName());
         }
 
         public override int Compare(EquipItem lhs, EquipItem rhs)

@@ -47,7 +47,7 @@ public class UnlockOverview(
             if (type.IsOffhandType() || type.IsBonus() || !items.ItemData.ByType.TryGetValue(type, out var value) || value.Count == 0)
                 continue;
 
-            if (ImGui.Selectable(type.ToName(), _selected1 == type))
+            if (ImGui.Selectable(type.ToTwName(), _selected1 == type))
             {
                 _selected1 = type;
                 _selected2 = SubRace.Unknown;
@@ -211,7 +211,7 @@ public class UnlockOverview(
                 if (size.X >= iconSize.X && size.Y >= iconSize.Y)
                     ImGui.Image(icon, size);
                 ImUtf8.Text(item.Name);
-                ImUtf8.Text($"{item.Type.ToName()}");
+                ImUtf8.Text(item.Type.ToTwName());
                 ImUtf8.Text($"{item.Id.Id}");
                 ImUtf8.Text($"{item.PrimaryId.Id}-{item.Variant.Id}");
                 // TODO
@@ -288,7 +288,7 @@ public class UnlockOverview(
                     ImGui.Image(icon, size);
                 ImGui.TextUnformatted(item.Name);
                 var slot = item.Type.ToSlot();
-                ImGui.TextUnformatted($"{item.Type.ToName()} ({slot.ToTwName()})");
+                ImGui.TextUnformatted($"{item.Type.ToTwName()} ({slot.ToTwName()})");
                 if (item.Type.ValidOffhand().IsOffhandType())
                     ImGui.TextUnformatted(
                         $"{item.Weapon()}{(items.ItemData.TryGetValue(item.ItemId, EquipSlot.OffHand, out var offhand) ? $" | {offhand.Weapon()}" : string.Empty)}");

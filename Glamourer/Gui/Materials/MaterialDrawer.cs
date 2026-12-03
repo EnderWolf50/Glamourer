@@ -81,7 +81,7 @@ public class MaterialDrawer(DesignManager _designManager, Configuration _config)
     private void DrawName(MaterialValueIndex index)
     {
         using var style = ImRaii.PushStyle(ImGuiStyleVar.ButtonTextAlign, new Vector2(0.05f, 0.5f));
-        ImUtf8.TextFramed(index.ToString(), 0, new Vector2((GlossWidth + SpecularStrengthWidth) * ImGuiHelpers.GlobalScale + _spacing, 0),
+        ImUtf8.TextFramed(index.ToTwLabel(), 0, new Vector2((GlossWidth + SpecularStrengthWidth) * ImGuiHelpers.GlobalScale + _spacing, 0),
             borderColor: ImGui.GetColorU32(ImGuiCol.Text));
     }
 
@@ -179,9 +179,9 @@ public class MaterialDrawer(DesignManager _designManager, Configuration _config)
 
     private void DrawSlotCombo()
     {
-        var width = ImUtf8.CalcTextSize(EquipSlot.OffHand.ToName()).X + ImGui.GetFrameHeightWithSpacing();
+        var width = ImUtf8.CalcTextSize(EquipSlot.OffHand.ToTwName()).X + ImGui.GetFrameHeightWithSpacing();
         ImGui.SetNextItemWidth(width);
-        using var combo = ImUtf8.Combo("##slot"u8, _newKey.SlotName());
+        using var combo = ImUtf8.Combo("##slot"u8, _newKey.ToTwSlotName());
         if (combo)
         {
             var currentSlot = _newKey.ToEquipSlot();

@@ -1,3 +1,4 @@
+using Glamourer.Gui;
 using Dalamud.Plugin.Services;
 using Lumina.Excel;
 using Lumina.Excel.Sheets;
@@ -259,14 +260,14 @@ public class ItemManager
         {
             var (id, _, variant, _) = itemId.Split;
             item                    = Identify(slot, id, variant);
-            return allowUnknown ? string.Empty : $"The item {itemId} yields an unknown item.";
+            return allowUnknown ? string.Empty : Loc.F("The item {0} yields an unknown item.", itemId);
         }
 
         if (IsItemValid(slot, itemId.Item, out item))
             return string.Empty;
 
         item = NothingItem(slot);
-        return $"The {slot.ToName()} item {itemId} does not exist, reset to Nothing.";
+        return Loc.F("The {0} item {1} does not exist, reset to Nothing.", slot.ToTwName(), itemId);
     }
 
     /// <summary> Returns whether a stain id is a valid stain. </summary>
@@ -288,7 +289,7 @@ public class ItemManager
         }
 
         ret = StainIds.None;
-        return $"The Stain {stains} does not exist, reset to unstained.";
+        return Loc.F("The Stain {0} does not exist, reset to unstained.", stains);
     }
 
     /// <summary> Returns whether an offhand is valid given the required offhand type. </summary>
@@ -320,14 +321,14 @@ public class ItemManager
             main                         = Identify(EquipSlot.MainHand, id, weapon, variant);
             if (!allowUnknown)
             {
-                ret  = $"The item {mainId} yields an unknown item, reset to default sword.";
+                ret  = Loc.F("The item {0} yields an unknown item, reset to default sword.", mainId);
                 main = DefaultSword;
             }
         }
         else if (!IsItemValid(EquipSlot.MainHand, mainId.Item, out main))
         {
             main = DefaultSword;
-            ret  = $"The mainhand weapon {mainId} does not exist, reset to default sword.";
+            ret  = Loc.F("The mainhand weapon {0} does not exist, reset to default sword.", mainId);
         }
 
         if (!offId.IsItem)
@@ -341,12 +342,12 @@ public class ItemManager
                     main = DefaultSword;
                     off  = NothingItem(FullEquipType.Shield);
                     return
-                        $"The offhand weapon {offId} does not exist, but no default could be restored, reset mainhand to default sword and offhand to nothing.";
+                        Loc.F("The offhand weapon {0} does not exist, but no default could be restored, reset mainhand to default sword and offhand to nothing.", offId);
                 }
 
                 if (ret.Length > 0)
                     ret += '\n';
-                ret += $"The item {offId} yields an unknown item, reset to implied offhand.";
+                ret += Loc.F("The item {0} yields an unknown item, reset to implied offhand.", offId);
                 off =  GetDefaultOffhand(main);
             }
         }
@@ -357,12 +358,12 @@ public class ItemManager
                 main = DefaultSword;
                 off  = NothingItem(FullEquipType.Shield);
                 return
-                    $"The offhand weapon {offId} does not exist, but no default could be restored, reset mainhand to default sword and offhand to nothing.";
+                    Loc.F("The offhand weapon {0} does not exist, but no default could be restored, reset mainhand to default sword and offhand to nothing.", offId);
             }
 
             if (ret.Length > 0)
                 ret += '\n';
-            ret += $"The offhand weapon {mainId} does not exist or is of invalid type, reset to default sword.";
+            ret += Loc.F("The offhand weapon {0} does not exist or is of invalid type, reset to default sword.", mainId);
             off =  GetDefaultOffhand(main);
         }
 

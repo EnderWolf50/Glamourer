@@ -1,3 +1,4 @@
+using Glamourer.Gui;
 using Glamourer.GameData;
 using OtterGui.Services;
 using Penumbra.GameData.DataContainers;
@@ -120,7 +121,7 @@ public sealed class CustomizeService(
             actualClan = clan;
             actualRace = actualClan.ToRace();
             if (race != actualRace)
-                return $"The race {race.ToName()} does not correspond to the clan {clan.ToName()}, changed to {actualRace.ToName()}.";
+                return Loc.F("The race {0} does not correspond to the clan {1}, changed to {2}.", race.ToTwName(), clan.ToTwName(), actualRace.ToTwName());
 
             return string.Empty;
         }
@@ -135,16 +136,16 @@ public sealed class CustomizeService(
                 actualRace = Race.Hyur;
                 actualClan = SubRace.Midlander;
                 return
-                    $"The clan {clan.ToName()} is invalid and the race {race.ToName()} does not correspond to any clan, reset to {Race.Hyur.ToName()} {SubRace.Midlander.ToName()}.";
+                    Loc.F("The clan {0} is invalid and the race {1} does not correspond to any clan, reset to {2} {3}.", clan.ToTwName(), race.ToTwName(), Race.Hyur.ToTwName(), SubRace.Midlander.ToTwName());
             }
 
-            return $"The clan {clan.ToName()} is invalid, but the race {race.ToName()} is known, reset to {actualClan.ToName()}.";
+            return Loc.F("The clan {0} is invalid, but the race {1} is known, reset to {2}.", clan.ToTwName(), race.ToTwName(), actualClan.ToTwName());
         }
 
         actualRace = Race.Hyur;
         actualClan = SubRace.Midlander;
         return
-            $"Both the clan {clan.ToName()} and the race {race.ToName()} are invalid, reset to {Race.Hyur.ToName()} {SubRace.Midlander.ToName()}.";
+            Loc.F("Both the clan {0} and the race {1} are invalid, reset to {2} {3}.", clan.ToTwName(), race.ToTwName(), Race.Hyur.ToTwName(), SubRace.Midlander.ToTwName());
     }
 
     /// <summary>
@@ -157,7 +158,7 @@ public sealed class CustomizeService(
         if (!CustomizeManager.Genders.Contains(gender))
         {
             actualGender = Gender.Male;
-            return $"The gender {gender.ToName()} is unknown, reset to {Gender.Male.ToName()}.";
+            return Loc.F("The gender {0} is unknown, reset to {1}.", gender.ToTwName(), Gender.Male.ToTwName());
         }
 
         actualGender = gender;
@@ -175,7 +176,7 @@ public sealed class CustomizeService(
         {
             actualModelId = 0;
             isHuman       = true;
-            return $"Model ID {modelId} is not an existing model, reset to 0.";
+            return Loc.F("Model ID {0} is not an existing model, reset to 0.", modelId);
         }
 
         actualModelId = modelId;
@@ -197,11 +198,11 @@ public sealed class CustomizeService(
             return string.Empty;
         }
 
-        var name     = set.Option(index);
+        var name     = set.TwOption(index);
         var newValue = set.Data(index, 0, face);
         actualValue = newValue.Value;
         return
-            $"Customization {name} for {set.Race.ToName()} {set.Gender.ToName()}s does not support value {value.Value}, reset to {newValue.Value.Value}.";
+            Loc.F("Customization {0} for {1} {2}s does not support value {3}, reset to {4}.", name, set.Race.ToTwName(), set.Gender.ToTwName(), value.Value, newValue.Value.Value);
     }
 
     /// <summary> Change a clan while keeping all other customizations valid. </summary>

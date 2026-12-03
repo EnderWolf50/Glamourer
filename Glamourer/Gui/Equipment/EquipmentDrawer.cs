@@ -250,7 +250,7 @@ public class EquipmentDrawer
         }
 
         if (allWeapons)
-            mainhandLabel += $" ({mainhand.CurrentItem.Type.ToName()})";
+            mainhandLabel += $" ({mainhand.CurrentItem.Type.ToTwName()})";
         WeaponHelpMarker(mainhand is { IsDesign: true, HasAdvancedDyes: true }, mainhandLabel);
 
         if (offhand.CurrentItem.Type is FullEquipType.Unknown)
@@ -350,7 +350,7 @@ public class EquipmentDrawer
             }
 
             WeaponHelpMarker(mainhand is { IsDesign: true, HasAdvancedDyes: true }, mainhandLabel,
-                allWeapons ? mainhand.CurrentItem.Type.ToName() : null);
+                allWeapons ? mainhand.CurrentItem.Type.ToTwName() : null);
 
             DrawStain(mainhand, false);
             if (mainhand.DisplayApplication)
@@ -456,7 +456,7 @@ public class EquipmentDrawer
             UiHelpers.OpenCombo($"##{combo.Label}");
 
         using var disabled = ImRaii.Disabled(data.Locked);
-        var change = combo.Draw(data.CurrentItem.Name, data.CurrentItem.ItemId, small ? _comboLength - ImGui.GetFrameHeight() : _comboLength,
+        var change = combo.Draw(data.CurrentItem.ToTwName(), data.CurrentItem.ItemId, small ? _comboLength - ImGui.GetFrameHeight() : _comboLength,
             _requiredComboWidth);
         DrawGearDragDrop(data);
         if (change)
@@ -478,7 +478,7 @@ public class EquipmentDrawer
             UiHelpers.OpenCombo($"##{combo.Label}");
 
         using var disabled = ImRaii.Disabled(data.Locked);
-        var change = combo.Draw(data.CurrentItem.Name, data.CurrentItem.Id.BonusItem,
+        var change = combo.Draw(data.CurrentItem.ToTwName(), data.CurrentItem.Id.BonusItem,
             small ? _comboLength - ImGui.GetFrameHeight() : _comboLength,
             _requiredComboWidth);
         if (ImGui.IsItemHovered() && ImGui.GetIO().KeyCtrl)
@@ -538,9 +538,9 @@ public class EquipmentDrawer
 
         using var tt = ImUtf8.Tooltip();
         if (_dragTarget is EquipSlot.Unknown)
-            ImUtf8.Text(Loc.F("Dragging {0}...", _draggedItem.Dragged.Name));
+            ImUtf8.Text(Loc.F("Dragging {0}...", _draggedItem.Dragged.ToTwName()));
         else
-            ImUtf8.Text(Loc.F("Converting to {0}...", _draggedItem[_dragTarget].Name));
+            ImUtf8.Text(Loc.F("Converting to {0}...", _draggedItem[_dragTarget].ToTwName()));
     }
 
     private static bool ResetOrClear<T>(bool locked, bool clicked, bool allowRevert, bool allowClear,
@@ -588,7 +588,7 @@ public class EquipmentDrawer
         {
             if (!mainhand.Locked && open)
                 UiHelpers.OpenCombo($"##{label}");
-            if (combo.Draw(mainhand.CurrentItem.Name, mainhand.CurrentItem.ItemId, small ? _comboLength - ImGui.GetFrameHeight() : _comboLength,
+            if (combo.Draw(mainhand.CurrentItem.ToTwName(), mainhand.CurrentItem.ItemId, small ? _comboLength - ImGui.GetFrameHeight() : _comboLength,
                     _requiredComboWidth))
                 changedItem = combo.CurrentSelection;
             else if (combo.CustomVariant.Id > 0 && (drawAll || ItemData.ConvertWeaponId(combo.CustomSetId) == mainhand.CurrentItem.Type))
@@ -632,7 +632,7 @@ public class EquipmentDrawer
         using var disabled = ImRaii.Disabled(locked);
         if (!locked && open)
             UiHelpers.OpenCombo($"##{combo.Label}");
-        if (combo.Draw(offhand.CurrentItem.Name, offhand.CurrentItem.ItemId, small ? _comboLength - ImGui.GetFrameHeight() : _comboLength,
+        if (combo.Draw(offhand.CurrentItem.ToTwName(), offhand.CurrentItem.ItemId, small ? _comboLength - ImGui.GetFrameHeight() : _comboLength,
                 _requiredComboWidth))
             offhand.SetItem(combo.CurrentSelection);
         else if (combo.CustomVariant.Id > 0 && ItemData.ConvertWeaponId(combo.CustomSetId) == offhand.CurrentItem.Type)

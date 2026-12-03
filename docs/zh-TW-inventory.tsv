@@ -539,7 +539,7 @@ ddb87a0979	Glamourer/Designs/Special/RandomPredicate.cs	90	preserve	-	"""{0}?{1}
 61ec2bb716	Glamourer/Designs/Special/RandomPredicate.cs	161	preserve	-	{{{0}}}			
 2e60555b41	Glamourer/Designs/Special/RandomPredicate.cs	161	preserve	-	; 			
 ce52b7d944	Glamourer/Designs/Special/RevertDesign.cs	11	preserve	-	//Revert			
-0754c6bd6d	Glamourer/Designs/Special/RevertDesign.cs	12	review	-	Revert	Revert=復原#Addon:6285:0		
+0754c6bd6d	Glamourer/Designs/Special/RevertDesign.cs	12	translate	P1	Revert	Revert=復原#Addon:6285:0	復原	Penumbra.GameData name drawn by Glamourer
 f5f6227a78	Glamourer/EphemeralConfig.cs	45	log	-	Error parsing ephemeral Configuration at {0}, using default or migrating:\n{1}			
 597df82ad5	Glamourer/EphemeralConfig.cs	63	translate	P0	Error reading ephemeral Configuration, reverting to default.		讀取暫存設定時發生錯誤，已還原為預設值。	
 7004174b4f	Glamourer/EphemeralConfig.cs	64	translate	P0	Error reading ephemeral Configuration		讀取暫存設定時發生錯誤	
@@ -2779,8 +2779,7 @@ aa03490c37	Glamourer/Gui/Tabs/UnlocksTab/UnlockOverview.cs	59	translate	P1	Bonus
 c9cfb218e8	Glamourer/Gui/Tabs/UnlocksTab/UnlockOverview.cs	140	preserve	-	{0} {1}			
 2098fb0733	Glamourer/Gui/Tabs/UnlocksTab/UnlockOverview.cs	141	translate	P1	Unlocked on {0:g}		解鎖於 {0:g}	
 d4d13c8494	Glamourer/Gui/Tabs/UnlocksTab/UnlockOverview.cs	141	translate	P1	Not unlocked.		尚未解鎖。	
-2e35b5cd5f	Glamourer/Gui/Tabs/UnlocksTab/UnlockOverview.cs	214	preserve	-	{0}			
-363e506257	Glamourer/Gui/Tabs/UnlocksTab/UnlockOverview.cs	215	preserve	-	{0}			
+2e35b5cd5f	Glamourer/Gui/Tabs/UnlocksTab/UnlockOverview.cs	215	preserve	-	{0}			
 b6b1b2c103	Glamourer/Gui/Tabs/UnlocksTab/UnlockOverview.cs	216	preserve	-	{0}-{1}			
 c52658723a	Glamourer/Gui/Tabs/UnlocksTab/UnlockOverview.cs	218	translate	P1	Always Unlocked		一律解鎖	
 1b949cf102	Glamourer/Gui/Tabs/UnlocksTab/UnlockOverview.cs	291	preserve	-	{0} ({1})			
@@ -2882,19 +2881,125 @@ b8dd8e8d44	Glamourer/Gui/TwCustomizeNames.cs	42	translate	P1	Facial Feature {0}	
 e63f4d614b	Glamourer/Gui/TwCustomizeNames.cs	46	translate	P1	Small Iris		小眼瞳	Penumbra.GameData customization name drawn by Glamourer
 939b4e02a2	Glamourer/Gui/TwCustomizeNames.cs	47	translate	P1	Enable Lipstick		啟用唇色	Penumbra.GameData customization name drawn by Glamourer
 0b67b0803b	Glamourer/Gui/TwCustomizeNames.cs	48	translate	P1	Reverse Face Paint	Face Paint=面妝#Lobby:249:3	反轉面妝	Penumbra.GameData customization name drawn by Glamourer
-447c2201fa	Glamourer/Gui/TwSlotNames.cs	11	translate	P1	Head	Head=頭部#Addon:740:0;Head=頭部裝備#Addon:4950:0;Head=・頭部#Addon:11983:0	頭部	Penumbra.GameData slot name drawn by Glamourer
-2f917a2f8a	Glamourer/Gui/TwSlotNames.cs	12	translate	P1	Hands	Hands=手臂#Addon:742:0;Hands=・手臂#Addon:11985:0	手臂	Penumbra.GameData slot name drawn by Glamourer
-fcf5912065	Glamourer/Gui/TwSlotNames.cs	13	translate	P1	Legs	Legs=腿部#Addon:744:0;Legs=腿部裝備#Addon:4954:0;Legs=・腿部#Addon:11986:0	腿部	Penumbra.GameData slot name drawn by Glamourer
-1eab1899f4	Glamourer/Gui/TwSlotNames.cs	14	translate	P1	Feet	Feet=腳部#Addon:745:0;Feet=・腳部#Addon:11987:0	腳部	Penumbra.GameData slot name drawn by Glamourer
-336ae93073	Glamourer/Gui/TwSlotNames.cs	15	translate	P1	Body	Body=信件內容#Addon:445:0;Body=身體#Addon:741:0;Body=身體裝備#Addon:4952:0;Body=・身體#Addon:11984:0	身體	Penumbra.GameData slot name drawn by Glamourer
-837638c9c2	Glamourer/Gui/TwSlotNames.cs	16	translate	P1	Earrings	Earrings=耳飾#Addon:14639:0	耳飾	Penumbra.GameData slot name drawn by Glamourer; Earrings=耳飾 (ItemUICategory:41)
-056291bb2e	Glamourer/Gui/TwSlotNames.cs	17	translate	P1	Necklace	Necklace=項鍊#Addon:14638:0	項鍊	Penumbra.GameData slot name drawn by Glamourer; Necklace=項鍊 (ItemUICategory:40)
-3275915bc1	Glamourer/Gui/TwSlotNames.cs	18	translate	P1	Right Ring	Right Ring=右指#Addon:749:0	右指	Penumbra.GameData slot name drawn by Glamourer; game slot label Addon:749
-264c9cbf3d	Glamourer/Gui/TwSlotNames.cs	19	translate	P1	Left Ring	Left Ring=左指#Addon:750:0	左指	Penumbra.GameData slot name drawn by Glamourer; game slot label Addon:750
-a61923f1d7	Glamourer/Gui/TwSlotNames.cs	20	translate	P1	Bracelets		手鐲	Penumbra.GameData slot name drawn by Glamourer; Bracelets=手鐲 (ItemUICategory:42)
-4e15c0b1a4	Glamourer/Gui/TwSlotNames.cs	21	translate	P1	Primary Weapon		主手	Penumbra.GameData slot name drawn by Glamourer; game slot label Main Hand, Addon:738
-7aed2b0bb8	Glamourer/Gui/TwSlotNames.cs	22	translate	P1	Secondary Weapon		副手	Penumbra.GameData slot name drawn by Glamourer; game slot label Off Hand, Addon:739
-a8b8fae44f	Glamourer/Gui/TwSlotNames.cs	29	translate	P1	Glasses		臉部配件	Penumbra.GameData slot name drawn by Glamourer; game slot label Facewear, Addon:16050
+447c2201fa	Glamourer/Gui/TwSlotNames.cs	17	translate	P1	Head	Head=頭部#Addon:740:0;Head=頭部裝備#Addon:4950:0;Head=・頭部#Addon:11983:0	頭部	Penumbra.GameData slot name drawn by Glamourer
+2f917a2f8a	Glamourer/Gui/TwSlotNames.cs	18	translate	P1	Hands	Hands=手臂#Addon:742:0;Hands=・手臂#Addon:11985:0	手臂	Penumbra.GameData slot name drawn by Glamourer
+fcf5912065	Glamourer/Gui/TwSlotNames.cs	19	translate	P1	Legs	Legs=腿部#Addon:744:0;Legs=腿部裝備#Addon:4954:0;Legs=・腿部#Addon:11986:0	腿部	Penumbra.GameData slot name drawn by Glamourer
+1eab1899f4	Glamourer/Gui/TwSlotNames.cs	20	translate	P1	Feet	Feet=腳部#Addon:745:0;Feet=・腳部#Addon:11987:0	腳部	Penumbra.GameData slot name drawn by Glamourer
+336ae93073	Glamourer/Gui/TwSlotNames.cs	21	translate	P1	Body	Body=信件內容#Addon:445:0;Body=身體#Addon:741:0;Body=身體裝備#Addon:4952:0;Body=・身體#Addon:11984:0	身體	Penumbra.GameData slot name drawn by Glamourer
+837638c9c2	Glamourer/Gui/TwSlotNames.cs	22	translate	P1	Earrings	Earrings=耳飾#Addon:14639:0	耳飾	Penumbra.GameData slot name drawn by Glamourer; Earrings=耳飾 (ItemUICategory:41)
+056291bb2e	Glamourer/Gui/TwSlotNames.cs	23	translate	P1	Necklace	Necklace=項鍊#Addon:14638:0	項鍊	Penumbra.GameData slot name drawn by Glamourer; Necklace=項鍊 (ItemUICategory:40)
+3275915bc1	Glamourer/Gui/TwSlotNames.cs	24	translate	P1	Right Ring	Right Ring=右指#Addon:749:0	右指	Penumbra.GameData slot name drawn by Glamourer; game slot label Addon:749
+264c9cbf3d	Glamourer/Gui/TwSlotNames.cs	25	translate	P1	Left Ring	Left Ring=左指#Addon:750:0	左指	Penumbra.GameData slot name drawn by Glamourer; game slot label Addon:750
+a61923f1d7	Glamourer/Gui/TwSlotNames.cs	26	translate	P1	Bracelets		手鐲	Penumbra.GameData slot name drawn by Glamourer; Bracelets=手鐲 (ItemUICategory:42)
+4e15c0b1a4	Glamourer/Gui/TwSlotNames.cs	27	translate	P1	Primary Weapon		主手	Penumbra.GameData slot name drawn by Glamourer; game slot label Main Hand, Addon:738
+7aed2b0bb8	Glamourer/Gui/TwSlotNames.cs	28	translate	P1	Secondary Weapon		副手	Penumbra.GameData slot name drawn by Glamourer; game slot label Off Hand, Addon:739
+a8b8fae44f	Glamourer/Gui/TwSlotNames.cs	35	translate	P1	Glasses		臉部配件	Penumbra.GameData slot name drawn by Glamourer; game slot label Facewear, Addon:16050
+e0ccbd4132	Glamourer/Gui/TwSlotNames.cs	50	translate	P1	Ring	Ring=戒指#Addon:14640:0	戒指	Penumbra.GameData name drawn by Glamourer
+0a5af7dbeb	Glamourer/Gui/TwSlotNames.cs	51	translate	P1	Fist Weapon		格鬥武器	Penumbra.GameData name drawn by Glamourer
+af5f732e7f	Glamourer/Gui/TwSlotNames.cs	52	translate	P1	Fist Weapon (Offhand)		格鬥武器（副手）	Penumbra.GameData name drawn by Glamourer
+aaca7c6cec	Glamourer/Gui/TwSlotNames.cs	53	translate	P1	Sword		單手劍	Penumbra.GameData name drawn by Glamourer
+53ddd30dce	Glamourer/Gui/TwSlotNames.cs	54	translate	P1	Axe		大斧	Penumbra.GameData name drawn by Glamourer
+77fd36915a	Glamourer/Gui/TwSlotNames.cs	55	translate	P1	Bow	!Bow=船首#Addon:6884:0	弓	Penumbra.GameData name drawn by Glamourer
+b09b1d14ac	Glamourer/Gui/TwSlotNames.cs	56	translate	P1	Quiver		箭筒	Penumbra.GameData name drawn by Glamourer
+e8b6ced059	Glamourer/Gui/TwSlotNames.cs	57	translate	P1	Lance		長槍	Penumbra.GameData name drawn by Glamourer
+8cb36d4d97	Glamourer/Gui/TwSlotNames.cs	58	translate	P1	Staff		雙手杖	Penumbra.GameData name drawn by Glamourer
+4b0822a9ad	Glamourer/Gui/TwSlotNames.cs	59	translate	P1	Mace		單手杖	Penumbra.GameData name drawn by Glamourer
+4c961129d7	Glamourer/Gui/TwSlotNames.cs	60	translate	P1	Book		魔導書	Penumbra.GameData name drawn by Glamourer
+e51b57a250	Glamourer/Gui/TwSlotNames.cs	61	translate	P1	Dagger		雙劍	Penumbra.GameData name drawn by Glamourer
+6726f2e745	Glamourer/Gui/TwSlotNames.cs	62	translate	P1	Dagger (Offhand)		雙劍（副手）	Penumbra.GameData name drawn by Glamourer
+d21107100a	Glamourer/Gui/TwSlotNames.cs	63	translate	P1	Broadsword		雙手劍	Penumbra.GameData name drawn by Glamourer
+7e9b73a785	Glamourer/Gui/TwSlotNames.cs	64	translate	P1	Gun		火槍	Penumbra.GameData name drawn by Glamourer
+251c1fc4d2	Glamourer/Gui/TwSlotNames.cs	65	translate	P1	Aetherotransformer		以太轉換器	Penumbra.GameData name drawn by Glamourer
+7b94e36914	Glamourer/Gui/TwSlotNames.cs	66	translate	P1	Orrery		天球儀	Penumbra.GameData name drawn by Glamourer
+cd58b5a7dc	Glamourer/Gui/TwSlotNames.cs	67	translate	P1	Card Holder	!Card=幻卡名稱#Addon:9512:0	卡盒	Penumbra.GameData name drawn by Glamourer
+7189ee99f1	Glamourer/Gui/TwSlotNames.cs	68	translate	P1	Katana		武士刀	Penumbra.GameData name drawn by Glamourer
+5ad84f8525	Glamourer/Gui/TwSlotNames.cs	69	translate	P1	Sheathe		刀鞘	Penumbra.GameData name drawn by Glamourer
+0dc22f8d50	Glamourer/Gui/TwSlotNames.cs	70	translate	P1	Rapier		刺劍	Penumbra.GameData name drawn by Glamourer
+f05b813724	Glamourer/Gui/TwSlotNames.cs	71	translate	P1	Focus	!Focus=主要活動#Addon:102637:0	媒介石	Penumbra.GameData name drawn by Glamourer
+db1855933c	Glamourer/Gui/TwSlotNames.cs	72	translate	P1	Cane		青魔杖	Penumbra.GameData name drawn by Glamourer
+d97f056a46	Glamourer/Gui/TwSlotNames.cs	73	translate	P1	Gunblade		槍刃	Penumbra.GameData name drawn by Glamourer
+8a62cbf7fe	Glamourer/Gui/TwSlotNames.cs	74	translate	P1	Glaive		投擲武器	Penumbra.GameData name drawn by Glamourer
+fac655e502	Glamourer/Gui/TwSlotNames.cs	75	translate	P1	Glaive (Offhand)		投擲武器（副手）	Penumbra.GameData name drawn by Glamourer
+7ce1a15ef7	Glamourer/Gui/TwSlotNames.cs	76	translate	P1	Scythe		雙手鐮刀	Penumbra.GameData name drawn by Glamourer
+176a04fa00	Glamourer/Gui/TwSlotNames.cs	77	translate	P1	Nouliths		賢具	Penumbra.GameData name drawn by Glamourer
+70d713213b	Glamourer/Gui/TwSlotNames.cs	78	translate	P1	Shield		盾	Penumbra.GameData name drawn by Glamourer
+66ec4be9bb	Glamourer/Gui/TwSlotNames.cs	79	translate	P1	Saw		手鋸	Penumbra.GameData name drawn by Glamourer
+8537780a57	Glamourer/Gui/TwSlotNames.cs	80	translate	P1	Cross Pein Hammer	!Cross=十字快速鍵#Addon:7742:0	橫頭錘	Penumbra.GameData name drawn by Glamourer
+a9ccd542a7	Glamourer/Gui/TwSlotNames.cs	81	translate	P1	Raising Hammer		圓頭錘	Penumbra.GameData name drawn by Glamourer
+16852c5dd4	Glamourer/Gui/TwSlotNames.cs	82	translate	P1	Lapidary Hammer		工藝錘	Penumbra.GameData name drawn by Glamourer
+6e20ca3aa4	Glamourer/Gui/TwSlotNames.cs	83	translate	P1	Round Knife		圓革刀	Penumbra.GameData name drawn by Glamourer
+c2eeff44e7	Glamourer/Gui/TwSlotNames.cs	84	translate	P1	Needle		縫針	Penumbra.GameData name drawn by Glamourer
+ac235731a6	Glamourer/Gui/TwSlotNames.cs	85	translate	P1	Alembic		蒸餾器	Penumbra.GameData name drawn by Glamourer
+1338ed0a3f	Glamourer/Gui/TwSlotNames.cs	86	translate	P1	Frypan		煎鍋	Penumbra.GameData name drawn by Glamourer
+edee3c31ff	Glamourer/Gui/TwSlotNames.cs	87	translate	P1	Pickaxe		十字鎬	Penumbra.GameData name drawn by Glamourer
+b509dfaaec	Glamourer/Gui/TwSlotNames.cs	88	translate	P1	Hatchet		手斧	Penumbra.GameData name drawn by Glamourer
+2fcfb0923d	Glamourer/Gui/TwSlotNames.cs	89	translate	P1	Fishing Rod	!Fishing=釣魚考察#Addon:2342:0;!Fishing=釣魚#ContentType:34:0	釣竿	Penumbra.GameData name drawn by Glamourer
+6fccf47cbc	Glamourer/Gui/TwSlotNames.cs	90	translate	P1	Clawhammer		羊角錘	Penumbra.GameData name drawn by Glamourer
+650f1da7e0	Glamourer/Gui/TwSlotNames.cs	91	translate	P1	File		銼刀	Penumbra.GameData name drawn by Glamourer
+06eadffa8a	Glamourer/Gui/TwSlotNames.cs	92	translate	P1	Pliers		手鉗	Penumbra.GameData name drawn by Glamourer
+2e9624c969	Glamourer/Gui/TwSlotNames.cs	93	translate	P1	Grinding Wheel		砂輪機	Penumbra.GameData name drawn by Glamourer
+7e6940dc40	Glamourer/Gui/TwSlotNames.cs	94	translate	P1	Awl		平斬	Penumbra.GameData name drawn by Glamourer
+3b6577ad24	Glamourer/Gui/TwSlotNames.cs	95	translate	P1	Spinning Wheel		紡車	Penumbra.GameData name drawn by Glamourer
+5f8d513c28	Glamourer/Gui/TwSlotNames.cs	96	translate	P1	Mortar		研缽	Penumbra.GameData name drawn by Glamourer
+85e6407057	Glamourer/Gui/TwSlotNames.cs	97	translate	P1	Culinary Knife		廚刀	Penumbra.GameData name drawn by Glamourer
+f0cc5a1e68	Glamourer/Gui/TwSlotNames.cs	98	translate	P1	Sledgehammer		碎石錘	Penumbra.GameData name drawn by Glamourer
+5900c96021	Glamourer/Gui/TwSlotNames.cs	99	translate	P1	Garden Scythe		鐮刀	Penumbra.GameData name drawn by Glamourer
+2fe9628a34	Glamourer/Gui/TwSlotNames.cs	100	translate	P1	Gig		魚叉	Penumbra.GameData name drawn by Glamourer
+05d91d35a5	Glamourer/Gui/TwSlotNames.cs	101	translate	P1	Brush		筆	Penumbra.GameData name drawn by Glamourer
+6680a98d0c	Glamourer/Gui/TwSlotNames.cs	102	translate	P1	Palette		調色盤	Penumbra.GameData name drawn by Glamourer
+1476fc13fa	Glamourer/Gui/TwSlotNames.cs	103	translate	P1	Twinfangs		二刀流武器	Penumbra.GameData name drawn by Glamourer
+fdfbba0b6f	Glamourer/Gui/TwSlotNames.cs	104	translate	P1	Twinfangs (Offhand)		二刀流武器（副手）	Penumbra.GameData name drawn by Glamourer
+5e28d8330e	Glamourer/Gui/TwSlotNames.cs	105	translate	P1	Whip		鞭	Penumbra.GameData name drawn by Glamourer
+4225bf2f11	Glamourer/Gui/TwSlotNames.cs	109	translate	P1	Unknown		未知	Penumbra.GameData name drawn by Glamourer
+859bddd77d	Glamourer/Gui/TwSlotNames.cs	115	translate	P1	Unknown		未知	Penumbra.GameData name drawn by Glamourer
+f73ad85bd4	Glamourer/Gui/TwSlotNames.cs	116	translate	P1	Battle NPC	Battle=戰鬥#Addon:663:0;NPC=NPC#glossary	戰鬥 NPC	Penumbra.GameData name drawn by Glamourer
+67eabfd339	Glamourer/Gui/TwSlotNames.cs	117	translate	P1	Event NPC	Event=劇情#Addon:665:0;NPC=NPC#glossary	劇情 NPC	Penumbra.GameData name drawn by Glamourer
+1636a8c864	Glamourer/Gui/TwSlotNames.cs	118	translate	P1	Mount	Mount=乘上坐騎#Addon:774:0;Mount=坐騎#Addon:4964:0;Mount=搭乘機動兵器#Addon:11382:0	坐騎	Penumbra.GameData name drawn by Glamourer
+1a79453b2d	Glamourer/Gui/TwSlotNames.cs	119	translate	P1	Companion	!Companion=搭檔#Addon:3511:0	寵物	Penumbra.GameData name drawn by Glamourer
+6e689a1dcb	Glamourer/Gui/TwSlotNames.cs	120	translate	P1	Accessory		時尚配飾	Penumbra.GameData name drawn by Glamourer
+705bea5ad2	Glamourer/Gui/TwSlotNames.cs	127	translate	P1	Hyur	Hyur=人族#Race:1:0	人族	Penumbra.GameData name drawn by Glamourer
+f7fe35e318	Glamourer/Gui/TwSlotNames.cs	128	translate	P1	Elezen	Elezen=精靈族#Race:2:0	精靈族	Penumbra.GameData name drawn by Glamourer
+2eafc3bf60	Glamourer/Gui/TwSlotNames.cs	129	translate	P1	Lalafell	Lalafell=拉拉菲爾族#Race:3:0	拉拉菲爾族	Penumbra.GameData name drawn by Glamourer
+70face67e4	Glamourer/Gui/TwSlotNames.cs	130	translate	P1	Miqo'te	Miqo'te=貓魅族#Race:4:0	貓魅族	Penumbra.GameData name drawn by Glamourer
+b5ebcaca02	Glamourer/Gui/TwSlotNames.cs	131	translate	P1	Roegadyn	Roegadyn=魯加族#Race:5:0	魯加族	Penumbra.GameData name drawn by Glamourer
+2830aa5a5f	Glamourer/Gui/TwSlotNames.cs	132	translate	P1	Au Ra	Au Ra=敖龍族#Race:6:0	敖龍族	Penumbra.GameData name drawn by Glamourer
+806697b9ce	Glamourer/Gui/TwSlotNames.cs	133	translate	P1	Hrothgar	Hrothgar=硌獅族#Race:7:0	硌獅族	Penumbra.GameData name drawn by Glamourer
+e84fa5e87a	Glamourer/Gui/TwSlotNames.cs	134	translate	P1	Viera	Viera=維艾拉族#Race:8:0	維艾拉族	Penumbra.GameData name drawn by Glamourer
+91a0bece60	Glamourer/Gui/TwSlotNames.cs	135	translate	P1	Unknown		未知	Penumbra.GameData name drawn by Glamourer
+13cb013736	Glamourer/Gui/TwSlotNames.cs	141	translate	P1	Midlander	Midlander=中原之民#Tribe:1:0	中原之民	Penumbra.GameData name drawn by Glamourer
+dce43bc35d	Glamourer/Gui/TwSlotNames.cs	142	translate	P1	Highlander	Highlander=高地之民#Tribe:2:0	高地之民	Penumbra.GameData name drawn by Glamourer
+566edc886d	Glamourer/Gui/TwSlotNames.cs	143	translate	P1	Wildwood	Wildwood=森林之民#Tribe:3:0	森林之民	Penumbra.GameData name drawn by Glamourer
+231b20c888	Glamourer/Gui/TwSlotNames.cs	144	translate	P1	Duskwight	Duskwight=黑影之民#Tribe:4:0	黑影之民	Penumbra.GameData name drawn by Glamourer
+807bb3deb0	Glamourer/Gui/TwSlotNames.cs	145	translate	P1	Plainsfolk	Plainsfolk=平原之民#Tribe:5:0	平原之民	Penumbra.GameData name drawn by Glamourer
+2dc42237d4	Glamourer/Gui/TwSlotNames.cs	146	translate	P1	Dunesfolk	Dunesfolk=沙漠之民#Tribe:6:0	沙漠之民	Penumbra.GameData name drawn by Glamourer
+2d05f6e55c	Glamourer/Gui/TwSlotNames.cs	147	translate	P1	Seeker Of The Sun	Seeker of the Sun=逐日之民#Tribe:7:0	逐日之民	Penumbra.GameData name drawn by Glamourer
+83bbdc2fe5	Glamourer/Gui/TwSlotNames.cs	148	translate	P1	Keeper Of The Moon	Keeper of the Moon=護月之民#Tribe:8:0	護月之民	Penumbra.GameData name drawn by Glamourer
+08a3ba1974	Glamourer/Gui/TwSlotNames.cs	149	translate	P1	Seawolf		北洋之民	Penumbra.GameData name drawn by Glamourer
+c88998721a	Glamourer/Gui/TwSlotNames.cs	150	translate	P1	Hellsguard	Hellsguard=紅焰之民#Tribe:10:0	紅焰之民	Penumbra.GameData name drawn by Glamourer
+3d2a394a31	Glamourer/Gui/TwSlotNames.cs	151	translate	P1	Raen	Raen=晨曦之民#Tribe:11:0	晨曦之民	Penumbra.GameData name drawn by Glamourer
+c35237d7ae	Glamourer/Gui/TwSlotNames.cs	152	translate	P1	Xaela	Xaela=暮暉之民#Tribe:12:0	暮暉之民	Penumbra.GameData name drawn by Glamourer
+4c6a7120c3	Glamourer/Gui/TwSlotNames.cs	153	translate	P1	Hellion		掠日之民	Penumbra.GameData name drawn by Glamourer
+914cec7824	Glamourer/Gui/TwSlotNames.cs	154	translate	P1	Lost		迷蹤之民	Penumbra.GameData name drawn by Glamourer
+1b925ed54f	Glamourer/Gui/TwSlotNames.cs	155	translate	P1	Rava	Rava=密林之民#Tribe:15:0	密林之民	Penumbra.GameData name drawn by Glamourer
+d65b0274e7	Glamourer/Gui/TwSlotNames.cs	156	translate	P1	Veena	Veena=山林之民#Tribe:16:0	山林之民	Penumbra.GameData name drawn by Glamourer
+36b4989147	Glamourer/Gui/TwSlotNames.cs	157	translate	P1	Unknown		未知	Penumbra.GameData name drawn by Glamourer
+24edba510c	Glamourer/Gui/TwSlotNames.cs	163	translate	P1	Male	Male=男性#Addon:15608:0	男性	Penumbra.GameData name drawn by Glamourer
+268630b2d8	Glamourer/Gui/TwSlotNames.cs	164	translate	P1	Female	Female=女性#Addon:15609:0	女性	Penumbra.GameData name drawn by Glamourer
+3318610048	Glamourer/Gui/TwSlotNames.cs	165	translate	P1	Male (Child)	Male=男性#Addon:15608:0	男性（兒童）	Penumbra.GameData name drawn by Glamourer
+5350e43646	Glamourer/Gui/TwSlotNames.cs	166	translate	P1	Female (Child)	Female=女性#Addon:15609:0	女性（兒童）	Penumbra.GameData name drawn by Glamourer
+63d943f5ff	Glamourer/Gui/TwSlotNames.cs	167	translate	P1	Unknown		未知	Penumbra.GameData name drawn by Glamourer
+d441af1bbd	Glamourer/Gui/TwSlotNames.cs	174	translate	P1	Nothing		無	Penumbra.GameData name drawn by Glamourer
+c6d51c5805	Glamourer/Gui/TwSlotNames.cs	175	translate	P1	Smallclothes (NPC)	NPC=NPC#glossary	內衣（NPC）	Penumbra.GameData name drawn by Glamourer
+203ec322f4	Glamourer/Gui/TwSlotNames.cs	189	translate	P1	Unknown		未知	Penumbra.GameData name drawn by Glamourer
+af16c08886	Glamourer/Gui/TwSlotNames.cs	196	translate	P1	Invalid		無效	Penumbra.GameData name drawn by Glamourer
+9f5caf456e	Glamourer/Gui/TwSlotNames.cs	201	translate	P1	Hair		頭髮	Penumbra.GameData name drawn by Glamourer
+90e94002e1	Glamourer/Gui/TwSlotNames.cs	202	translate	P1	Face		臉部	Penumbra.GameData name drawn by Glamourer
+bef1266756	Glamourer/Gui/TwSlotNames.cs	203	translate	P1	Tail / Ear		尾巴／耳朵	Penumbra.GameData name drawn by Glamourer
+eb9475488d	Glamourer/Gui/TwSlotNames.cs	204	translate	P1	Connectors		連接部	Penumbra.GameData name drawn by Glamourer
+6ebcb043ee	Glamourer/Gui/TwSlotNames.cs	209	translate	P1	{0} Slot {1}		{0} 欄位 {1}	Penumbra.GameData name drawn by Glamourer
+9df5d69b0c	Glamourer/Gui/TwSlotNames.cs	211	translate	P1	{0} {1} {2}		{0} {1} {2}	Penumbra.GameData name drawn by Glamourer
+56d04f9571	Glamourer/Gui/TwSlotNames.cs	211	translate	P1	Material {0}	!Material=必要素材#Addon:10372:0	材質 {0}	Penumbra.GameData name drawn by Glamourer
+3fe3872355	Glamourer/Gui/TwSlotNames.cs	212	translate	P1	Row {0}{1}		列 {0}{1}	Penumbra.GameData name drawn by Glamourer
 b1fe7e6be6	Glamourer/Gui/UiHelpers.cs	21	internal-id	-	##ComboPopup			
 84992e3b27	Glamourer/Gui/UiHelpers.cs	71	parser	-	##			
 558cf087fd	Glamourer/Gui/UiHelpers.cs	75	internal-id	-				
@@ -3577,13 +3682,13 @@ f5c530a750	Glamourer/Services/ConfigMigrationService.cs	85	preserve	-	FixedDesig
 dc71d9e053	Glamourer/Services/ConfigMigrationService.cs	87	preserve	-	CustomizationColor			
 bf64417b2b	Glamourer/Services/ConfigMigrationService.cs	89	preserve	-	StateColor			
 2a4f650aca	Glamourer/Services/ConfigMigrationService.cs	91	preserve	-	EquipmentColor			
-4d9e9d2dba	Glamourer/Services/CustomizeService.cs	123	review	-	The race {0} does not correspond to the clan {1}, changed to {2}.			
-97ec4ba1d6	Glamourer/Services/CustomizeService.cs	138	review	-	The clan {0} is invalid and the race {1} does not correspond to any clan, reset to {2} {3}.			
-a1291a0da5	Glamourer/Services/CustomizeService.cs	141	review	-	The clan {0} is invalid, but the race {1} is known, reset to {2}.			
-62f737ed75	Glamourer/Services/CustomizeService.cs	147	review	-	Both the clan {0} and the race {1} are invalid, reset to {2} {3}.			
-f9ce54402a	Glamourer/Services/CustomizeService.cs	160	review	-	The gender {0} is unknown, reset to {1}.			
-710e88e10e	Glamourer/Services/CustomizeService.cs	178	review	-	Model ID {0} is not an existing model, reset to 0.	model=模型#glossary;ID=編號#Addon:1897:0		
-8045101f31	Glamourer/Services/CustomizeService.cs	204	review	-	Customization {0} for {1} {2}s does not support value {3}, reset to {4}.	customization=外貌#glossary		
+4d9e9d2dba	Glamourer/Services/CustomizeService.cs	124	translate	P1	The race {0} does not correspond to the clan {1}, changed to {2}.		種族 {0} 與部族 {1} 不相符，已改為 {2}。	design load warning
+97ec4ba1d6	Glamourer/Services/CustomizeService.cs	139	translate	P1	The clan {0} is invalid and the race {1} does not correspond to any clan, reset to {2} {3}.		部族 {0} 無效，且種族 {1} 沒有對應的部族，已重設為 {2} {3}。	design load warning
+a1291a0da5	Glamourer/Services/CustomizeService.cs	142	translate	P1	The clan {0} is invalid, but the race {1} is known, reset to {2}.		部族 {0} 無效，但種族 {1} 有效，已重設為 {2}。	design load warning
+62f737ed75	Glamourer/Services/CustomizeService.cs	148	translate	P1	Both the clan {0} and the race {1} are invalid, reset to {2} {3}.		部族 {0} 與種族 {1} 皆無效，已重設為 {2} {3}。	design load warning
+f9ce54402a	Glamourer/Services/CustomizeService.cs	161	translate	P1	The gender {0} is unknown, reset to {1}.		性別 {0} 未知，已重設為 {1}。	design load warning
+710e88e10e	Glamourer/Services/CustomizeService.cs	179	translate	P1	Model ID {0} is not an existing model, reset to 0.	model=模型#glossary;!ID=編號#Addon:1897:0	模型 ID {0} 不存在，已重設為 0。	design load warning
+8045101f31	Glamourer/Services/CustomizeService.cs	205	translate	P1	Customization {0} for {1} {2}s does not support value {3}, reset to {4}.	customization=外貌#glossary	{1}{2}的外貌選項 {0} 不支援數值 {3}，已重設為 {4}。	design load warning
 f904bc280c	Glamourer/Services/DesignResolver.cs	22	review	-	random			
 7a89c44afe	Glamourer/Services/DesignResolver.cs	50	parser	-	selection			
 c52f8c15d5	Glamourer/Services/DesignResolver.cs	53	parser	-	quick			
@@ -3609,24 +3714,24 @@ e412e860b1	Glamourer/Services/FilenameService.cs	32	preserve	-	favorites.json
 b3bb6ee8f7	Glamourer/Services/FilenameService.cs	36	preserve	-	collection_overrides.json			
 751a82bfa7	Glamourer/Services/FilenameService.cs	44	review	-	*.json			
 679c5725fd	Glamourer/Services/FilenameService.cs	49	preserve	-	{0}.json			
-3c5412909f	Glamourer/Services/ItemManager.cs	15	review	-	Smallclothes (NPC)	NPC=NPC#glossary		
-7f8acb7b9e	Glamourer/Services/ItemManager.cs	86	review	-	Invalid #{0}			
-74cd6d7032	Glamourer/Services/ItemManager.cs	103	review	-	Invalid #{0}			
-00bc3c0bb8	Glamourer/Services/ItemManager.cs	116	review	-	Invalid ({0}-{1})			
-2c925422ec	Glamourer/Services/ItemManager.cs	134	review	-	Invalid ({0}-{1})			
-9a58c893d8	Glamourer/Services/ItemManager.cs	137	review	-	Invalid ({0}-{1})			
-b1c33e5ef3	Glamourer/Services/ItemManager.cs	141	review	-	Invalid ({0})			
-92df86ffaf	Glamourer/Services/ItemManager.cs	220	review	-	Invalid ({0}-{1}-{2})			
-ff66232cd0	Glamourer/Services/ItemManager.cs	256	log	-	Internal Error: Used armor functionality for weapons.			
-da02df1f09	Glamourer/Services/ItemManager.cs	262	review	-	The item {0} yields an unknown item.			
-763c40b705	Glamourer/Services/ItemManager.cs	269	review	-	The {0} item {1} does not exist, reset to Nothing.			
-7be0fd9bb5	Glamourer/Services/ItemManager.cs	291	review	-	The Stain {0} does not exist, reset to unstained.			
-92004b5f19	Glamourer/Services/ItemManager.cs	323	review	-	The item {0} yields an unknown item, reset to default sword.			
-a531eef053	Glamourer/Services/ItemManager.cs	330	review	-	The mainhand weapon {0} does not exist, reset to default sword.			
-6348f20820	Glamourer/Services/ItemManager.cs	344	review	-	The offhand weapon {0} does not exist, but no default could be restored, reset mainhand to default sword and offhand to nothing.			
-fa83f2cd94	Glamourer/Services/ItemManager.cs	349	review	-	The item {0} yields an unknown item, reset to implied offhand.			
-6b02fbcf1c	Glamourer/Services/ItemManager.cs	360	review	-	The offhand weapon {0} does not exist, but no default could be restored, reset mainhand to default sword and offhand to nothing.			
-194af98db4	Glamourer/Services/ItemManager.cs	365	review	-	The offhand weapon {0} does not exist or is of invalid type, reset to default sword.			
+3c5412909f	Glamourer/Services/ItemManager.cs	16	translate	P1	Smallclothes (NPC)	NPC=NPC#glossary	內衣（NPC）	design load warning
+7f8acb7b9e	Glamourer/Services/ItemManager.cs	87	review	-	Invalid #{0}			
+74cd6d7032	Glamourer/Services/ItemManager.cs	104	review	-	Invalid #{0}			
+00bc3c0bb8	Glamourer/Services/ItemManager.cs	117	review	-	Invalid ({0}-{1})			
+2c925422ec	Glamourer/Services/ItemManager.cs	135	review	-	Invalid ({0}-{1})			
+9a58c893d8	Glamourer/Services/ItemManager.cs	138	review	-	Invalid ({0}-{1})			
+b1c33e5ef3	Glamourer/Services/ItemManager.cs	142	review	-	Invalid ({0})			
+92df86ffaf	Glamourer/Services/ItemManager.cs	221	review	-	Invalid ({0}-{1}-{2})			
+ff66232cd0	Glamourer/Services/ItemManager.cs	257	log	-	Internal Error: Used armor functionality for weapons.			
+da02df1f09	Glamourer/Services/ItemManager.cs	263	translate	P1	The item {0} yields an unknown item.		道具 {0} 對應到未知的道具。	design load warning
+763c40b705	Glamourer/Services/ItemManager.cs	270	translate	P1	The {0} item {1} does not exist, reset to Nothing.		{0}道具 {1} 不存在，已重設為無。	design load warning
+7be0fd9bb5	Glamourer/Services/ItemManager.cs	292	translate	P1	The Stain {0} does not exist, reset to unstained.		染色 {0} 不存在，已重設為未染色。	design load warning
+92004b5f19	Glamourer/Services/ItemManager.cs	324	translate	P1	The item {0} yields an unknown item, reset to default sword.		道具 {0} 對應到未知的道具，已重設為預設的劍。	design load warning
+a531eef053	Glamourer/Services/ItemManager.cs	331	translate	P1	The mainhand weapon {0} does not exist, reset to default sword.		主手武器 {0} 不存在，已重設為預設的劍。	design load warning
+6348f20820	Glamourer/Services/ItemManager.cs	345	translate	P1	The offhand weapon {0} does not exist, but no default could be restored, reset mainhand to default sword and offhand to nothing.		副手武器 {0} 不存在，且無法還原預設副手，已將主手重設為預設的劍、副手重設為無。	design load warning
+fa83f2cd94	Glamourer/Services/ItemManager.cs	350	translate	P1	The item {0} yields an unknown item, reset to implied offhand.		道具 {0} 對應到未知的道具，已重設為對應的副手。	design load warning
+6b02fbcf1c	Glamourer/Services/ItemManager.cs	361	translate	P1	The offhand weapon {0} does not exist, but no default could be restored, reset mainhand to default sword and offhand to nothing.		副手武器 {0} 不存在，且無法還原預設副手，已將主手重設為預設的劍、副手重設為無。	design load warning
+194af98db4	Glamourer/Services/ItemManager.cs	366	translate	P1	The offhand weapon {0} does not exist or is of invalid type, reset to default sword.		副手武器 {0} 不存在或類型無效，已重設為預設的劍。	design load warning
 f073c8cddd	Glamourer/Services/PcpService.cs	36	parser	-	PCP			
 c295195c4b	Glamourer/Services/PcpService.cs	37	log	-	[PCPService] Deleting {0} designs containing the tag PCP.			
 a3d7d61053	Glamourer/Services/PcpService.cs	51	log	-	[PCPService] Attached to PCP handling.			

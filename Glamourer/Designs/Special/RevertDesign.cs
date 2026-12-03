@@ -12,7 +12,7 @@ public class RevertDesign : IDesignStandIn
     public const string ResolvedName   = "Revert";
 
     public string ResolveName(bool _)
-        => ResolvedName;
+        => Loc.T(ResolvedName);
 
     public ref readonly DesignData GetDesignData(in DesignData baseRef)
         => ref baseRef;
