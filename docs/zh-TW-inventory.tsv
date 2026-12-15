@@ -214,47 +214,48 @@ d54705a1d5	Glamourer/Designs/Design.cs	140	review	-	Remove
 00a6f14e2c	Glamourer/Designs/Design.cs	147	review	-	Priority			
 6211d3e2e7	Glamourer/Designs/Design.cs	148	review	-	Settings			
 37665c9394	Glamourer/Designs/Design.cs	164	preserve	-	FileVersion			
-04c3d25c50	Glamourer/Designs/Design.cs	169	log	-	The design to be loaded has no valid Version.			
-60d6769dea	Glamourer/Designs/Design.cs	187	review	-	because it was saved the wrong way around before 1.3.0.10, and this design was not changed since that release.	design=設計#glossary		
-7afb9d857a	Glamourer/Designs/Design.cs	204	review	-	because it had a negative Gloss value, which is not supported and thus probably outdated.			
-291a96f3fe	Glamourer/Designs/Design.cs	207	review	-	because it had a zero Gloss value, and at least one Specular Strength larger than the Gloss, which is unusual.	Strength=力量#Addon:3226:0;Strength=強化值#Addon:10416:0		
-06f1753043	Glamourer/Designs/Design.cs	210	review	-	because most of its Specular Strength values were larger than the Gloss values, which is unusual.	Strength=力量#Addon:3226:0;Strength=強化值#Addon:10416:0		
-f9175949b8	Glamourer/Designs/Design.cs	231	review	-	Swapped Gloss and Specular Strength in {0} Rows in design {1} {2}	Strength=力量#Addon:3226:0;Strength=強化值#Addon:10416:0;design=設計#glossary		
-7e9dde77cb	Glamourer/Designs/Design.cs	239	preserve	-	CreationDate			
-d974842cda	Glamourer/Designs/Design.cs	239	log	-	CreationDate			
-251dab88bf	Glamourer/Designs/Design.cs	244	review	-	Identifier			
-150d8f908b	Glamourer/Designs/Design.cs	244	log	-	Identifier			
-cedfa545b8	Glamourer/Designs/Design.cs	245	review	-	Name			
-2e8eddb4b9	Glamourer/Designs/Design.cs	245	log	-	Name			
-a57495d703	Glamourer/Designs/Design.cs	246	review	-	Description			
-56f6d74e78	Glamourer/Designs/Design.cs	248	preserve	-	LastEdit			
-884ee6ff5d	Glamourer/Designs/Design.cs	249	preserve	-	QuickDesign			
-c895ec6bd4	Glamourer/Designs/Design.cs	253	preserve	-	WriteProtected			
-5bb152d7a4	Glamourer/Designs/Design.cs	254	review	-	Customize			
-2738c14585	Glamourer/Designs/Design.cs	255	review	-	Equipment	Equipment=裝備#Addon:11333:0		
-8f8886df6e	Glamourer/Designs/Design.cs	256	review	-	Bonus	Bonus=額外#Addon:1031:0;Bonus=成功率#Addon:1461:0;Bonus=成長#Addon:3266:0;Bonus=額外獎勵#Addon:3920:0;Bonus=附加酬勞#Addon:5444:0;Bonus=報酬增加#Addon:5726:0;Bonus=獎勵效果#Addon:9298:0;Bonus=加分項#Addon:12496:0;Bonus=獎勵分#Addon:13915:0		
-f540bc8023	Glamourer/Designs/Design.cs	257	review	-	Mods			
-10e59de0dd	Glamourer/Designs/Design.cs	258	review	-	Parameters	Parameters=狀態參數#Addon:9373:0		
-d96b917ca8	Glamourer/Designs/Design.cs	259	review	-	Materials	Materials=修理材料#Addon:518:0;Materials=素材#Addon:1433:0;Materials=材料#Addon:13409:0;Materials=所需開拓素材#Addon:14273:0;Materials=開拓素材#Addon:14283:0		
-1357df9f70	Glamourer/Designs/Design.cs	260	review	-	Links			
-cceda4ce31	Glamourer/Designs/Design.cs	261	review	-	Color			
-2819de11f2	Glamourer/Designs/Design.cs	262	preserve	-	ForcedRedraw			
-559c5b6f51	Glamourer/Designs/Design.cs	263	preserve	-	ResetAdvancedDyes			
-4923a2310d	Glamourer/Designs/Design.cs	264	preserve	-	ResetTemporarySettings			
-a018c10535	Glamourer/Designs/Design.cs	269	review	-	Tags			
-4e727ad0a4	Glamourer/Designs/Design.cs	281	review	-	Name			
-5d2cc42b7a	Glamourer/Designs/Design.cs	282	review	-	Directory			
-f72c1f3862	Glamourer/Designs/Design.cs	283	review	-	Enabled			
-732e39ef37	Glamourer/Designs/Design.cs	286	translate	P0	The loaded design contains an invalid mod, skipped.	design=設計#glossary;mod=模組#glossary	載入的設計包含無效的模組，已略過。	
-968681eab4	Glamourer/Designs/Design.cs	290	review	-	Inherit			
-f366dc6c8a	Glamourer/Designs/Design.cs	291	review	-	Remove			
-334ec3bdd7	Glamourer/Designs/Design.cs	292	review	-	Settings			
-94dba2380d	Glamourer/Designs/Design.cs	296	review	-	Priority			
-f8f4df1ef9	Glamourer/Designs/Design.cs	299	translate	P0	The loaded design contains a mod more than once, skipped.	design=設計#glossary;mod=模組#glossary	載入的設計多次包含同一個模組，已略過。	
-a9dc72492a	Glamourer/Designs/Design.cs	308	review	-	Before			
-aa104a861d	Glamourer/Designs/Design.cs	309	review	-	After			
-3f92f53a95	Glamourer/Designs/Design.cs	319	review	-	Design	design=設計#glossary		
-b4191daaf3	Glamourer/Designs/Design.cs	320	review	-	Type			
+380ff0eb30	Glamourer/Designs/Design.cs	171	log	-	The design to be loaded has FileVersion {0}, made by a newer Glamourer; this version reads up to FileVersion 3.			
+04c3d25c50	Glamourer/Designs/Design.cs	172	log	-	The design to be loaded has no valid Version.			
+60d6769dea	Glamourer/Designs/Design.cs	197	review	-	because it was saved the wrong way around before 1.3.0.10, and this design was not changed since that release.	design=設計#glossary		
+7afb9d857a	Glamourer/Designs/Design.cs	214	review	-	because it had a negative Gloss value, which is not supported and thus probably outdated.			
+291a96f3fe	Glamourer/Designs/Design.cs	217	review	-	because it had a zero Gloss value, and at least one Specular Strength larger than the Gloss, which is unusual.	Strength=力量#Addon:3226:0;Strength=強化值#Addon:10416:0		
+06f1753043	Glamourer/Designs/Design.cs	220	review	-	because most of its Specular Strength values were larger than the Gloss values, which is unusual.	Strength=力量#Addon:3226:0;Strength=強化值#Addon:10416:0		
+f9175949b8	Glamourer/Designs/Design.cs	241	review	-	Swapped Gloss and Specular Strength in {0} Rows in design {1} {2}	Strength=力量#Addon:3226:0;Strength=強化值#Addon:10416:0;design=設計#glossary		
+7e9dde77cb	Glamourer/Designs/Design.cs	249	preserve	-	CreationDate			
+d974842cda	Glamourer/Designs/Design.cs	249	log	-	CreationDate			
+251dab88bf	Glamourer/Designs/Design.cs	254	review	-	Identifier			
+150d8f908b	Glamourer/Designs/Design.cs	254	log	-	Identifier			
+cedfa545b8	Glamourer/Designs/Design.cs	255	review	-	Name			
+2e8eddb4b9	Glamourer/Designs/Design.cs	255	log	-	Name			
+a57495d703	Glamourer/Designs/Design.cs	256	review	-	Description			
+56f6d74e78	Glamourer/Designs/Design.cs	258	preserve	-	LastEdit			
+884ee6ff5d	Glamourer/Designs/Design.cs	259	preserve	-	QuickDesign			
+c895ec6bd4	Glamourer/Designs/Design.cs	263	preserve	-	WriteProtected			
+5bb152d7a4	Glamourer/Designs/Design.cs	264	review	-	Customize			
+2738c14585	Glamourer/Designs/Design.cs	265	review	-	Equipment	Equipment=裝備#Addon:11333:0		
+8f8886df6e	Glamourer/Designs/Design.cs	266	review	-	Bonus	Bonus=額外#Addon:1031:0;Bonus=成功率#Addon:1461:0;Bonus=成長#Addon:3266:0;Bonus=額外獎勵#Addon:3920:0;Bonus=附加酬勞#Addon:5444:0;Bonus=報酬增加#Addon:5726:0;Bonus=獎勵效果#Addon:9298:0;Bonus=加分項#Addon:12496:0;Bonus=獎勵分#Addon:13915:0		
+f540bc8023	Glamourer/Designs/Design.cs	267	review	-	Mods			
+10e59de0dd	Glamourer/Designs/Design.cs	268	review	-	Parameters	Parameters=狀態參數#Addon:9373:0		
+d96b917ca8	Glamourer/Designs/Design.cs	269	review	-	Materials	Materials=修理材料#Addon:518:0;Materials=素材#Addon:1433:0;Materials=材料#Addon:13409:0;Materials=所需開拓素材#Addon:14273:0;Materials=開拓素材#Addon:14283:0		
+1357df9f70	Glamourer/Designs/Design.cs	270	review	-	Links			
+cceda4ce31	Glamourer/Designs/Design.cs	271	review	-	Color			
+2819de11f2	Glamourer/Designs/Design.cs	272	preserve	-	ForcedRedraw			
+559c5b6f51	Glamourer/Designs/Design.cs	273	preserve	-	ResetAdvancedDyes			
+4923a2310d	Glamourer/Designs/Design.cs	274	preserve	-	ResetTemporarySettings			
+a018c10535	Glamourer/Designs/Design.cs	279	review	-	Tags			
+4e727ad0a4	Glamourer/Designs/Design.cs	291	review	-	Name			
+5d2cc42b7a	Glamourer/Designs/Design.cs	292	review	-	Directory			
+f72c1f3862	Glamourer/Designs/Design.cs	293	review	-	Enabled			
+968681eab4	Glamourer/Designs/Design.cs	294	review	-	Inherit			
+f366dc6c8a	Glamourer/Designs/Design.cs	295	review	-	Remove			
+732e39ef37	Glamourer/Designs/Design.cs	298	translate	P0	The loaded design contains an invalid mod, skipped.	design=設計#glossary;mod=模組#glossary	載入的設計包含無效的模組，已略過。	
+334ec3bdd7	Glamourer/Designs/Design.cs	302	review	-	Settings			
+94dba2380d	Glamourer/Designs/Design.cs	306	review	-	Priority			
+f8f4df1ef9	Glamourer/Designs/Design.cs	309	translate	P0	The loaded design contains a mod more than once, skipped.	design=設計#glossary;mod=模組#glossary	載入的設計多次包含同一個模組，已略過。	
+a9dc72492a	Glamourer/Designs/Design.cs	318	review	-	Before			
+aa104a861d	Glamourer/Designs/Design.cs	319	review	-	After			
+3f92f53a95	Glamourer/Designs/Design.cs	329	review	-	Design	design=設計#glossary		
+b4191daaf3	Glamourer/Designs/Design.cs	330	review	-	Type			
 61cd23f5b3	Glamourer/Designs/DesignBase.cs	234	preserve	-	FileVersion			
 4490672f20	Glamourer/Designs/DesignBase.cs	235	review	-	Equipment	Equipment=裝備#Addon:11333:0		
 caebc55c30	Glamourer/Designs/DesignBase.cs	236	review	-	Bonus	Bonus=額外#Addon:1031:0;Bonus=成功率#Addon:1461:0;Bonus=成長#Addon:3266:0;Bonus=額外獎勵#Addon:3920:0;Bonus=附加酬勞#Addon:5444:0;Bonus=報酬增加#Addon:5726:0;Bonus=獎勵效果#Addon:9298:0;Bonus=加分項#Addon:12496:0;Bonus=獎勵分#Addon:13915:0		
@@ -307,69 +308,78 @@ c77580fef2	Glamourer/Designs/DesignBase.cs	367	review	-	Apply
 d8232cba4f	Glamourer/Designs/DesignBase.cs	407	translate	P0	Error parsing material value for design {0}, skipped	design=設計#glossary	解析設計 {0} 的材質數值時發生錯誤，已略過	
 11f22761dd	Glamourer/Designs/DesignBase.cs	419	preserve	-	FileVersion			
 a66b674fc9	Glamourer/Designs/DesignBase.cs	423	log	-	The design to be loaded has no valid Version.			
-606c3623a2	Glamourer/Designs/DesignBase.cs	430	review	-	Customize			
 274a5efb04	Glamourer/Designs/DesignBase.cs	430	review	-	Temporary Design	design=設計#glossary		
-2fca886db9	Glamourer/Designs/DesignBase.cs	431	review	-	Equipment	Equipment=裝備#Addon:11333:0		
-be276eca56	Glamourer/Designs/DesignBase.cs	431	review	-	Temporary Design	design=設計#glossary		
-eb9d7593f4	Glamourer/Designs/DesignBase.cs	432	review	-	Parameters	Parameters=狀態參數#Addon:9373:0		
-cf6f09a267	Glamourer/Designs/DesignBase.cs	432	review	-	Temporary Design	design=設計#glossary		
-13dfcf9305	Glamourer/Designs/DesignBase.cs	433	review	-	Materials	Materials=修理材料#Addon:518:0;Materials=素材#Addon:1433:0;Materials=材料#Addon:13409:0;Materials=所需開拓素材#Addon:14273:0;Materials=開拓素材#Addon:14283:0		
-5f43b10011	Glamourer/Designs/DesignBase.cs	433	review	-	Temporary Design	design=設計#glossary		
-a2d6f8551e	Glamourer/Designs/DesignBase.cs	434	review	-	Bonus	Bonus=額外#Addon:1031:0;Bonus=成功率#Addon:1461:0;Bonus=成長#Addon:3266:0;Bonus=額外獎勵#Addon:3920:0;Bonus=附加酬勞#Addon:5444:0;Bonus=報酬增加#Addon:5726:0;Bonus=獎勵效果#Addon:9298:0;Bonus=加分項#Addon:12496:0;Bonus=獎勵分#Addon:13915:0		
-a35f5fa584	Glamourer/Designs/DesignBase.cs	455	review	-	Apply			
-85aefc2c5f	Glamourer/Designs/DesignBase.cs	456	preserve	-	BonusId			
-c28eccdf56	Glamourer/Designs/DesignBase.cs	476	review	-	Value			
-a45391ff52	Glamourer/Designs/DesignBase.cs	485	review	-	Percentage			
-e46f3e4489	Glamourer/Designs/DesignBase.cs	494	review	-	Red			
-7fba532d51	Glamourer/Designs/DesignBase.cs	495	review	-	Green			
-7c3789e1a8	Glamourer/Designs/DesignBase.cs	496	review	-	Blue			
-3fe45efeb0	Glamourer/Designs/DesignBase.cs	505	review	-	Red			
-97eb0aa861	Glamourer/Designs/DesignBase.cs	506	review	-	Green			
-4722eed2b8	Glamourer/Designs/DesignBase.cs	507	review	-	Blue			
-a48d0cea83	Glamourer/Designs/DesignBase.cs	508	review	-	Alpha			
-3ba5d2fc39	Glamourer/Designs/DesignBase.cs	521	review	-	Apply			
-b0dc7bb21c	Glamourer/Designs/DesignBase.cs	533	preserve	-	LipOpacity			
-ba1b25f035	Glamourer/Designs/DesignBase.cs	533	review	-	Percentage			
-2ee75a36ae	Glamourer/Designs/DesignBase.cs	534	review	-	Alpha			
-9f99c4dc92	Glamourer/Designs/DesignBase.cs	545	translate	P0	The loaded design does not contain any equipment data, reset to default.	design=設計#glossary	載入的設計不含任何裝備資料，已重設為預設值。	
-1721662aca	Glamourer/Designs/DesignBase.cs	552	review	-	Array			
-4eeb111d03	Glamourer/Designs/DesignBase.cs	597	review	-	Hat			
-67a031895e	Glamourer/Designs/DesignBase.cs	597	review	-	Show			
-f747ad0a71	Glamourer/Designs/DesignBase.cs	597	review	-	Apply			
-9a01fc7888	Glamourer/Designs/DesignBase.cs	601	review	-	Weapon			
-210860121d	Glamourer/Designs/DesignBase.cs	601	review	-	Show			
-e10a7ecf60	Glamourer/Designs/DesignBase.cs	601	review	-	Apply			
-a1347efd32	Glamourer/Designs/DesignBase.cs	605	review	-	Visor	visor=面罩#glossary		
-4c77716f0d	Glamourer/Designs/DesignBase.cs	605	preserve	-	IsToggled			
-f27b49d78e	Glamourer/Designs/DesignBase.cs	605	review	-	Apply			
-697dd70c7d	Glamourer/Designs/DesignBase.cs	609	preserve	-	VieraEars			
-a19bcedaa3	Glamourer/Designs/DesignBase.cs	609	review	-	Show			
-76d488f585	Glamourer/Designs/DesignBase.cs	609	review	-	Apply			
-023b7c3858	Glamourer/Designs/DesignBase.cs	616	parser	-	Temporary Design			
-8bc7c03327	Glamourer/Designs/DesignBase.cs	617	preserve	-	{0} ({1})			
-e05ab50108	Glamourer/Designs/DesignBase.cs	622	preserve	-	ItemId			
-a45eab4a16	Glamourer/Designs/DesignBase.cs	624	review	-	Crest	crest=徽章#glossary		
-85694741ef	Glamourer/Designs/DesignBase.cs	625	review	-	Apply			
-1755c67907	Glamourer/Designs/DesignBase.cs	626	preserve	-	ApplyStain			
-971e73f034	Glamourer/Designs/DesignBase.cs	627	preserve	-	ApplyCrest			
-8dae5f6bc6	Glamourer/Designs/DesignBase.cs	640	translate	P0	The loaded design does not contain any customization data, reset to default.	design=設計#glossary;customization=外貌#glossary	載入的設計不含任何外貌資料，已重設為預設值。	
-96f0fa491b	Glamourer/Designs/DesignBase.cs	649	translate	P0	{0} ({1})\nThis change is not saved automatically. If you want this replacement to stick and the warning to stop appearing, please save the design manually once by changing something in it.	design=設計#glossary	{0} ({1})\n此變更不會自動儲存。若要保留此替換並不再顯示此警告，請在設計中變更任一處，手動儲存一次。	
-76f1a5cf1c	Glamourer/Designs/DesignBase.cs	653	review	-	Wetness	wetness=濕衣效果#glossary		
-8b7d03f708	Glamourer/Designs/DesignBase.cs	653	review	-	Value			
-2de4d99a73	Glamourer/Designs/DesignBase.cs	653	review	-	Apply			
-f8193ea6d2	Glamourer/Designs/DesignBase.cs	657	preserve	-	ModelId			
-f4e101f763	Glamourer/Designs/DesignBase.cs	662	review	-	Model IDs different from 0 are not currently allowed, reset model id to 0.	model=模型#glossary		
-a03961ce2f	Glamourer/Designs/DesignBase.cs	668	review	-	Array			
-df55d259a1	Glamourer/Designs/DesignBase.cs	674	review	-	Value			
-57337ffaea	Glamourer/Designs/DesignBase.cs	675	review	-	Value			
-3c155a6375	Glamourer/Designs/DesignBase.cs	677	review	-	Value			
-9c3e4e945c	Glamourer/Designs/DesignBase.cs	679	review	-	Value			
-f60f5b48e7	Glamourer/Designs/DesignBase.cs	685	review	-	Apply			
-25b805ed9c	Glamourer/Designs/DesignBase.cs	686	review	-	Apply			
-28e2a89f72	Glamourer/Designs/DesignBase.cs	687	review	-	Apply			
-c016725037	Glamourer/Designs/DesignBase.cs	694	review	-	Value			
-ce64e273d7	Glamourer/Designs/DesignBase.cs	698	review	-	Apply			
-834b8fca27	Glamourer/Designs/DesignBase.cs	721	translate	P0	Could not parse Base64 design.	design=設計#glossary	無法解析 Base64 設計。	
+606c3623a2	Glamourer/Designs/DesignBase.cs	432	review	-	Customize			
+be276eca56	Glamourer/Designs/DesignBase.cs	432	review	-	Temporary Design	design=設計#glossary		
+2fca886db9	Glamourer/Designs/DesignBase.cs	433	review	-	Equipment	Equipment=裝備#Addon:11333:0		
+cf6f09a267	Glamourer/Designs/DesignBase.cs	433	review	-	Temporary Design	design=設計#glossary		
+eb9d7593f4	Glamourer/Designs/DesignBase.cs	434	review	-	Parameters	Parameters=狀態參數#Addon:9373:0		
+5f43b10011	Glamourer/Designs/DesignBase.cs	434	review	-	Temporary Design	design=設計#glossary		
+13dfcf9305	Glamourer/Designs/DesignBase.cs	435	review	-	Materials	Materials=修理材料#Addon:518:0;Materials=素材#Addon:1433:0;Materials=材料#Addon:13409:0;Materials=所需開拓素材#Addon:14273:0;Materials=開拓素材#Addon:14283:0		
+ecf606b297	Glamourer/Designs/DesignBase.cs	435	review	-	Temporary Design			
+a2d6f8551e	Glamourer/Designs/DesignBase.cs	436	review	-	Bonus	Bonus=額外#Addon:1031:0;Bonus=成功率#Addon:1461:0;Bonus=成長#Addon:3266:0;Bonus=額外獎勵#Addon:3920:0;Bonus=附加酬勞#Addon:5444:0;Bonus=報酬增加#Addon:5726:0;Bonus=獎勵效果#Addon:9298:0;Bonus=加分項#Addon:12496:0;Bonus=獎勵分#Addon:13915:0		
+e15a70fc04	Glamourer/Designs/DesignBase.cs	448	translate	P1	Dawntrail values of advanced dyes (roughness, metalness, sheen and the like); their colors are kept.		7.0 版進階染色的新數值（粗糙度、金屬度、光澤等）；顏色會保留。	
+774005428e	Glamourer/Designs/DesignBase.cs	449	translate	P1	Reset Advanced Dyes for only some slots; it now resets every slot.		只對部分部位重設進階染色；現在會重設所有部位。	
+42e76877de	Glamourer/Designs/DesignBase.cs	450	translate	P1	Revert Advanced Dyes.		復原進階染色。	
+b9a8349f9c	Glamourer/Designs/DesignBase.cs	451	translate	P1	Job and gear set conditions of design links; those links now always apply.	design=設計#glossary	設計連結的特職與套裝條件；這些連結現在一律套用。	
+7e40839274	Glamourer/Designs/DesignBase.cs	453	translate	P1	Mod association settings this version cannot express (Toggle or Keep states, an unset priority, options without a name).	mod=模組#glossary	此版本無法表達的模組關聯設定（切換或保持狀態、未設定的優先度、沒有名稱的選項）。	
+8276285020	Glamourer/Designs/DesignBase.cs	456	preserve	-	- {0}			
+9d9727c2f4	Glamourer/Designs/DesignBase.cs	458	translate	P1	Design {0} was saved by a newer Glamourer. This version cannot represent the following, so it was dropped:\n{1}	design=設計#glossary	設計 {0} 由較新版的 Glamourer 儲存。此版本無法呈現下列內容，已捨棄：\n{1}	
+68a9e6a3fa	Glamourer/Designs/DesignBase.cs	459	preserve	-	\n			
+a35f5fa584	Glamourer/Designs/DesignBase.cs	480	review	-	Apply			
+85aefc2c5f	Glamourer/Designs/DesignBase.cs	481	preserve	-	BonusId			
+c28eccdf56	Glamourer/Designs/DesignBase.cs	501	review	-	Value			
+a45391ff52	Glamourer/Designs/DesignBase.cs	510	review	-	Percentage			
+e46f3e4489	Glamourer/Designs/DesignBase.cs	519	review	-	Red			
+7fba532d51	Glamourer/Designs/DesignBase.cs	520	review	-	Green			
+7c3789e1a8	Glamourer/Designs/DesignBase.cs	521	review	-	Blue			
+3fe45efeb0	Glamourer/Designs/DesignBase.cs	530	review	-	Red			
+97eb0aa861	Glamourer/Designs/DesignBase.cs	531	review	-	Green			
+4722eed2b8	Glamourer/Designs/DesignBase.cs	532	review	-	Blue			
+a48d0cea83	Glamourer/Designs/DesignBase.cs	533	review	-	Alpha			
+3ba5d2fc39	Glamourer/Designs/DesignBase.cs	546	review	-	Apply			
+b0dc7bb21c	Glamourer/Designs/DesignBase.cs	558	preserve	-	LipOpacity			
+ba1b25f035	Glamourer/Designs/DesignBase.cs	558	review	-	Percentage			
+2ee75a36ae	Glamourer/Designs/DesignBase.cs	559	review	-	Alpha			
+9f99c4dc92	Glamourer/Designs/DesignBase.cs	570	translate	P0	The loaded design does not contain any equipment data, reset to default.	design=設計#glossary	載入的設計不含任何裝備資料，已重設為預設值。	
+1721662aca	Glamourer/Designs/DesignBase.cs	577	review	-	Array			
+4eeb111d03	Glamourer/Designs/DesignBase.cs	622	review	-	Hat			
+67a031895e	Glamourer/Designs/DesignBase.cs	622	review	-	Show			
+f747ad0a71	Glamourer/Designs/DesignBase.cs	622	review	-	Apply			
+9a01fc7888	Glamourer/Designs/DesignBase.cs	626	review	-	Weapon			
+210860121d	Glamourer/Designs/DesignBase.cs	626	review	-	Show			
+e10a7ecf60	Glamourer/Designs/DesignBase.cs	626	review	-	Apply			
+a1347efd32	Glamourer/Designs/DesignBase.cs	630	review	-	Visor	visor=面罩#glossary		
+4c77716f0d	Glamourer/Designs/DesignBase.cs	630	preserve	-	IsToggled			
+f27b49d78e	Glamourer/Designs/DesignBase.cs	630	review	-	Apply			
+697dd70c7d	Glamourer/Designs/DesignBase.cs	634	preserve	-	VieraEars			
+a19bcedaa3	Glamourer/Designs/DesignBase.cs	634	review	-	Show			
+76d488f585	Glamourer/Designs/DesignBase.cs	634	review	-	Apply			
+023b7c3858	Glamourer/Designs/DesignBase.cs	641	parser	-	Temporary Design			
+8bc7c03327	Glamourer/Designs/DesignBase.cs	642	preserve	-	{0} ({1})			
+e05ab50108	Glamourer/Designs/DesignBase.cs	647	preserve	-	ItemId			
+a45eab4a16	Glamourer/Designs/DesignBase.cs	649	review	-	Crest	crest=徽章#glossary		
+85694741ef	Glamourer/Designs/DesignBase.cs	650	review	-	Apply			
+1755c67907	Glamourer/Designs/DesignBase.cs	651	preserve	-	ApplyStain			
+971e73f034	Glamourer/Designs/DesignBase.cs	652	preserve	-	ApplyCrest			
+8dae5f6bc6	Glamourer/Designs/DesignBase.cs	665	translate	P0	The loaded design does not contain any customization data, reset to default.	design=設計#glossary;customization=外貌#glossary	載入的設計不含任何外貌資料，已重設為預設值。	
+96f0fa491b	Glamourer/Designs/DesignBase.cs	674	translate	P0	{0} ({1})\nThis change is not saved automatically. If you want this replacement to stick and the warning to stop appearing, please save the design manually once by changing something in it.	design=設計#glossary	{0} ({1})\n此變更不會自動儲存。若要保留此替換並不再顯示此警告，請在設計中變更任一處，手動儲存一次。	
+76f1a5cf1c	Glamourer/Designs/DesignBase.cs	678	review	-	Wetness	wetness=濕衣效果#glossary		
+8b7d03f708	Glamourer/Designs/DesignBase.cs	678	review	-	Value			
+2de4d99a73	Glamourer/Designs/DesignBase.cs	678	review	-	Apply			
+f8193ea6d2	Glamourer/Designs/DesignBase.cs	682	preserve	-	ModelId			
+f4e101f763	Glamourer/Designs/DesignBase.cs	687	review	-	Model IDs different from 0 are not currently allowed, reset model id to 0.	model=模型#glossary		
+a03961ce2f	Glamourer/Designs/DesignBase.cs	693	review	-	Array			
+df55d259a1	Glamourer/Designs/DesignBase.cs	699	review	-	Value			
+57337ffaea	Glamourer/Designs/DesignBase.cs	700	review	-	Value			
+3c155a6375	Glamourer/Designs/DesignBase.cs	702	review	-	Value			
+9c3e4e945c	Glamourer/Designs/DesignBase.cs	704	review	-	Value			
+f60f5b48e7	Glamourer/Designs/DesignBase.cs	710	review	-	Apply			
+25b805ed9c	Glamourer/Designs/DesignBase.cs	711	review	-	Apply			
+28e2a89f72	Glamourer/Designs/DesignBase.cs	712	review	-	Apply			
+c016725037	Glamourer/Designs/DesignBase.cs	719	review	-	Value			
+ce64e273d7	Glamourer/Designs/DesignBase.cs	723	review	-	Apply			
+834b8fca27	Glamourer/Designs/DesignBase.cs	746	translate	P0	Could not parse Base64 design.	design=設計#glossary	無法解析 Base64 設計。	
 7e3475b1c3	Glamourer/Designs/DesignBase64Migration.cs	24	log	-	Can not parse Base64 string into CharacterSave:\n\tInvalid size {0} instead of {1}.			
 1bfd6bdb47	Glamourer/Designs/DesignBase64Migration.cs	53	log	-	Can not parse Base64 string into design for migration:\n\tInvalid Version {0} can not be migrated.			
 71f8c1eea8	Glamourer/Designs/DesignBase64Migration.cs	75	log	-	Can not parse Base64 string into design for migration:\n\tInvalid Version {0}.			

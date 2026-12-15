@@ -426,6 +426,8 @@ public class DesignBase
 
     private static DesignBase LoadDesignV1Base(CustomizeService customizations, ItemManager items, JObject json)
     {
+        json = DesignV3Migration.ToBaseV1(json, out var loss);
+        NotifyV3Loss(loss, "Temporary Design");
         var ret = new DesignBase(customizations, items);
         LoadCustomize(customizations, json["Customize"], ret, "Temporary Design", false, true);
         LoadEquip(items, json["Equipment"], ret, "Temporary Design", true);
@@ -433,6 +435,29 @@ public class DesignBase
         LoadMaterials(json["Materials"], ret, "Temporary Design");
         LoadBonus(items, ret, json["Bonus"]);
         return ret;
+    }
+
+    protected static void NotifyV3Loss(DesignV3Loss loss, string name)
+    {
+        if (loss is DesignV3Loss.None)
+            return;
+
+        var dropped = new (DesignV3Loss Flag, string Text)[]
+            {
+                (DesignV3Loss.DawntrailDyeValues,
+                    Loc.T("Dawntrail values of advanced dyes (roughness, metalness, sheen and the like); their colors are kept.")),
+                (DesignV3Loss.PartialDyeReset, Loc.T("Reset Advanced Dyes for only some slots; it now resets every slot.")),
+                (DesignV3Loss.RevertAdvancedDyes, Loc.T("Revert Advanced Dyes.")),
+                (DesignV3Loss.LinkConditions, Loc.T("Job and gear set conditions of design links; those links now always apply.")),
+                (DesignV3Loss.ModSettings,
+                    Loc.T("Mod association settings this version cannot express (Toggle or Keep states, an unset priority, options without a name).")),
+            }
+            .Where(entry => loss.HasFlag(entry.Flag))
+            .Select(entry => $"- {entry.Text}");
+        Glamourer.Messager.NotificationMessage(
+            Loc.F("Design {0} was saved by a newer Glamourer. This version cannot represent the following, so it was dropped:\n{1}", name,
+                string.Join("\n", dropped)),
+            NotificationType.Warning);
     }
 
     protected static void LoadBonus(ItemManager items, DesignBase design, JToken? json)

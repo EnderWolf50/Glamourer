@@ -166,8 +166,18 @@ public sealed class Design : DesignBase, ISavable, IDesignStandIn
         {
             1           => LoadDesignV1(saveService, customizations, items, linkLoader, json),
             FileVersion => LoadDesignV2(customizations, items, linkLoader, json),
+            3           => LoadDesignV3(customizations, items, linkLoader, json),
+            > 3         => throw new Exception(
+                $"The design to be loaded has FileVersion {version}, made by a newer Glamourer; this version reads up to FileVersion 3."),
             _           => throw new Exception("The design to be loaded has no valid Version."),
         };
+    }
+
+    private static Design LoadDesignV3(CustomizeService customizations, ItemManager items, DesignLinkLoader linkLoader, JObject json)
+    {
+        var design = LoadDesignV2(customizations, items, linkLoader, DesignV3Migration.ToDesignV2(json, out var loss));
+        NotifyV3Loss(loss, design.Name.Text);
+        return design;
     }
 
     /// <summary> The values for gloss and specular strength were switched. Swap them for all appropriate designs. </summary>
@@ -278,24 +288,24 @@ public sealed class Design : DesignBase, ISavable, IDesignStandIn
 
         foreach (var tok in array)
         {
-            var name      = tok["Name"]?.ToObject<string>();
-            var directory = tok["Directory"]?.ToObject<string>();
-            var enabled   = tok["Enabled"]?.ToObject<bool>();
-            if (name == null || directory == null || enabled == null)
+            var name          = tok["Name"]?.ToObject<string>();
+            var directory     = tok["Directory"]?.ToObject<string>();
+            var enabled       = tok["Enabled"]?.ToObject<bool>();
+            var forceInherit  = tok["Inherit"]?.ToObject<bool>() ?? false;
+            var removeSetting = tok["Remove"]?.ToObject<bool>() ?? false;
+            if (name == null || directory == null || enabled == null && !forceInherit && !removeSetting)
             {
                 Glamourer.Messager.NotificationMessage(Loc.T("The loaded design contains an invalid mod, skipped."), NotificationType.Warning);
                 continue;
             }
 
-            var forceInherit  = tok["Inherit"]?.ToObject<bool>() ?? false;
-            var removeSetting = tok["Remove"]?.ToObject<bool>() ?? false;
             var settingsDict  = tok["Settings"]?.ToObject<Dictionary<string, List<string>>>() ?? [];
             var settings      = new Dictionary<string, List<string>>(settingsDict.Count);
             foreach (var (key, value) in settingsDict)
                 settings.Add(key, value);
             var priority = tok["Priority"]?.ToObject<int>() ?? 0;
             if (!design.AssociatedMods.TryAdd(new Mod(name, directory),
-                    new ModSettings(settings, priority, enabled.Value, forceInherit, removeSetting)))
+                    new ModSettings(settings, priority, enabled ?? false, forceInherit, removeSetting)))
                 Glamourer.Messager.NotificationMessage(Loc.T("The loaded design contains a mod more than once, skipped."), NotificationType.Warning);
         }
     }
